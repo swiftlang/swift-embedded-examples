@@ -13,8 +13,10 @@ let package = Package(
   ],
   dependencies: [
     .package(
+      name: "swift-embedded-examples", path: "..", traits: ["StaticHeap"]),
+    .package(
       url: "https://github.com/apple/swift-mmio.git",
-      revision: "19a315db9ea5dbcc20edaff264d2494fc12ffcc2")
+      revision: "19a315db9ea5dbcc20edaff264d2494fc12ffcc2"),
   ],
   targets: [
     .executableTarget(
@@ -23,6 +25,8 @@ let package = Package(
         .product(name: "MMIO", package: "swift-mmio"),
         "RP2350",
         "Support",
+        .product(
+          name: "EmbeddedPlatform", package: "swift-embedded-examples"),
       ],
       linkerSettings: [
         .unsafeFlags(["-Xlinker", "-map", "-Xlinker", linkerMap])

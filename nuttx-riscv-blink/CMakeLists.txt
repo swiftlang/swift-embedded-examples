@@ -75,6 +75,8 @@ else()
 
     # Send swift-blinky example to nuttx-apps path
     file(COPY ${CMAKE_SOURCE_DIR}/leds_swift DESTINATION ${apps_SOURCE_DIR}/examples)
+    file(COPY ${CMAKE_SOURCE_DIR}/../Sources/EmbeddedPlatform/EmbeddedPlatform.swift DESTINATION ${apps_SOURCE_DIR}/examples/leds_swift)
+    file(COPY ${CMAKE_SOURCE_DIR}/../Sources/EmbeddedPlatform/Allocator.swift DESTINATION ${apps_SOURCE_DIR}/examples/leds_swift)
     file(COPY ${CMAKE_SOURCE_DIR}/defconfig DESTINATION ${nuttx_SOURCE_DIR}/boards/risc-v/qemu-rv/rv-virt/configs/leds_swift)
 
     add_custom_target(distclean
@@ -96,6 +98,8 @@ else()
 
     add_custom_target(copy_swift_example
         COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_SOURCE_DIR}/leds_swift ${apps_SOURCE_DIR}/examples/leds_swift
+        COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/../Sources/EmbeddedPlatform/EmbeddedPlatform.swift ${apps_SOURCE_DIR}/examples/leds_swift/EmbeddedPlatform.swift
+        COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/../Sources/EmbeddedPlatform/Allocator.swift ${apps_SOURCE_DIR}/examples/leds_swift/Allocator.swift
         COMMENT "Copying leds_swift example to nuttx-apps"
     )
 
