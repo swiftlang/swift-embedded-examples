@@ -11,6 +11,8 @@ let package = Package(
     .executable(name: "Application", targets: ["Application"])
   ],
   dependencies: [
+    .package(
+      name: "swift-embedded-examples", path: "..", traits: ["LinkerHeap"]),
     .package(url: "https://github.com/apple/swift-mmio", revision: "19a315db9ea5dbcc20edaff264d2494fc12ffcc2"),
     .package(url: "https://github.com/ctreffs/SwiftSDL2.git", from: "1.4.0"),
   ],
@@ -22,6 +24,8 @@ let package = Package(
     .executableTarget(
       name: "Application",
       dependencies: [
+        .product(
+          name: "EmbeddedPlatformBareMetal", package: "swift-embedded-examples"),
         "Registers",
         "Support",
         "CLVGL",
