@@ -28,6 +28,7 @@ MAINSRC = $(wildcard *.swift) $(wildcard *.h)
 # leds_swift built-in application info
 
 SWIFTFLAGS += -import-bridging-header BridgingHeader.h -I$(TOPDIR)/include
+SWIFTFLAGS += -enable-experimental-feature Extern -parse-as-library
 SWIFTFLAGS += -Xfrontend -function-sections -Xfrontend -disable-stack-protector
 SWIFTFLAGS += -Xfrontend -enable-single-module-llvm-emission
 PROGNAME  = $(CONFIG_EXAMPLES_LEDS_SWIFT_PROGNAME)
