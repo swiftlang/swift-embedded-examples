@@ -12,6 +12,11 @@ on:
 
 jobs:
   build:
+    # Disabled for now: the NuttX qemu rv-virt target is hard-float (ilp32d),
+    # but the toolchain only ships soft-float riscv32 platform libraries
+    # (libswiftEmbeddedPlatform*), so the Swift runtime hooks cannot be
+    # linked. Remove this condition once hard-float variants are available.
+    if: false
     name: Build
     runs-on: ubuntu-24.04
 

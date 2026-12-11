@@ -28,6 +28,7 @@ endif()
 idf_component_register(
     SRCS ${devnull}
     PRIV_INCLUDE_DIRS "."
+    LDFRAGMENTS "linker.lf"
     PRIV_REQUIRES idf_swift esp_driver_gpio
 )
 

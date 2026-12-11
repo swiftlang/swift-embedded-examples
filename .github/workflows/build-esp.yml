@@ -20,7 +20,11 @@ jobs:
       fail-fast: false
       matrix:
         example: [esp32-led-blink-sdk, esp32-led-strip-sdk, esp32-uart-echo]
-        target: [esp32c3, esp32c6, esp32p4]
+        # esp32p4 is excluded for now: it uses the single-float ABI (ilp32f),
+        # but the toolchain only ships soft-float riscv32 platform libraries
+        # (libswiftEmbeddedPlatform*), which cannot be linked into its image.
+        # Add it back once hard-float riscv32 variants are available.
+        target: [esp32c3, esp32c6]
 
     steps:
       - name: Checkout repo
