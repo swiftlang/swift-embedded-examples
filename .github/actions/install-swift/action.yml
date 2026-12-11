@@ -45,7 +45,7 @@ runs:
       if: runner.os == 'Linux' && steps.cache-swift.outputs.cache-hit != 'true'
       shell: bash
       run: |
-        SWIFTLY_VERSION=1.0.1
+        SWIFTLY_VERSION=1.2.0
         UNAME=$(uname -m)
         SWIFTLY_TGZ=swiftly-$SWIFTLY_VERSION-$UNAME.tar.gz
         curl -O "https://download.swift.org/swiftly/linux/$SWIFTLY_TGZ"
