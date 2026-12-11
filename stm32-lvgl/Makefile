@@ -34,6 +34,31 @@ endif
 # Flags
 ARCH             := armv7em
 TARGET           := $(ARCH)-none-none-eabi
+# The Embedded standard library in recent toolchains calls into hooks for heap
+# allocation, printing, error reporting and locking, which the toolchain
+# provides as two libraries (libswiftEmbeddedPlatformPOSIX and
+# libswiftEmbeddedPlatformSingleThreaded) that the program has to link. Ask the
+# active toolchain where they are, so no path is hardcoded. A toolchain that does
+# not ship both of them keeps the toolset as is.
+COMMA            := ,
+RESOURCE_DIR     := $(shell swiftc -print-target-info -target $(TARGET) 2>/dev/null \
+                      | sed -n 's|.*"runtimeResourcePath": *"\(.*\)".*|\1|p' | head -n 1)
+PLATFORM_DIR     := $(RESOURCE_DIR)/embedded/$(TARGET)
+ifneq ($(and $(wildcard $(PLATFORM_DIR)/libswiftEmbeddedPlatformPOSIX.a),$(wildcard $(PLATFORM_DIR)/libswiftEmbeddedPlatformSingleThreaded.a)),)
+  PLATFORM_FLAGS := "-L$(PLATFORM_DIR)"$(COMMA) \
+                    "-lswiftEmbeddedPlatformPOSIX"$(COMMA) \
+                    "-lswiftEmbeddedPlatformSingleThreaded"$(COMMA)
+  # Insert the flags before "-lc" in the linker options of a generated copy of the
+  # toolset, so the libraries' own references to libc are resolved by it.
+  TOOLSET_BASE      := $(TOOLSET)
+  GENERATED_TOOLSET := $(CURDIR)/.build/toolset.platform.json
+  $(shell mkdir -p $(CURDIR)/.build && sed -e 's|"-lc",|$(PLATFORM_FLAGS) "-lc",|' $(TOOLSET_BASE) > $(GENERATED_TOOLSET))
+  ifeq ($(shell grep -c swiftEmbeddedPlatformPOSIX $(GENERATED_TOOLSET)),0)
+    $(error cannot add the Embedded platform libraries: no "-lc", entry in $(TOOLSET_BASE))
+  endif
+  TOOLSET           := $(GENERATED_TOOLSET)
+endif
+
 SWIFT_BUILD_ARGS := \
 	--build-system $(BUILD_SYSTEM) \
 	--configuration release \

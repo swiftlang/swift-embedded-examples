@@ -54,6 +54,32 @@ void free(void *ptr) {
   // never free
 }
 
+// Runtime hooks needed by libswiftEmbeddedPlatformPOSIX.
+
+void exit(int status) {
+  (void)status;
+  __builtin_trap();
+}
+
+// The platform library is built with the stack protector enabled.
+uintptr_t __stack_chk_guard = 0xA5A5A5A5;
+
+void __stack_chk_fail(void) {
+  __builtin_trap();
+}
+
+// There is no entropy source in this tutorial, so this is a deterministic
+// xorshift sequence: stable from run to run and NOT suitable for security.
+void arc4random_buf(void *buf, size_t nbytes) {
+  static uint32_t state = 0x2545F491;
+  for (size_t i = 0; i < nbytes; i++) {
+    state ^= state << 13;
+    state ^= state >> 17;
+    state ^= state << 5;
+    ((unsigned char *)buf)[i] = (unsigned char)state;
+  }
+}
+
 void *memset(void *b, int c, size_t len) {
   for (int i = 0; i < len; i++) {
     ((char *)b)[i] = c;

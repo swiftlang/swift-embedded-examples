@@ -28,6 +28,32 @@ void *memcpy(void *restrict dst, const void *restrict src, size_t n) {
   return dst;
 }
 
+// Runtime hooks needed by libswiftEmbeddedPlatformPOSIX.
+
+void exit(int status) {
+  (void)status;
+  __builtin_trap();
+}
+
+// The platform library is built with the stack protector enabled.
+uintptr_t __stack_chk_guard = 0xA5A5A5A5;
+
+void __stack_chk_fail(void) {
+  __builtin_trap();
+}
+
+// There is no entropy source in this example, so this is a deterministic
+// xorshift sequence: stable from run to run and NOT suitable for security.
+void arc4random_buf(void *buf, size_t nbytes) {
+  static uint32_t state = 0x2545F491;
+  for (size_t i = 0; i < nbytes; i++) {
+    state ^= state << 13;
+    state ^= state >> 17;
+    state ^= state << 5;
+    ((unsigned char *)buf)[i] = (unsigned char)state;
+  }
+}
+
 extern void reset(void);
 
 void interrupt(void) {

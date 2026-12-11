@@ -25,3 +25,10 @@ int getentropy(char *buffer, size_t length) {
 void _exit(int status) {
     __builtin_trap();
 }
+
+// The Embedded platform libraries are built with the stack protector enabled.
+uintptr_t __stack_chk_guard = 0xA5A5A5A5;
+
+void __stack_chk_fail(void) {
+    __builtin_trap();
+}
