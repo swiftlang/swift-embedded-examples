@@ -27,19 +27,19 @@ extension PWR {
     @Register(bitWidth: 32)
     public struct CR1 {
         /// Low-power deep sleep
-        @ReadWrite(bits: 0..<1)
+        @ReadWrite(bits: 0)
         public var lpds: LPDS
 
         /// Power down deepsleep
-        @ReadWrite(bits: 1..<2, as: PDDSValues.self)
+        @ReadWrite(bits: 1, as: PDDSValues.self)
         public var pdds: PDDS
 
         /// Clear standby flag
-        @ReadWrite(bits: 3..<4)
+        @ReadWrite(bits: 3)
         public var csbf: CSBF
 
         /// Power voltage detector enable
-        @ReadWrite(bits: 4..<5)
+        @ReadWrite(bits: 4)
         public var pvde: PVDE
 
         /// PVD level selection
@@ -47,23 +47,23 @@ extension PWR {
         public var pls: PLS
 
         /// Disable backup domain write protection
-        @ReadWrite(bits: 8..<9)
+        @ReadWrite(bits: 8)
         public var dbp: DBP
 
         /// Flash power down in Stop mode
-        @ReadWrite(bits: 9..<10)
+        @ReadWrite(bits: 9)
         public var fpds: FPDS
 
         /// Low-power regulator in deepsleep under-drive mode
-        @ReadWrite(bits: 10..<11)
+        @ReadWrite(bits: 10)
         public var lpuds: LPUDS
 
         /// Main regulator in deepsleep under-drive mode
-        @ReadWrite(bits: 11..<12)
+        @ReadWrite(bits: 11)
         public var mruds: MRUDS
 
         /// ADCDC1
-        @ReadWrite(bits: 13..<14)
+        @ReadWrite(bits: 13)
         public var adcdc1: ADCDC1
 
         /// Regulator voltage scaling output selection
@@ -71,11 +71,11 @@ extension PWR {
         public var vos: VOS
 
         /// Over-drive enable
-        @ReadWrite(bits: 16..<17)
+        @ReadWrite(bits: 16)
         public var oden: ODEN
 
         /// Over-drive switching enabled
-        @ReadWrite(bits: 17..<18)
+        @ReadWrite(bits: 17)
         public var odswen: ODSWEN
 
         /// Under-drive enable in stop mode
@@ -87,35 +87,35 @@ extension PWR {
     @Register(bitWidth: 32)
     public struct CSR1 {
         /// Wakeup internal flag
-        @ReadOnly(bits: 0..<1)
+        @ReadOnly(bits: 0)
         public var wuif: WUIF
 
         /// Standby flag
-        @ReadOnly(bits: 1..<2)
+        @ReadOnly(bits: 1)
         public var sbf: SBF
 
         /// PVD output
-        @ReadOnly(bits: 2..<3)
+        @ReadOnly(bits: 2)
         public var pvdo: PVDO
 
         /// Backup regulator ready
-        @ReadOnly(bits: 3..<4)
+        @ReadOnly(bits: 3)
         public var brr: BRR
 
         /// Backup regulator enable
-        @ReadWrite(bits: 9..<10)
+        @ReadWrite(bits: 9)
         public var bre: BRE
 
         /// Regulator voltage scaling output selection ready bit
-        @ReadWrite(bits: 14..<15)
+        @ReadWrite(bits: 14)
         public var vosrdy: VOSRDY
 
         /// Over-drive mode ready
-        @ReadWrite(bits: 16..<17)
+        @ReadWrite(bits: 16)
         public var odrdy: ODRDY
 
         /// Over-drive mode switching ready
-        @ReadWrite(bits: 17..<18)
+        @ReadWrite(bits: 17)
         public var odswrdy: ODSWRDY
 
         /// Under-drive ready flag
@@ -127,51 +127,51 @@ extension PWR {
     @Register(bitWidth: 32)
     public struct CR2 {
         /// Clear Wakeup Pin flag for PA0
-        @ReadOnly(bits: 0..<1)
+        @ReadOnly(bits: 0)
         public var cwupf1: CWUPF1
 
         /// Clear Wakeup Pin flag for PA2
-        @ReadOnly(bits: 1..<2)
+        @ReadOnly(bits: 1)
         public var cwupf2: CWUPF2
 
         /// Clear Wakeup Pin flag for PC1
-        @ReadOnly(bits: 2..<3)
+        @ReadOnly(bits: 2)
         public var cwupf3: CWUPF3
 
         /// Clear Wakeup Pin flag for PC13
-        @ReadOnly(bits: 3..<4)
+        @ReadOnly(bits: 3)
         public var cwupf4: CWUPF4
 
         /// Clear Wakeup Pin flag for PI8
-        @ReadOnly(bits: 4..<5)
+        @ReadOnly(bits: 4)
         public var cwupf5: CWUPF5
 
         /// Clear Wakeup Pin flag for PI11
-        @ReadOnly(bits: 5..<6)
+        @ReadOnly(bits: 5)
         public var cwupf6: CWUPF6
 
         /// Wakeup pin polarity bit for PA0
-        @ReadWrite(bits: 8..<9)
+        @ReadWrite(bits: 8)
         public var wupp1: WUPP1
 
         /// Wakeup pin polarity bit for PA2
-        @ReadWrite(bits: 9..<10)
+        @ReadWrite(bits: 9)
         public var wupp2: WUPP2
 
         /// Wakeup pin polarity bit for PC1
-        @ReadWrite(bits: 10..<11)
+        @ReadWrite(bits: 10)
         public var wupp3: WUPP3
 
         /// Wakeup pin polarity bit for PC13
-        @ReadWrite(bits: 11..<12)
+        @ReadWrite(bits: 11)
         public var wupp4: WUPP4
 
         /// Wakeup pin polarity bit for PI8
-        @ReadWrite(bits: 12..<13)
+        @ReadWrite(bits: 12)
         public var wupp5: WUPP5
 
         /// Wakeup pin polarity bit for PI11
-        @ReadWrite(bits: 13..<14)
+        @ReadWrite(bits: 13)
         public var wupp6: WUPP6
     }
 
@@ -179,68 +179,72 @@ extension PWR {
     @Register(bitWidth: 32)
     public struct CSR2 {
         /// Wakeup Pin flag for PA0
-        @ReadOnly(bits: 0..<1)
+        @ReadOnly(bits: 0)
         public var wupf1: WUPF1
 
         /// Wakeup Pin flag for PA2
-        @ReadOnly(bits: 1..<2)
+        @ReadOnly(bits: 1)
         public var wupf2: WUPF2
 
         /// Wakeup Pin flag for PC1
-        @ReadOnly(bits: 2..<3)
+        @ReadOnly(bits: 2)
         public var wupf3: WUPF3
 
         /// Wakeup Pin flag for PC13
-        @ReadOnly(bits: 3..<4)
+        @ReadOnly(bits: 3)
         public var wupf4: WUPF4
 
         /// Wakeup Pin flag for PI8
-        @ReadOnly(bits: 4..<5)
+        @ReadOnly(bits: 4)
         public var wupf5: WUPF5
 
         /// Wakeup Pin flag for PI11
-        @ReadOnly(bits: 5..<6)
+        @ReadOnly(bits: 5)
         public var wupf6: WUPF6
 
         /// Enable Wakeup pin for PA0
-        @ReadWrite(bits: 8..<9)
+        @ReadWrite(bits: 8)
         public var ewup1: EWUP1
 
         /// Enable Wakeup pin for PA2
-        @ReadWrite(bits: 9..<10)
+        @ReadWrite(bits: 9)
         public var ewup2: EWUP2
 
         /// Enable Wakeup pin for PC1
-        @ReadWrite(bits: 10..<11)
+        @ReadWrite(bits: 10)
         public var ewup3: EWUP3
 
         /// Enable Wakeup pin for PC13
-        @ReadWrite(bits: 11..<12)
+        @ReadWrite(bits: 11)
         public var ewup4: EWUP4
 
         /// Enable Wakeup pin for PI8
-        @ReadWrite(bits: 12..<13)
+        @ReadWrite(bits: 12)
         public var ewup5: EWUP5
 
         /// Enable Wakeup pin for PI11
-        @ReadWrite(bits: 13..<14)
+        @ReadWrite(bits: 13)
         public var ewup6: EWUP6
     }
 }
 
 extension PWR.CR1 {
-    public struct PDDSValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct PDDSValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Enter Stop mode when the CPU enters deepsleep
-        public static let STOP_MODE = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var STOP_MODE: Self { Self(rawValue: 0x0) }
 
         /// Enter Standby mode when the CPU enters deepsleep
-        public static let STANDBY_MODE = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var STANDBY_MODE: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -248,21 +252,26 @@ extension PWR.CR1 {
 }
 
 extension PWR.CR1 {
-    public struct VOSValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 2
+    public struct VOSValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
 
         /// Scale 3 mode
-        public static let SCALE3 = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var SCALE3: Self { Self(rawValue: 0x1) }
 
         /// Scale 2 mode
-        public static let SCALE2 = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public static var SCALE2: Self { Self(rawValue: 0x2) }
 
         /// Scale 1 mode (reset value)
-        public static let SCALE1 = Self(rawValue: 0x3)
+        @export(implementation) @inline(__always)
+        public static var SCALE1: Self { Self(rawValue: 0x3) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }

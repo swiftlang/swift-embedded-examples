@@ -95,7 +95,7 @@ extension SCB {
         public var vectactive: VECTACTIVE
 
         /// Return to base level
-        @ReadWrite(bits: 11..<12)
+        @ReadWrite(bits: 11)
         public var rettobase: RETTOBASE
 
         /// Pending vector
@@ -103,27 +103,27 @@ extension SCB {
         public var vectpending: VECTPENDING
 
         /// Interrupt pending flag
-        @ReadWrite(bits: 22..<23)
+        @ReadWrite(bits: 22)
         public var isrpending: ISRPENDING
 
         /// SysTick exception clear-pending bit
-        @ReadWrite(bits: 25..<26)
+        @ReadWrite(bits: 25)
         public var pendstclr: PENDSTCLR
 
         /// SysTick exception set-pending bit
-        @ReadWrite(bits: 26..<27)
+        @ReadWrite(bits: 26)
         public var pendstset: PENDSTSET
 
         /// PendSV clear-pending bit
-        @ReadWrite(bits: 27..<28)
+        @ReadWrite(bits: 27)
         public var pendsvclr: PENDSVCLR
 
         /// PendSV set-pending bit
-        @ReadWrite(bits: 28..<29)
+        @ReadWrite(bits: 28)
         public var pendsvset: PENDSVSET
 
         /// NMI set-pending bit.
-        @ReadWrite(bits: 31..<32)
+        @ReadWrite(bits: 31)
         public var nmipendset: NMIPENDSET
     }
 
@@ -139,15 +139,15 @@ extension SCB {
     @Register(bitWidth: 32)
     public struct AIRCR {
         /// VECTRESET
-        @ReadWrite(bits: 0..<1)
+        @ReadWrite(bits: 0)
         public var vectreset: VECTRESET
 
         /// VECTCLRACTIVE
-        @ReadWrite(bits: 1..<2)
+        @ReadWrite(bits: 1)
         public var vectclractive: VECTCLRACTIVE
 
         /// SYSRESETREQ
-        @ReadWrite(bits: 2..<3)
+        @ReadWrite(bits: 2)
         public var sysresetreq: SYSRESETREQ
 
         /// PRIGROUP
@@ -155,7 +155,7 @@ extension SCB {
         public var prigroup: PRIGROUP
 
         /// ENDIANESS
-        @ReadWrite(bits: 15..<16)
+        @ReadWrite(bits: 15)
         public var endianess: ENDIANESS
 
         /// Register key
@@ -167,15 +167,15 @@ extension SCB {
     @Register(bitWidth: 32)
     public struct SCR {
         /// SLEEPONEXIT
-        @ReadWrite(bits: 1..<2)
+        @ReadWrite(bits: 1)
         public var sleeponexit: SLEEPONEXIT
 
         /// SLEEPDEEP
-        @ReadWrite(bits: 2..<3)
+        @ReadWrite(bits: 2)
         public var sleepdeep: SLEEPDEEP
 
         /// Send Event on Pending bit
-        @ReadWrite(bits: 4..<5)
+        @ReadWrite(bits: 4)
         public var seveonpend: SEVEONPEND
     }
 
@@ -183,39 +183,39 @@ extension SCB {
     @Register(bitWidth: 32)
     public struct CCR {
         /// Configures how the processor enters Thread mode
-        @ReadWrite(bits: 0..<1)
+        @ReadWrite(bits: 0)
         public var nonbasethrdena: NONBASETHRDENA
 
         /// USERSETMPEND
-        @ReadWrite(bits: 1..<2)
+        @ReadWrite(bits: 1)
         public var usersetmpend: USERSETMPEND
 
         /// UNALIGN_ TRP
-        @ReadWrite(bits: 3..<4)
+        @ReadWrite(bits: 3)
         public var unalign__trp: UNALIGN__TRP
 
         /// DIV_0_TRP
-        @ReadWrite(bits: 4..<5)
+        @ReadWrite(bits: 4)
         public var div_0_trp: DIV_0_TRP
 
         /// BFHFNMIGN
-        @ReadWrite(bits: 8..<9)
+        @ReadWrite(bits: 8)
         public var bfhfnmign: BFHFNMIGN
 
         /// STKALIGN
-        @ReadWrite(bits: 9..<10)
+        @ReadWrite(bits: 9)
         public var stkalign: STKALIGN
 
         /// DC
-        @ReadWrite(bits: 16..<17)
+        @ReadWrite(bits: 16)
         public var dc: DC
 
         /// IC
-        @ReadWrite(bits: 17..<18)
+        @ReadWrite(bits: 17)
         public var ic: IC
 
         /// BP
-        @ReadWrite(bits: 18..<19)
+        @ReadWrite(bits: 18)
         public var bp: BP
     }
 
@@ -259,59 +259,59 @@ extension SCB {
     @Register(bitWidth: 32)
     public struct SHCRS {
         /// Memory management fault exception active bit
-        @ReadWrite(bits: 0..<1)
+        @ReadWrite(bits: 0)
         public var memfaultact: MEMFAULTACT
 
         /// Bus fault exception active bit
-        @ReadWrite(bits: 1..<2)
+        @ReadWrite(bits: 1)
         public var busfaultact: BUSFAULTACT
 
         /// Usage fault exception active bit
-        @ReadWrite(bits: 3..<4)
+        @ReadWrite(bits: 3)
         public var usgfaultact: USGFAULTACT
 
         /// SVC call active bit
-        @ReadWrite(bits: 7..<8)
+        @ReadWrite(bits: 7)
         public var svcallact: SVCALLACT
 
         /// Debug monitor active bit
-        @ReadWrite(bits: 8..<9)
+        @ReadWrite(bits: 8)
         public var monitoract: MONITORACT
 
         /// PendSV exception active bit
-        @ReadWrite(bits: 10..<11)
+        @ReadWrite(bits: 10)
         public var pendsvact: PENDSVACT
 
         /// SysTick exception active bit
-        @ReadWrite(bits: 11..<12)
+        @ReadWrite(bits: 11)
         public var systickact: SYSTICKACT
 
         /// Usage fault exception pending bit
-        @ReadWrite(bits: 12..<13)
+        @ReadWrite(bits: 12)
         public var usgfaultpended: USGFAULTPENDED
 
         /// Memory management fault exception pending bit
-        @ReadWrite(bits: 13..<14)
+        @ReadWrite(bits: 13)
         public var memfaultpended: MEMFAULTPENDED
 
         /// Bus fault exception pending bit
-        @ReadWrite(bits: 14..<15)
+        @ReadWrite(bits: 14)
         public var busfaultpended: BUSFAULTPENDED
 
         /// SVC call pending bit
-        @ReadWrite(bits: 15..<16)
+        @ReadWrite(bits: 15)
         public var svcallpended: SVCALLPENDED
 
         /// Memory management fault enable bit
-        @ReadWrite(bits: 16..<17)
+        @ReadWrite(bits: 16)
         public var memfaultena: MEMFAULTENA
 
         /// Bus fault enable bit
-        @ReadWrite(bits: 17..<18)
+        @ReadWrite(bits: 17)
         public var busfaultena: BUSFAULTENA
 
         /// Usage fault enable bit
-        @ReadWrite(bits: 18..<19)
+        @ReadWrite(bits: 18)
         public var usgfaultena: USGFAULTENA
     }
 
@@ -319,79 +319,79 @@ extension SCB {
     @Register(bitWidth: 32)
     public struct CFSR_UFSR_BFSR_MMFSR {
         /// IACCVIOL
-        @ReadWrite(bits: 0..<1)
+        @ReadWrite(bits: 0)
         public var iaccviol: IACCVIOL
 
         /// DACCVIOL
-        @ReadWrite(bits: 1..<2)
+        @ReadWrite(bits: 1)
         public var daccviol: DACCVIOL
 
         /// MUNSTKERR
-        @ReadWrite(bits: 3..<4)
+        @ReadWrite(bits: 3)
         public var munstkerr: MUNSTKERR
 
         /// MSTKERR
-        @ReadWrite(bits: 4..<5)
+        @ReadWrite(bits: 4)
         public var mstkerr: MSTKERR
 
         /// MLSPERR
-        @ReadWrite(bits: 5..<6)
+        @ReadWrite(bits: 5)
         public var mlsperr: MLSPERR
 
         /// MMARVALID
-        @ReadWrite(bits: 7..<8)
+        @ReadWrite(bits: 7)
         public var mmarvalid: MMARVALID
 
         /// Instruction bus error
-        @ReadWrite(bits: 8..<9)
+        @ReadWrite(bits: 8)
         public var ibuserr: IBUSERR
 
         /// Precise data bus error
-        @ReadWrite(bits: 9..<10)
+        @ReadWrite(bits: 9)
         public var preciserr: PRECISERR
 
         /// Imprecise data bus error
-        @ReadWrite(bits: 10..<11)
+        @ReadWrite(bits: 10)
         public var impreciserr: IMPRECISERR
 
         /// Bus fault on unstacking for a return from exception
-        @ReadWrite(bits: 11..<12)
+        @ReadWrite(bits: 11)
         public var unstkerr: UNSTKERR
 
         /// Bus fault on stacking for exception entry
-        @ReadWrite(bits: 12..<13)
+        @ReadWrite(bits: 12)
         public var stkerr: STKERR
 
         /// Bus fault on floating-point lazy state preservation
-        @ReadWrite(bits: 13..<14)
+        @ReadWrite(bits: 13)
         public var lsperr: LSPERR
 
         /// Bus Fault Address Register (BFAR) valid flag
-        @ReadWrite(bits: 15..<16)
+        @ReadWrite(bits: 15)
         public var bfarvalid: BFARVALID
 
         /// Undefined instruction usage fault
-        @ReadWrite(bits: 16..<17)
+        @ReadWrite(bits: 16)
         public var undefinstr: UNDEFINSTR
 
         /// Invalid state usage fault
-        @ReadWrite(bits: 17..<18)
+        @ReadWrite(bits: 17)
         public var invstate: INVSTATE
 
         /// Invalid PC load usage fault
-        @ReadWrite(bits: 18..<19)
+        @ReadWrite(bits: 18)
         public var invpc: INVPC
 
         /// No coprocessor usage fault.
-        @ReadWrite(bits: 19..<20)
+        @ReadWrite(bits: 19)
         public var nocp: NOCP
 
         /// Unaligned access usage fault
-        @ReadWrite(bits: 24..<25)
+        @ReadWrite(bits: 24)
         public var unaligned: UNALIGNED
 
         /// Divide by zero usage fault
-        @ReadWrite(bits: 25..<26)
+        @ReadWrite(bits: 25)
         public var divbyzero: DIVBYZERO
     }
 
@@ -399,15 +399,15 @@ extension SCB {
     @Register(bitWidth: 32)
     public struct HFSR {
         /// Vector table hard fault
-        @ReadWrite(bits: 1..<2)
+        @ReadWrite(bits: 1)
         public var vecttbl: VECTTBL
 
         /// Forced hard fault
-        @ReadWrite(bits: 30..<31)
+        @ReadWrite(bits: 30)
         public var forced: FORCED
 
         /// Reserved for Debug use
-        @ReadWrite(bits: 31..<32)
+        @ReadWrite(bits: 31)
         public var debug_vt: DEBUG_VT
     }
 

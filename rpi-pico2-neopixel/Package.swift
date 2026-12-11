@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.4
 
 import PackageDescription
 
@@ -12,12 +12,18 @@ let package = Package(
     .executable(name: "Application", targets: ["Application"])
   ],
   dependencies: [
-    .package(url: "https://github.com/apple/swift-mmio.git", branch: "main")
+    .package(
+      url: "https://github.com/apple/swift-mmio.git",
+      revision: "19a315db9ea5dbcc20edaff264d2494fc12ffcc2")
   ],
   targets: [
     .executableTarget(
       name: "Application",
-      dependencies: ["RP2350", "Support"],
+      dependencies: [
+        .product(name: "MMIO", package: "swift-mmio"),
+        "RP2350",
+        "Support",
+      ],
       linkerSettings: [
         .unsafeFlags(["-Xlinker", "-map", "-Xlinker", linkerMap])
       ]),
@@ -30,5 +36,4 @@ let package = Package(
         .plugin(name: "SVD2SwiftPlugin", package: "swift-mmio")
       ]),
     .target(name: "Support"),
-  ],
-  swiftLanguageModes: [.v5])
+  ])

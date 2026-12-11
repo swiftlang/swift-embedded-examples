@@ -1,4 +1,4 @@
-// swift-tools-version: 5.10
+// swift-tools-version: 6.4
 
 import PackageDescription
 
@@ -11,7 +11,7 @@ let package = Package(
     .executable(name: "Application", targets: ["Application"])
   ],
   dependencies: [
-    .package(url: "https://github.com/apple/swift-mmio", branch: "main"),
+    .package(url: "https://github.com/apple/swift-mmio", revision: "19a315db9ea5dbcc20edaff264d2494fc12ffcc2"),
     .package(url: "https://github.com/ctreffs/SwiftSDL2.git", from: "1.4.0"),
   ],
   targets: [

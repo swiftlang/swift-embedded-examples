@@ -834,10 +834,11 @@ func initGpio() {
 }
 
 /// An array that tracks which GPIO ports are enabled.
-var gpioPortEnabled: [Bool] = Array(repeating: false, count: GPIO_CHANNELS)
+nonisolated(unsafe) var gpioPortEnabled: [Bool] = Array(
+  repeating: false, count: GPIO_CHANNELS)
 
 /// The GPIO port base registers, indexed by port.
-let gpioPortBases: [GPIOA] = [
+nonisolated(unsafe) let gpioPortBases: [GPIOA] = [
   gpioa,
   gpiob,
   gpioc,

@@ -13,8 +13,9 @@ import MMIO
 import Registers
 import Support
 
-let dramBase = UnsafeMutableRawPointer(bitPattern: 0xC000_0000 as UInt)!
-let dramBaseAsUInt32 = UnsafeMutablePointer<UInt32>(
+nonisolated(unsafe) let dramBase = UnsafeMutableRawPointer(
+  bitPattern: 0xC000_0000 as UInt)!
+nonisolated(unsafe) let dramBaseAsUInt32 = UnsafeMutablePointer<UInt32>(
   bitPattern: 0xC000_0000 as UInt)!
 let dramSize = 0x0080_0000  // 8 MB
 
