@@ -9,20 +9,32 @@
 //
 //===----------------------------------------------------------------------===//
 
-// Embedded Swift currently requires posix_memalign, but the C libraries in the
-// Pico SDK do not provide it. Let's implement it and forward the calls to
-// aligned_alloc(3).
-@_cdecl("posix_memalign")
-public func posix_memalign(
-  memptr: UnsafeMutablePointer<UnsafeMutableRawPointer?>,
-  alignment: size_t,
-  size: size_t
-) -> Int32 {
-  if let allocation = aligned_alloc(alignment, size) {
-    memptr.pointee = allocation
-    return 0
+// The names of the entry points come from SwiftPlatform.
+// swift-format-ignore-file: AlwaysUseLowerCamelCase
+
+import SwiftPlatform
+
+// The Pico SDK C library provides aligned_alloc and free, so back the
+// Embedded Swift allocator with them.
+@implementation @c
+public func _swift_allocate(
+  _ alignment: Int, _ size: Int, _ flags: SwiftAllocateFlags
+) -> UnsafeMutableRawPointer? {
+  guard let pointer = aligned_alloc(size_t(alignment), size_t(size)) else {
+    return nil
   }
-  return _errno()
+  if flags.contains(.zeroMemory) {
+    pointer.initializeMemory(as: UInt8.self, repeating: 0, count: size)
+  }
+  return pointer
+}
+
+@implementation @c
+public func _swift_deallocate(
+  _ pointer: UnsafeMutableRawPointer, _ alignment: Int, _ size: Int,
+  _ flags: SwiftDeallocFlags
+) {
+  free(pointer)
 }
 
 // FIXME: document
