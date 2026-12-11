@@ -3,10 +3,329 @@
 import MMIO
 
 /// General-purpose I/Os
-public let gpioa = GPIOA(unsafeAddress: 0x40020000)
+@export(implementation) @inline(__always)
+public var gpioa: GPIOA { GPIOA(unsafeAddress: 0x40020000) }
 
 /// General-purpose I/Os
-public let gpioi = GPIOI(unsafeAddress: 0x40022000)
+@export(implementation) @inline(__always)
+public var gpioi: GPIOI { GPIOI(unsafeAddress: 0x40022000) }
 
 /// Reset and clock control
-public let rcc = RCC(unsafeAddress: 0x40023800)
+@export(implementation) @inline(__always)
+public var rcc: RCC { RCC(unsafeAddress: 0x40023800) }
+
+/// Device interrupts, by NVIC number.
+public enum Interrupt: UInt16 {
+    /// Window Watchdog interrupt
+    case wwdg = 0
+
+    /// PVD through EXTI line detection interrupt
+    case pvd = 1
+
+    /// Tamper and TimeStamp interrupts through the
+    /// EXTI line
+    case tamp_stamp = 2
+
+    /// RTC Tamper or TimeStamp /CSS on LSE through
+    /// EXTI line 19 interrupts
+    case rtc_wkup = 3
+
+    /// Flash global interrupt
+    case flash = 4
+
+    /// RCC global interrupt
+    case rcc = 5
+
+    /// EXTI Line0 interrupt
+    case exti0 = 6
+
+    /// EXTI Line1 interrupt
+    case exti1 = 7
+
+    /// EXTI Line2 interrupt
+    case exti2 = 8
+
+    /// EXTI Line3 interrupt
+    case exti3 = 9
+
+    /// EXTI Line4 interrupt
+    case exti4 = 10
+
+    /// DMA1 Stream0 global interrupt
+    case dma1_stream0 = 11
+
+    /// DMA1 Stream1 global interrupt
+    case dma1_stream1 = 12
+
+    /// DMA1 Stream2 global interrupt
+    case dma1_stream2 = 13
+
+    /// DMA1 Stream3 global interrupt
+    case dma1_stream3 = 14
+
+    /// DMA1 Stream4 global interrupt
+    case dma1_stream4 = 15
+
+    /// DMA1 Stream5 global interrupt
+    case dma1_stream5 = 16
+
+    /// DMA1 Stream6 global interrupt
+    case dma1_stream6 = 17
+
+    /// ADC1 global interrupt
+    case adc = 18
+
+    /// CAN1 TX interrupts
+    case can1_tx = 19
+
+    /// CAN1 RX0 interrupts
+    case can1_rx0 = 20
+
+    /// CAN1 RX1 interrupts
+    case can1_rx1 = 21
+
+    /// CAN1 SCE interrupt
+    case can1_sce = 22
+
+    /// EXTI Line[9:5] interrupts
+    case exti9_5 = 23
+
+    /// TIM1 Break interrupt and TIM9 global
+    /// interrupt
+    case tim1_brk_tim9 = 24
+
+    /// TIM1 Update interrupt and TIM10
+    case tim1_up_tim10 = 25
+
+    /// TIM1 Trigger and Commutation interrupts and
+    /// TIM11 global interrupt
+    case tim1_trg_com_tim11 = 26
+
+    /// TIM1 Capture Compare interrupt
+    case tim1_cc = 27
+
+    /// TIM2 global interrupt
+    case tim2 = 28
+
+    /// TIM3 global interrupt
+    case tim3 = 29
+
+    /// TIM4 global interrupt
+    case tim4 = 30
+
+    /// I2C1 event interrupt
+    case i2c1_ev = 31
+
+    /// I2C1 error interrupt
+    case i2c1_er = 32
+
+    /// I2C2 event interrupt
+    case i2c2_ev = 33
+
+    /// I2C2 error interrupt
+    case i2c2_er = 34
+
+    /// SPI1 global interrupt
+    case spi1 = 35
+
+    /// SPI2 global interrupt
+    case spi2 = 36
+
+    /// USART1 global interrupt
+    case usart1 = 37
+
+    /// USART2 global interrupt
+    case usart2 = 38
+
+    /// USART3 global interrupt
+    case usart3 = 39
+
+    /// EXTI Line[15:10] interrupts
+    case exti15_10 = 40
+
+    /// RTC alarms through EXTI line 18
+    /// interrupts
+    case rtc_alarm = 41
+
+    /// USB On-The-Go FS Wakeup through EXTI line
+    /// interrupt
+    case otg_fs_wkup = 42
+
+    /// TIM8 Break interrupt and TIM12 global
+    /// interrupt
+    case tim8_brk_tim12 = 43
+
+    /// TIM8 Update interrupt and TIM13 global
+    /// interrupt
+    case tim8_up_tim13 = 44
+
+    /// TIM8 Trigger and Commutation interrupts and
+    /// TIM14 global interrupt
+    case tim8_trg_com_tim14 = 45
+
+    /// TIM8 Capture Compare interrupt
+    case tim8_cc = 46
+
+    /// DMA1 Stream7 global interrupt
+    case dma1_stream7 = 47
+
+    /// FMC global interrupt
+    case fmc = 48
+
+    /// SDMMC1 global interrupt
+    case sdmmc1 = 49
+
+    /// TIM5 global interrupt
+    case tim5 = 50
+
+    /// SPI3 global interrupt
+    case spi3 = 51
+
+    /// UART4 global interrupt
+    case uart4 = 52
+
+    /// UART5 global interrupt
+    case uart5 = 53
+
+    /// TIM6 global interrupt, DAC1 and DAC2 underrun
+    /// error interrupt
+    case tim6_dac = 54
+
+    /// TIM7 global interrupt
+    case tim7 = 55
+
+    /// DMA2 Stream0 global interrupt
+    case dma2_stream0 = 56
+
+    /// DMA2 Stream1 global interrupt
+    case dma2_stream1 = 57
+
+    /// DMA2 Stream2 global interrupt
+    case dma2_stream2 = 58
+
+    /// DMA2 Stream3 global interrupt
+    case dma2_stream3 = 59
+
+    /// DMA2 Stream4 global interrupt
+    case dma2_stream4 = 60
+
+    /// Ethernet global interrupt
+    case eth = 61
+
+    /// Ethernet Wakeup through EXTI line
+    /// interrupt
+    case eth_wkup = 62
+
+    /// CAN2 TX interrupts
+    case can2_tx = 63
+
+    /// CAN2 RX0 interrupts
+    case can2_rx0 = 64
+
+    /// CAN2 RX1 interrupts
+    case can2_rx1 = 65
+
+    /// CAN2 SCE interrupt
+    case can2_sce = 66
+
+    /// USB On The Go FS global
+    /// interrupt
+    case otg_fs = 67
+
+    /// DMA2 Stream5 global interrupt
+    case dma2_stream5 = 68
+
+    /// DMA2 Stream6 global interrupt
+    case dma2_stream6 = 69
+
+    /// DMA2 Stream7 global interrupt
+    case dma2_stream7 = 70
+
+    /// USART6 global interrupt
+    case usart6 = 71
+
+    /// I2C3 event interrupt
+    case i2c3_ev = 72
+
+    /// I2C3 error interrupt
+    case i2c3_er = 73
+
+    /// USB On The Go HS End Point 1 Out global
+    /// interrupt
+    case otg_hs_ep1_out = 74
+
+    /// USB On The Go HS End Point 1 In global
+    /// interrupt
+    case otg_hs_ep1_in = 75
+
+    /// USB On The Go HS Wakeup through EXTI
+    /// interrupt
+    case otg_hs_wkup = 76
+
+    /// USB On The Go HS global
+    /// interrupt
+    case otg_hs = 77
+
+    /// DCMI global interrupt
+    case dcmi = 78
+
+    /// CRYP crypto global interrupt
+    case cryp = 79
+
+    /// Hash and Rng global interrupt
+    case hash_rng = 80
+
+    /// Floating point unit interrupt
+    case fpu = 81
+
+    /// UART7 global interrupt
+    case uart7 = 82
+
+    /// UART 8 global interrupt
+    case uart8 = 83
+
+    /// SPI 4 global interrupt
+    case spi4 = 84
+
+    /// SPI 5 global interrupt
+    case spi5 = 85
+
+    /// SPI 6 global interrupt
+    case spi6 = 86
+
+    /// SAI1 global interrupt
+    case sai1 = 87
+
+    /// LTDC global interrupt
+    case ltdc = 88
+
+    /// LTDC global error interrupt
+    case ltdc_er = 89
+
+    /// DMA2D global interrupt
+    case dma2d = 90
+
+    /// SAI2 global interrupt
+    case sai2 = 91
+
+    /// QuadSPI global interrupt
+    case quadspi = 92
+
+    /// LP Timer1 global interrupt
+    case lptimer1 = 93
+
+    /// LP Timer1 global interrupt
+    public static var lp_timer1: Self { .lptimer1 }
+
+    /// HDMI-CEC global interrupt
+    case hdmi_cec = 94
+
+    /// I2C4 event interrupt
+    case i2c4_ev = 95
+
+    /// I2C4 error interrupt
+    case i2c4_er = 96
+
+    /// SPDIFRX global interrupt
+    case spdifrx = 97
+}

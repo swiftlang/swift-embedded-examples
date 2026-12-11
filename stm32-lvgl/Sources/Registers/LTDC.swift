@@ -66,101 +66,101 @@ extension LTDC {
     /// Synchronization Size Configuration Register
     @Register(bitWidth: 32)
     public struct SSCR {
-        /// Horizontal Synchronization Width (in units of pixel clock period)
-        @ReadWrite(bits: 16..<28)
-        public var hsw: HSW
-
         /// Vertical Synchronization Height (in units of horizontal scan line)
         @ReadWrite(bits: 0..<11)
         public var vsh: VSH
+
+        /// Horizontal Synchronization Width (in units of pixel clock period)
+        @ReadWrite(bits: 16..<28)
+        public var hsw: HSW
     }
 
     /// Back Porch Configuration Register
     @Register(bitWidth: 32)
     public struct BPCR {
-        /// Accumulated Horizontal back porch (in units of pixel clock period)
-        @ReadWrite(bits: 16..<28)
-        public var ahbp: AHBP
-
         /// Accumulated Vertical back porch (in units of horizontal scan line)
         @ReadWrite(bits: 0..<11)
         public var avbp: AVBP
+
+        /// Accumulated Horizontal back porch (in units of pixel clock period)
+        @ReadWrite(bits: 16..<28)
+        public var ahbp: AHBP
     }
 
     /// Active Width Configuration Register
     @Register(bitWidth: 32)
     public struct AWCR {
-        /// Accumulated Active Width (in units of pixel clock period)
-        @ReadWrite(bits: 16..<28)
-        public var aaw: AAW
-
         /// Accumulated Active Height (in units of horizontal scan line)
         @ReadWrite(bits: 0..<11)
         public var aah: AAH
+
+        /// Accumulated Active Width (in units of pixel clock period)
+        @ReadWrite(bits: 16..<28)
+        public var aaw: AAW
     }
 
     /// Total Width Configuration Register
     @Register(bitWidth: 32)
     public struct TWCR {
-        /// Total Width (in units of pixel clock period)
-        @ReadWrite(bits: 16..<28)
-        public var totalw: TOTALW
-
         /// Total Height (in units of horizontal scan line)
         @ReadWrite(bits: 0..<11)
         public var totalh: TOTALH
+
+        /// Total Width (in units of pixel clock period)
+        @ReadWrite(bits: 16..<28)
+        public var totalw: TOTALW
     }
 
     /// Global Control Register
     @Register(bitWidth: 32)
     public struct GCR {
-        /// Horizontal Synchronization Polarity
-        @ReadWrite(bits: 31..<32, as: HSPOLValues.self)
-        public var hspol: HSPOL
-
-        /// Vertical Synchronization Polarity
-        @ReadWrite(bits: 30..<31, as: VSPOLValues.self)
-        public var vspol: VSPOL
-
-        /// Data Enable Polarity
-        @ReadWrite(bits: 29..<30, as: DEPOLValues.self)
-        public var depol: DEPOL
-
-        /// Pixel Clock Polarity
-        @ReadWrite(bits: 28..<29, as: PCPOLValues.self)
-        public var pcpol: PCPOL
-
-        /// Dither Enable
-        @ReadWrite(bits: 16..<17, as: DENValues.self)
-        public var den: DEN
-
-        /// Dither Red Width
-        @ReadOnly(bits: 12..<15)
-        public var drw: DRW
-
-        /// Dither Green Width
-        @ReadOnly(bits: 8..<11)
-        public var dgw: DGW
+        /// LCD-TFT controller enable bit
+        @ReadWrite(bits: 0, as: LTDCENValues.self)
+        public var ltdcen: LTDCEN
 
         /// Dither Blue Width
         @ReadOnly(bits: 4..<7)
         public var dbw: DBW
 
-        /// LCD-TFT controller enable bit
-        @ReadWrite(bits: 0..<1, as: LTDCENValues.self)
-        public var ltdcen: LTDCEN
+        /// Dither Green Width
+        @ReadOnly(bits: 8..<11)
+        public var dgw: DGW
+
+        /// Dither Red Width
+        @ReadOnly(bits: 12..<15)
+        public var drw: DRW
+
+        /// Dither Enable
+        @ReadWrite(bits: 16, as: DENValues.self)
+        public var den: DEN
+
+        /// Pixel Clock Polarity
+        @ReadWrite(bits: 28, as: PCPOLValues.self)
+        public var pcpol: PCPOL
+
+        /// Data Enable Polarity
+        @ReadWrite(bits: 29, as: DEPOLValues.self)
+        public var depol: DEPOL
+
+        /// Vertical Synchronization Polarity
+        @ReadWrite(bits: 30, as: VSPOLValues.self)
+        public var vspol: VSPOL
+
+        /// Horizontal Synchronization Polarity
+        @ReadWrite(bits: 31, as: HSPOLValues.self)
+        public var hspol: HSPOL
     }
 
     /// Shadow Reload Configuration Register
     @Register(bitWidth: 32)
     public struct SRCR {
-        /// Vertical Blanking Reload
-        @ReadWrite(bits: 1..<2, as: VBRValues.self)
-        public var vbr: VBR
-
         /// Immediate Reload
-        @ReadWrite(bits: 0..<1, as: IMRValues.self)
+        @ReadWrite(bits: 0, as: IMRValues.self)
         public var imr: IMR
+
+        /// Vertical Blanking Reload
+        @ReadWrite(bits: 1, as: VBRValues.self)
+        public var vbr: VBR
     }
 
     /// Background Color Configuration Register
@@ -182,61 +182,61 @@ extension LTDC {
     /// Interrupt Enable Register
     @Register(bitWidth: 32)
     public struct IER {
-        /// Register Reload interrupt enable
-        @ReadWrite(bits: 3..<4, as: RRIEValues.self)
-        public var rrie: RRIE
-
-        /// Transfer Error Interrupt Enable
-        @ReadWrite(bits: 2..<3, as: TERRIEValues.self)
-        public var terrie: TERRIE
+        /// Line Interrupt Enable
+        @ReadWrite(bits: 0, as: LIEValues.self)
+        public var lie: LIE
 
         /// FIFO Underrun Interrupt Enable
-        @ReadWrite(bits: 1..<2, as: FUIEValues.self)
+        @ReadWrite(bits: 1, as: FUIEValues.self)
         public var fuie: FUIE
 
-        /// Line Interrupt Enable
-        @ReadWrite(bits: 0..<1, as: LIEValues.self)
-        public var lie: LIE
+        /// Transfer Error Interrupt Enable
+        @ReadWrite(bits: 2, as: TERRIEValues.self)
+        public var terrie: TERRIE
+
+        /// Register Reload interrupt enable
+        @ReadWrite(bits: 3, as: RRIEValues.self)
+        public var rrie: RRIE
     }
 
     /// Interrupt Status Register
     @Register(bitWidth: 32)
     public struct ISR {
-        /// Register Reload Interrupt Flag
-        @ReadOnly(bits: 3..<4)
-        public var rrif: RRIF
-
-        /// Transfer Error interrupt flag
-        @ReadOnly(bits: 2..<3)
-        public var terrif: TERRIF
+        /// Line Interrupt flag
+        @ReadOnly(bits: 0)
+        public var lif: LIF
 
         /// FIFO Underrun Interrupt flag
-        @ReadOnly(bits: 1..<2)
+        @ReadOnly(bits: 1)
         public var fuif: FUIF
 
-        /// Line Interrupt flag
-        @ReadOnly(bits: 0..<1)
-        public var lif: LIF
+        /// Transfer Error interrupt flag
+        @ReadOnly(bits: 2)
+        public var terrif: TERRIF
+
+        /// Register Reload Interrupt Flag
+        @ReadOnly(bits: 3)
+        public var rrif: RRIF
     }
 
     /// Interrupt Clear Register
     @Register(bitWidth: 32)
     public struct ICR {
-        /// Clears Register Reload Interrupt Flag
-        @WriteOnly(bits: 3..<4)
-        public var crrif: CRRIF
-
-        /// Clears the Transfer Error Interrupt Flag
-        @WriteOnly(bits: 2..<3)
-        public var cterrif: CTERRIF
+        /// Clears the Line Interrupt Flag
+        @WriteOnly(bits: 0)
+        public var clif: CLIF
 
         /// Clears the FIFO Underrun Interrupt flag
-        @WriteOnly(bits: 1..<2)
+        @WriteOnly(bits: 1)
         public var cfuif: CFUIF
 
-        /// Clears the Line Interrupt Flag
-        @WriteOnly(bits: 0..<1)
-        public var clif: CLIF
+        /// Clears the Transfer Error Interrupt Flag
+        @WriteOnly(bits: 2)
+        public var cterrif: CTERRIF
+
+        /// Clears Register Reload Interrupt Flag
+        @WriteOnly(bits: 3)
+        public var crrif: CRRIF
     }
 
     /// Line Interrupt Position Configuration Register
@@ -250,33 +250,33 @@ extension LTDC {
     /// Current Position Status Register
     @Register(bitWidth: 32)
     public struct CPSR {
-        /// Current X Position
-        @ReadOnly(bits: 16..<32)
-        public var cxpos: CXPOS
-
         /// Current Y Position
         @ReadOnly(bits: 0..<16)
         public var cypos: CYPOS
+
+        /// Current X Position
+        @ReadOnly(bits: 16..<32)
+        public var cxpos: CXPOS
     }
 
     /// Current Display Status Register
     @Register(bitWidth: 32)
     public struct CDSR {
-        /// Horizontal Synchronization display Status
-        @ReadOnly(bits: 3..<4)
-        public var hsyncs: HSYNCS
-
-        /// Vertical Synchronization display Status
-        @ReadOnly(bits: 2..<3)
-        public var vsyncs: VSYNCS
+        /// Vertical Data Enable display Status
+        @ReadOnly(bits: 0)
+        public var vdes: VDES
 
         /// Horizontal Data Enable display Status
-        @ReadOnly(bits: 1..<2)
+        @ReadOnly(bits: 1)
         public var hdes: HDES
 
-        /// Vertical Data Enable display Status
-        @ReadOnly(bits: 0..<1)
-        public var vdes: VDES
+        /// Vertical Synchronization display Status
+        @ReadOnly(bits: 2)
+        public var vsyncs: VSYNCS
+
+        /// Horizontal Synchronization display Status
+        @ReadOnly(bits: 3)
+        public var hsyncs: HSYNCS
     }
 
     /// Cluster LAYER%s, containing L?CR, L?WHPCR, L?WVPCR, L?CKCR, L?PFCR, L?CACR, L?DCCR, L?BFCR, L?CFBAR, L?CFBLR, L?CFBLNR, L?CLUTWR
@@ -336,57 +336,57 @@ extension LTDC.LAYER {
     /// Layerx Control Register
     @Register(bitWidth: 32)
     public struct CR {
-        /// Color Look-Up Table Enable
-        @ReadWrite(bits: 4..<5, as: CLUTENValues.self)
-        public var cluten: CLUTEN
+        /// Layer Enable
+        @ReadWrite(bits: 0, as: LENValues.self)
+        public var len: LEN
 
         /// Color Keying Enable
-        @ReadWrite(bits: 1..<2, as: COLKENValues.self)
+        @ReadWrite(bits: 1, as: COLKENValues.self)
         public var colken: COLKEN
 
-        /// Layer Enable
-        @ReadWrite(bits: 0..<1, as: LENValues.self)
-        public var len: LEN
+        /// Color Look-Up Table Enable
+        @ReadWrite(bits: 4, as: CLUTENValues.self)
+        public var cluten: CLUTEN
     }
 
     /// Layerx Window Horizontal Position Configuration Register
     @Register(bitWidth: 32)
     public struct WHPCR {
-        /// Window Horizontal Stop Position
-        @ReadWrite(bits: 16..<28)
-        public var whsppos: WHSPPOS
-
         /// Window Horizontal Start Position
         @ReadWrite(bits: 0..<12)
         public var whstpos: WHSTPOS
+
+        /// Window Horizontal Stop Position
+        @ReadWrite(bits: 16..<28)
+        public var whsppos: WHSPPOS
     }
 
     /// Layerx Window Vertical Position Configuration Register
     @Register(bitWidth: 32)
     public struct WVPCR {
-        /// Window Vertical Stop Position
-        @ReadWrite(bits: 16..<27)
-        public var wvsppos: WVSPPOS
-
         /// Window Vertical Start Position
         @ReadWrite(bits: 0..<11)
         public var wvstpos: WVSTPOS
+
+        /// Window Vertical Stop Position
+        @ReadWrite(bits: 16..<27)
+        public var wvsppos: WVSPPOS
     }
 
     /// Layerx Color Keying Configuration Register
     @Register(bitWidth: 32)
     public struct CKCR {
-        /// Color Key Red value
-        @ReadWrite(bits: 16..<24)
-        public var ckred: CKRED
+        /// Color Key Blue value
+        @ReadWrite(bits: 0..<8)
+        public var ckblue: CKBLUE
 
         /// Color Key Green value
         @ReadWrite(bits: 8..<16)
         public var ckgreen: CKGREEN
 
-        /// Color Key Blue value
-        @ReadWrite(bits: 0..<8)
-        public var ckblue: CKBLUE
+        /// Color Key Red value
+        @ReadWrite(bits: 16..<24)
+        public var ckred: CKRED
     }
 
     /// Layerx Pixel Format Configuration Register
@@ -408,33 +408,33 @@ extension LTDC.LAYER {
     /// Layerx Default Color Configuration Register
     @Register(bitWidth: 32)
     public struct DCCR {
-        /// Default Color Alpha
-        @ReadWrite(bits: 24..<32)
-        public var dcalpha: DCALPHA
-
-        /// Default Color Red
-        @ReadWrite(bits: 16..<24)
-        public var dcred: DCRED
+        /// Default Color Blue
+        @ReadWrite(bits: 0..<8)
+        public var dcblue: DCBLUE
 
         /// Default Color Green
         @ReadWrite(bits: 8..<16)
         public var dcgreen: DCGREEN
 
-        /// Default Color Blue
-        @ReadWrite(bits: 0..<8)
-        public var dcblue: DCBLUE
+        /// Default Color Red
+        @ReadWrite(bits: 16..<24)
+        public var dcred: DCRED
+
+        /// Default Color Alpha
+        @ReadWrite(bits: 24..<32)
+        public var dcalpha: DCALPHA
     }
 
     /// Layerx Blending Factors Configuration Register
     @Register(bitWidth: 32)
     public struct BFCR {
-        /// Blending Factor 1
-        @ReadWrite(bits: 8..<11, as: BF1Values.self)
-        public var bf1: BF1
-
         /// Blending Factor 2
         @ReadWrite(bits: 0..<3, as: BF2Values.self)
         public var bf2: BF2
+
+        /// Blending Factor 1
+        @ReadWrite(bits: 8..<11, as: BF1Values.self)
+        public var bf1: BF1
     }
 
     /// Layerx Color Frame Buffer Address Register
@@ -448,13 +448,13 @@ extension LTDC.LAYER {
     /// Layerx Color Frame Buffer Length Register
     @Register(bitWidth: 32)
     public struct CFBLR {
-        /// Color Frame Buffer Pitch in bytes
-        @ReadWrite(bits: 16..<29)
-        public var cfbp: CFBP
-
         /// Color Frame Buffer Line Length
         @ReadWrite(bits: 0..<13)
         public var cfbll: CFBLL
+
+        /// Color Frame Buffer Pitch in bytes
+        @ReadWrite(bits: 16..<29)
+        public var cfbp: CFBP
     }
 
     /// Layerx ColorFrame Buffer Line Number Register
@@ -468,132 +468,156 @@ extension LTDC.LAYER {
     /// Layerx CLUT Write Register
     @Register(bitWidth: 32)
     public struct CLUTWR {
-        /// CLUT Address
-        @WriteOnly(bits: 24..<32)
-        public var clutadd: CLUTADD
-
-        /// Red value
-        @WriteOnly(bits: 16..<24)
-        public var red: RED
+        /// Blue value
+        @WriteOnly(bits: 0..<8)
+        public var blue: BLUE
 
         /// Green value
         @WriteOnly(bits: 8..<16)
         public var green: GREEN
 
-        /// Blue value
-        @WriteOnly(bits: 0..<8)
-        public var blue: BLUE
+        /// Red value
+        @WriteOnly(bits: 16..<24)
+        public var red: RED
+
+        /// CLUT Address
+        @WriteOnly(bits: 24..<32)
+        public var clutadd: CLUTADD
     }
 }
 
 extension LTDC.GCR {
-    public struct HSPOLValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Horizontal synchronization polarity is active low
-        public static let ActiveLow = Self(rawValue: 0x0)
-
-        /// Horizontal synchronization polarity is active high
-        public static let ActiveHigh = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension LTDC.GCR {
-    public struct VSPOLValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Vertical synchronization polarity is active low
-        public static let ActiveLow = Self(rawValue: 0x0)
-
-        /// Vertical synchronization polarity is active high
-        public static let ActiveHigh = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension LTDC.GCR {
-    public struct DEPOLValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Data enable polarity is active low
-        public static let ActiveLow = Self(rawValue: 0x0)
-
-        /// Data enable polarity is active high
-        public static let ActiveHigh = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension LTDC.GCR {
-    public struct PCPOLValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Pixel clock on rising edge
-        public static let RisingEdge = Self(rawValue: 0x0)
-
-        /// Pixel clock on falling edge
-        public static let FallingEdge = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension LTDC.GCR {
-    public struct DENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Dither disabled
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Dither enabled
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension LTDC.GCR {
-    public struct LTDCENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct LTDCENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// LCD-TFT controller disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// LCD-TFT controller enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension LTDC.GCR {
+    public struct DENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Dither disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Dither enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension LTDC.GCR {
+    public struct PCPOLValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Pixel clock on rising edge
+        @export(implementation) @inline(__always)
+        public static var RisingEdge: Self { Self(rawValue: 0x0) }
+
+        /// Pixel clock on falling edge
+        @export(implementation) @inline(__always)
+        public static var FallingEdge: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension LTDC.GCR {
+    public struct DEPOLValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Data enable polarity is active low
+        @export(implementation) @inline(__always)
+        public static var ActiveLow: Self { Self(rawValue: 0x0) }
+
+        /// Data enable polarity is active high
+        @export(implementation) @inline(__always)
+        public static var ActiveHigh: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension LTDC.GCR {
+    public struct VSPOLValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Vertical synchronization polarity is active low
+        @export(implementation) @inline(__always)
+        public static var ActiveLow: Self { Self(rawValue: 0x0) }
+
+        /// Vertical synchronization polarity is active high
+        @export(implementation) @inline(__always)
+        public static var ActiveHigh: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension LTDC.GCR {
+    public struct HSPOLValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Horizontal synchronization polarity is active low
+        @export(implementation) @inline(__always)
+        public static var ActiveLow: Self { Self(rawValue: 0x0) }
+
+        /// Horizontal synchronization polarity is active high
+        @export(implementation) @inline(__always)
+        public static var ActiveHigh: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -601,37 +625,45 @@ extension LTDC.GCR {
 }
 
 extension LTDC.SRCR {
-    public struct VBRValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct IMRValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// This bit is set by software and cleared only by hardware after reload (it cannot be cleared through register write once it is set)
-        public static let NoEffect = Self(rawValue: 0x0)
-
-        /// The shadow registers are reloaded during the vertical blanking period (at the beginning of the first line after the active display area).
-        public static let Reload = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension LTDC.SRCR {
-    public struct IMRValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// This bit is set by software and cleared only by hardware after reload (it cannot be cleared through register write once it is set)
-        public static let NoEffect = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var NoEffect: Self { Self(rawValue: 0x0) }
 
         /// The shadow registers are reloaded immediately. This bit is set by software and cleared only by hardware after reload
-        public static let Reload = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Reload: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension LTDC.SRCR {
+    public struct VBRValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// This bit is set by software and cleared only by hardware after reload (it cannot be cleared through register write once it is set)
+        @export(implementation) @inline(__always)
+        public static var NoEffect: Self { Self(rawValue: 0x0) }
+
+        /// The shadow registers are reloaded during the vertical blanking period (at the beginning of the first line after the active display area).
+        @export(implementation) @inline(__always)
+        public static var Reload: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -639,75 +671,91 @@ extension LTDC.SRCR {
 }
 
 extension LTDC.IER {
-    public struct RRIEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Register reload interrupt disabled
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Register reload interrupt enabled
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension LTDC.IER {
-    public struct TERRIEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Transfer error interrupt disabled
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Transfer error interrupt enabled
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension LTDC.IER {
-    public struct FUIEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// FIFO underrun interrupt disabled
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// FIFO underrun interrupt enabled
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension LTDC.IER {
-    public struct LIEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct LIEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Line interrupt disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Line interrupt enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension LTDC.IER {
+    public struct FUIEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// FIFO underrun interrupt disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// FIFO underrun interrupt enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension LTDC.IER {
+    public struct TERRIEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Transfer error interrupt disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Transfer error interrupt enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension LTDC.IER {
+    public struct RRIEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Register reload interrupt disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Register reload interrupt enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -715,56 +763,68 @@ extension LTDC.IER {
 }
 
 extension LTDC.LAYER.CR {
-    public struct CLUTENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Color look-up table disabled
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Color look-up table enabled
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension LTDC.LAYER.CR {
-    public struct COLKENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Color keying disabled
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Color keying enabled
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension LTDC.LAYER.CR {
-    public struct LENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct LENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Layer disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Layer enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension LTDC.LAYER.CR {
+    public struct COLKENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Color keying disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Color keying enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension LTDC.LAYER.CR {
+    public struct CLUTENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Color look-up table disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Color look-up table enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -772,36 +832,46 @@ extension LTDC.LAYER.CR {
 }
 
 extension LTDC.LAYER.PFCR {
-    public struct PFValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 3
+    public struct PFValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 3 }
 
         /// ARGB8888
-        public static let ARGB8888 = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var ARGB8888: Self { Self(rawValue: 0x0) }
 
         /// RGB888
-        public static let RGB888 = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var RGB888: Self { Self(rawValue: 0x1) }
 
         /// RGB565
-        public static let RGB565 = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public static var RGB565: Self { Self(rawValue: 0x2) }
 
         /// ARGB1555
-        public static let ARGB1555 = Self(rawValue: 0x3)
+        @export(implementation) @inline(__always)
+        public static var ARGB1555: Self { Self(rawValue: 0x3) }
 
         /// ARGB4444
-        public static let ARGB4444 = Self(rawValue: 0x4)
+        @export(implementation) @inline(__always)
+        public static var ARGB4444: Self { Self(rawValue: 0x4) }
 
         /// L8 (8-bit luminance)
-        public static let L8 = Self(rawValue: 0x5)
+        @export(implementation) @inline(__always)
+        public static var L8: Self { Self(rawValue: 0x5) }
 
         /// AL44 (4-bit alpha, 4-bit luminance)
-        public static let AL44 = Self(rawValue: 0x6)
+        @export(implementation) @inline(__always)
+        public static var AL44: Self { Self(rawValue: 0x6) }
 
         /// AL88 (8-bit alpha, 8-bit luminance)
-        public static let AL88 = Self(rawValue: 0x7)
+        @export(implementation) @inline(__always)
+        public static var AL88: Self { Self(rawValue: 0x7) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -809,37 +879,45 @@ extension LTDC.LAYER.PFCR {
 }
 
 extension LTDC.LAYER.BFCR {
-    public struct BF1Values: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 3
-
-        /// BF1 = constant alpha
-        public static let Constant = Self(rawValue: 0x4)
-
-        /// BF1 = pixel alpha * constant alpha
-        public static let Pixel = Self(rawValue: 0x6)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension LTDC.LAYER.BFCR {
-    public struct BF2Values: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 3
+    public struct BF2Values: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 3 }
 
         /// BF2 = 1 - constant alpha
-        public static let Constant = Self(rawValue: 0x5)
+        @export(implementation) @inline(__always)
+        public static var Constant: Self { Self(rawValue: 0x5) }
 
         /// BF2 = 1 - pixel alpha * constant alpha
-        public static let Pixel = Self(rawValue: 0x7)
+        @export(implementation) @inline(__always)
+        public static var Pixel: Self { Self(rawValue: 0x7) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension LTDC.LAYER.BFCR {
+    public struct BF1Values: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 3 }
+
+        /// BF1 = constant alpha
+        @export(implementation) @inline(__always)
+        public static var Constant: Self { Self(rawValue: 0x4) }
+
+        /// BF1 = pixel alpha * constant alpha
+        @export(implementation) @inline(__always)
+        public static var Pixel: Self { Self(rawValue: 0x6) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }

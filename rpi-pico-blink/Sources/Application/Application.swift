@@ -14,7 +14,7 @@ import RP2040
 @main
 struct Application {
   // swift-format-ignore: NeverUseImplicitlyUnwrappedOptionals
-  static var board: RP2040! = nil
+  nonisolated(unsafe) static var board: RP2040! = nil
 
   static func main() {
     board = RP2040()

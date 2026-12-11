@@ -27,19 +27,19 @@ extension STK {
     @Register(bitWidth: 32)
     public struct CSR {
         /// Counter enable
-        @ReadWrite(bits: 0..<1)
+        @ReadWrite(bits: 0)
         public var enable: ENABLE
 
         /// SysTick exception request enable
-        @ReadWrite(bits: 1..<2)
+        @ReadWrite(bits: 1)
         public var tickint: TICKINT
 
         /// Clock source selection
-        @ReadWrite(bits: 2..<3)
+        @ReadWrite(bits: 2)
         public var clksource: CLKSOURCE
 
         /// COUNTFLAG
-        @ReadWrite(bits: 16..<17)
+        @ReadWrite(bits: 16)
         public var countflag: COUNTFLAG
     }
 
@@ -67,11 +67,11 @@ extension STK {
         public var tenms: TENMS
 
         /// SKEW flag: Indicates whether the TENMS value is exact
-        @ReadWrite(bits: 30..<31)
+        @ReadWrite(bits: 30)
         public var skew: SKEW
 
         /// NOREF flag. Reads as zero
-        @ReadWrite(bits: 31..<32)
+        @ReadWrite(bits: 31)
         public var noref: NOREF
     }
 }

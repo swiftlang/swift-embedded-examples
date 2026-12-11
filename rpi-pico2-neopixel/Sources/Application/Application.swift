@@ -9,6 +9,7 @@
 //
 //===----------------------------------------------------------------------===//
 
+import MMIO
 import RP2350
 
 // swift-format-ignore: AlwaysUseLowerCamelCase

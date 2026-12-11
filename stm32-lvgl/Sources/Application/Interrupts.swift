@@ -44,7 +44,7 @@ extension Main {
   }
 }
 
-var uptimeInMs = 0
+nonisolated(unsafe) var uptimeInMs = 0
 
 extension Main {
   static func initSysTick() {
@@ -79,8 +79,8 @@ func SystickTimerISR() {
 // expected to only perform trivial operations. lcdInterruptVerticalSyncEnabled
 // is allowed to change.
 
-var lcdInterruptVerticalSyncHandler: (() -> Void)? = nil
-var lcdInterruptVerticalSyncEnabled: Bool = false
+nonisolated(unsafe) var lcdInterruptVerticalSyncHandler: (() -> Void)? = nil
+nonisolated(unsafe) var lcdInterruptVerticalSyncEnabled: Bool = false
 
 @_cdecl("LtdcIntHandlerISR")
 func LtdcIntHandlerISR() {
