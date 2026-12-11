@@ -9,7 +9,8 @@ More information:
 
 The SVDs used in this repo have been copied from the following sources.
 
-| file                 | source                                                               |
-|----------------------|----------------------------------------------------------------------|
-| `rp2040.patched.svd` | https://github.com/rp-rs/rp2040-pac/blob/main/svd/rp2040.svd.patched |
-| `rp2350.patched.svd` | https://github.com/rp-rs/rp235x-pac/blob/main/svd/RP2350.svd.patched |
+| file                    | source                                                                   |
+|-------------------------|--------------------------------------------------------------------------|
+| `rp2040.patched.svd`    | https://github.com/rp-rs/rp2040-pac/blob/main/svd/rp2040.svd.patched     |
+| `rp235x.patched.svd`    | https://github.com/rp-rs/rp235x-pac/blob/main/svd/RP2350.svd.patched     |
+| `stm32f7x6.patched.svd` | https://github.com/stm32-rs/stm32-rs/blob/v0.15.1/devices/stm32f7x6.yaml |
