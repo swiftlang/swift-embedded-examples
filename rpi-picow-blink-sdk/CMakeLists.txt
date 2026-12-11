@@ -94,4 +94,26 @@ target_compile_options(swift-blinky PUBLIC
         ${IMPLICIT_INCLUDES}
     >")
 
+# Link the Embedded platform libraries (heap, print and locking hooks) when the
+# toolchain provides them; older toolchains are unaffected.
+execute_process(
+    COMMAND swiftc -print-target-info -target armv6m-none-none-eabi
+    OUTPUT_VARIABLE swift_target_info
+    RESULT_VARIABLE swift_target_info_result
+    ERROR_QUIET
+)
+if(swift_target_info_result EQUAL 0)
+    string(JSON swift_resource_dir ERROR_VARIABLE swift_json_error
+           GET "${swift_target_info}" paths runtimeResourcePath)
+    set(swift_platform_dir "${swift_resource_dir}/embedded/armv6m-none-none-eabi")
+    if(EXISTS "${swift_platform_dir}/libswiftEmbeddedPlatformPOSIX.a" AND
+       EXISTS "${swift_platform_dir}/libswiftEmbeddedPlatformSingleThreaded.a")
+        # The newlib in the Arm GNU toolchain has no posix_memalign.
+        target_sources(swift-blinky PRIVATE Stubs.c)
+        target_link_libraries(swift-blinky
+            "${swift_platform_dir}/libswiftEmbeddedPlatformPOSIX.a"
+            "${swift_platform_dir}/libswiftEmbeddedPlatformSingleThreaded.a")
+    endif()
+endif()
+
 pico_add_extra_outputs(swift-blinky)

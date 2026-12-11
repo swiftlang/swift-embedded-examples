@@ -53,6 +53,15 @@ target_sources(app PRIVATE Stubs.c)
 add_library(app_swift OBJECT Main.swift)
 
 add_dependencies(app_swift syscall_list_h_target)
+
+# Zephyr generates headers (e.g. kobj-types-enum.h) that the bridging header
+# pulls in, so make sure they all exist before Swift builds its precompiled
+# header. Only depend on the targets this Zephyr version actually defines.
+foreach(zephyr_generated_target zephyr_generated_headers kobj_types_h_target driver_validation_h_target)
+    if(TARGET ${zephyr_generated_target})
+        add_dependencies(app_swift ${zephyr_generated_target})
+    endif()
+endforeach()
 target_compile_options(app_swift PRIVATE
     -parse-as-library
 
