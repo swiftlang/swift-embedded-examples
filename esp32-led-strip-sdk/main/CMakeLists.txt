@@ -48,3 +48,28 @@ idf_component_register_swift(
     BRIDGING_HEADER ${CMAKE_CURRENT_LIST_DIR}/BridgingHeader.h
     SRCS Main.swift LedStrip.swift
 )
+
+# ------------------------------------------------------------------------------
+# Step 3: Link the Embedded platform libraries
+# ------------------------------------------------------------------------------
+# Recent toolchains ship the runtime hooks the Embedded standard library calls
+# (heap allocation, print, locking) as libraries that the program has to link.
+# Ask the active toolchain where they are, and link them when both exist, so
+# older toolchains keep working as before.
+execute_process(
+    COMMAND swiftc -print-target-info -target riscv32-none-none-eabi
+    OUTPUT_VARIABLE swift_target_info
+    RESULT_VARIABLE swift_target_info_result
+    ERROR_QUIET
+)
+if(swift_target_info_result EQUAL 0)
+    string(JSON swift_resource_dir ERROR_VARIABLE swift_json_error
+           GET "${swift_target_info}" paths runtimeResourcePath)
+    set(swift_platform_dir "${swift_resource_dir}/embedded/riscv32-none-none-eabi")
+    if(EXISTS "${swift_platform_dir}/libswiftEmbeddedPlatformPOSIX.a" AND
+       EXISTS "${swift_platform_dir}/libswiftEmbeddedPlatformSingleThreaded.a")
+        target_link_libraries(${COMPONENT_LIB} PUBLIC
+            "${swift_platform_dir}/libswiftEmbeddedPlatformPOSIX.a"
+            "${swift_platform_dir}/libswiftEmbeddedPlatformSingleThreaded.a")
+    endif()
+endif()
