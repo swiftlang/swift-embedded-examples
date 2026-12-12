@@ -4,25 +4,22 @@ Learn what external system dependencies to expect from Embedded Swift compilatio
 
 Embedded Swift minimizes external dependencies (that is, functions that need to be available at link-time), but they still exist. There are generally two categories of dependencies: (1) functions that the Swift standard library or Embedded Swift runtime need to call, and (2) functions/symbols that are implicitly added by LLVM and the compiler pipeline.
 
-For (1), external dependencies are only used based on actual usage of the program under compilation:
+For (1), the Embedded Swift runtime and standard library call into the `SwiftPlatform` abstraction layer (`import SwiftPlatform`). Entry points are only referenced when the program actually uses the corresponding feature:
 
-- instantiating a class, or using UnsafeMutablePointer.allocate()
-  - dependency: `int posix_memalign(void **, size_t, size_t);`
-  - dependency: `void free(void *);`
-- using print()
-  - dependency: `int putchar(int);`
-- using Hashable, Set, Dictionary, or random-number generating APIs
-  - dependency: `void arc4random_buf(void *, size_t);`
+- instantiating a class, or using `UnsafeMutablePointer.allocate()`
+  - dependency: `_swift_allocate`, `_swift_deallocate` (and `_swift_typedAllocate`, `_swift_typedDeallocate` when using typed allocation)
+- using `print()` or `debugPrint()`
+  - dependency: `_swift_lockStandardOutput`, `_swift_unlockStandardOutput`, `_swift_writeToStandardOutput`
+- reporting runtime traps (`precondition`, `assertionFailure`, `fatalError`)
+  - dependency: `_swift_reportError`, `_swift_reportErrorAt`
+- using `Hashable`, `Set`, `Dictionary`, or `SystemRandomNumberGenerator`
+  - dependency: `_swift_generateRandom`, `_swift_generateRandomHashSeed`
 - **dynamic exclusivity checking** (enabled with `-enforce-exclusivity=checked`)
-  - for single-threaded environments, link `swiftExclusivitySingleThreaded` library
-  - for multi-threaded environments that support C++11 thread-local storage, link `swiftExclusivityC11ThreadLocal`
-  - for environments where neither of the above will suffice
-    - dependency: `void * _swift_getExclusivityTLS()`
-    - dependency: void `_swift_setExclusivityTLS(void *newValue)`
-- using `Synchronization.Mutex`, one of:
-  - implement the `_swift_mutex_*` functions documented in the [platform abstraction header](https://github.com/swiftlang/swift/blob/main/stdlib/public/EmbeddedPlatform/swift/EmbeddedPlatform.h), or
-  - for single-threaded, link swiftEmbeddedPlatformSingleThreaded
-  - for multi-threaded link swiftEmbeddedPlatformMultiThreadedPOSIX (POSIX libc) or swiftEmbeddedPlatformMultiThreadedDarwin (for Apple platforms)
+  - dependency: `_swift_tls_init`, `_swift_tls_get`, `_swift_tls_set`, `_swift_thread_isMain`
+- using `Synchronization.Mutex`
+  - dependency: `_swift_mutex_init`, `_swift_mutex_destroy`, `_swift_mutex_lock`, `_swift_mutex_unlock`, `_swift_mutex_tryLock`
+
+You can satisfy these dependencies by depending on the `EmbeddedPlatform` target in this repository, linking the prebuilt `swiftEmbeddedPlatform*` static libraries shipped with the toolchain, or implementing the entry points yourself via `import SwiftPlatform`. See <doc:PortingToNewPlatforms> for details.
 
 For (2), external dependencies are also triggered by specific code needing them, but they are somewhat lower-level patterns where it might not be obvious that such patterns should cause external dependencies:
 
