@@ -28,6 +28,9 @@ add_compile_options(
     # Use software floating point operations matching GCC
     "$<$<COMPILE_LANGUAGE:Swift>:SHELL:-Xcc -mfloat-abi=soft>"
 
+    # Work around https://github.com/swiftlang/swift/issues/95415
+    "$<$<COMPILE_LANGUAGE:Swift>:SHELL:-Xcc -D__ARM_BF16_H>"
+
     # Use compacted C enums matching GCC
     "$<$<COMPILE_LANGUAGE:Swift>:SHELL:-Xcc -fshort-enums>"
 
