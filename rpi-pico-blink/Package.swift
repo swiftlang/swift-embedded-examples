@@ -11,10 +11,18 @@ let package = Package(
   products: [
     .executable(name: "Application", targets: ["Application"])
   ],
+  dependencies: [
+    .package(
+      name: "swift-embedded-examples", path: "..", traits: ["StaticHeap"])
+  ],
   targets: [
     .executableTarget(
       name: "Application",
-      dependencies: ["RP2040"],
+      dependencies: [
+        "RP2040",
+        .product(
+          name: "EmbeddedPlatform", package: "swift-embedded-examples"),
+      ],
       linkerSettings: [
         .unsafeFlags(["-Xlinker", "-map", "-Xlinker", linkerMap])
       ]),
