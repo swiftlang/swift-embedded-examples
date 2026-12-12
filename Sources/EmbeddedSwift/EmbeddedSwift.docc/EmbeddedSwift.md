@@ -1,4 +1,4 @@
-# Embedded Swift
+# ``EmbeddedSwift``
 
 Develop baremetal, embedded, and standalone software in Swift using Embedded Swift's compilation and language mode.
 
@@ -15,7 +15,7 @@ Embedded Swift is strictly a *subset* of the Swift language, not a separate dial
 Boards with active community support include the Raspberry Pi Pico, various STM32 development boards, several ESP32 variants, and nRF52840-based boards, with more platforms being regularly added as the community grows. Whichever hardware you target, you can choose between integrating with an existing vendor SDK or writing fully baremetal code for maximum control.
 
 @Metadata {
-    @TechnologyRoot
+    @DisplayName("Embedded Swift")
     @TitleHeading("Platforms")
 }
 
