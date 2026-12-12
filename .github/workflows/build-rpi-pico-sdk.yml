@@ -25,8 +25,12 @@ jobs:
         example:
           - name: rpi-pico-blink-sdk
             board: pico
+          - name: rpi-pico-blink-sdk
+            board: pico2
           - name: rpi-picow-blink-sdk
             board: pico_w
+          - name: rpi-picow-blink-sdk
+            board: pico2_w
           - name: harmony
             board: pico_w
 

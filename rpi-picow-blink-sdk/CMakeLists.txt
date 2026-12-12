@@ -8,6 +8,19 @@ project(swift-blinky)
 pico_sdk_init()
 enable_language(Swift)
 
+set(SWIFT_TARGET "armv6m-none-none-eabi") # default for rp2040
+
+if(PICO_PLATFORM STREQUAL "rp2350-arm-s")
+    message(STATUS "PICO_PLATFORM is set to rp2350-arm-s, using armv7em")
+    set(SWIFT_TARGET "armv7em-none-none-eabi")
+    list(APPEND CLANG_ARCH_ABI_FLAGS "-Xcc -mfloat-abi=soft")
+elseif(PICO_PLATFORM STREQUAL "rp2040")
+    message(STATUS "PICO_PLATFORM is set to RP2040, using armv6m")
+    list(APPEND CLANG_ARCH_ABI_FLAGS "-Xcc -mfloat-abi=soft")
+else()
+    message(FATAL_ERROR "Unsupported PICO_PLATFORM '${PICO_PLATFORM}' for rpi-picow-blink-sdk. Supported platforms: rp2040, rp2350-arm-s. The rp2350-riscv platform is not supported because this example is only built and tested for Arm targets.")
+endif()
+
 add_executable(swift-blinky
     # Source files:
     Main.swift
@@ -82,11 +95,12 @@ endforeach()
 
 target_compile_options(swift-blinky PUBLIC
     "$<$<COMPILE_LANGUAGE:Swift>:SHELL:
-        -target armv6m-none-none-eabi
+        -target ${SWIFT_TARGET}
         -enable-experimental-feature Embedded
         -parse-as-library
         -module-name swift_blinky
         
+        ${CLANG_ARCH_ABI_FLAGS}
         -Xcc -fshort-enums
         -Xfrontend -function-sections
         -import-bridging-header ${CMAKE_CURRENT_LIST_DIR}/BridgingHeader.h
