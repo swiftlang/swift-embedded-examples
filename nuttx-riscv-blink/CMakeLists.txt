@@ -1,4 +1,7 @@
-cmake_minimum_required(VERSION 3.14...3.30)
+cmake_minimum_required(VERSION 3.29)
+
+set(CMAKE_Swift_COMPILATION_MODE wholemodule)
+set(CMAKE_Swift_COMPILER_WORKS YES)
 
 project(blink
     VERSION 1.0
@@ -9,6 +12,8 @@ project(blink
 if("${CMAKE_Swift_COMPILER_VERSION}" VERSION_LESS 6.1)
     message(FATAL_ERROR "Swift 6.1 or later is required")
 endif()
+
+include(${CMAKE_SOURCE_DIR}/../Tools/CMake/SwiftPM.cmake)
 
 if(POLICY CMP0169)
     # allow to call FetchContent_Populate directly
@@ -73,10 +78,27 @@ else()
         message(STATUS "BOARD_CONFIG: ${BOARD_CONFIG}")
     endif()
 
+    # Build EmbeddedPlatform natively in CMake via SwiftPM.cmake.
+    add_compile_options(
+        "$<$<COMPILE_LANGUAGE:Swift>:SHELL:
+            -target riscv32-none-none-eabi
+            -enable-experimental-feature Embedded
+            -parse-as-library
+            -Xcc -march=rv32imafdc_zicsr_zifencei
+            -target-cpu generic-rv32
+            -Xcc -mabi=ilp32d
+            -Xfrontend -function-sections
+            -Xfrontend -disable-stack-protector
+            -Xfrontend -enable-single-module-llvm-emission
+        >")
+
+    swift_package_dependency(
+        PATH "${CMAKE_SOURCE_DIR}/.."
+        TRAITS POSIXHeap
+    )
+
     # Send swift-blinky example to nuttx-apps path
     file(COPY ${CMAKE_SOURCE_DIR}/leds_swift DESTINATION ${apps_SOURCE_DIR}/examples)
-    file(COPY ${CMAKE_SOURCE_DIR}/../Sources/EmbeddedPlatform/EmbeddedPlatform.swift DESTINATION ${apps_SOURCE_DIR}/examples/leds_swift)
-    file(COPY ${CMAKE_SOURCE_DIR}/../Sources/EmbeddedPlatform/Allocator.swift DESTINATION ${apps_SOURCE_DIR}/examples/leds_swift)
     file(COPY ${CMAKE_SOURCE_DIR}/defconfig DESTINATION ${nuttx_SOURCE_DIR}/boards/risc-v/qemu-rv/rv-virt/configs/leds_swift)
 
     add_custom_target(distclean
@@ -98,16 +120,16 @@ else()
 
     add_custom_target(copy_swift_example
         COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_SOURCE_DIR}/leds_swift ${apps_SOURCE_DIR}/examples/leds_swift
-        COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/../Sources/EmbeddedPlatform/EmbeddedPlatform.swift ${apps_SOURCE_DIR}/examples/leds_swift/EmbeddedPlatform.swift
-        COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/../Sources/EmbeddedPlatform/Allocator.swift ${apps_SOURCE_DIR}/examples/leds_swift/Allocator.swift
         COMMENT "Copying leds_swift example to nuttx-apps"
     )
 
     add_custom_target(build_nuttx ALL
         COMMAND ${CMAKE_COMMAND} -E chdir ${nuttx_SOURCE_DIR}
-        ${CMAKE_COMMAND} -E env PATH=${nuttx_SOURCE_DIR}/tools:$ENV{PATH}
+        ${CMAKE_COMMAND} -E env
+            PATH=${nuttx_SOURCE_DIR}/tools:$ENV{PATH}
+            EXTRA_LIBS=$<TARGET_FILE:swift-embedded-examples::EmbeddedPlatform>
         make ${TRACEFLAG} -j ${JOB_POOLS}
-        DEPENDS copy_swift_example
+        DEPENDS copy_swift_example swift-embedded-examples::EmbeddedPlatform
         COMMENT "Building NuttX"
     )
 
