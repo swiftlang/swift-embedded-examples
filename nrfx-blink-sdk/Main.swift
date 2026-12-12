@@ -12,6 +12,8 @@
 @main
 struct Main {
   static func main() {
+    print("Hello from Swift on Zephyr!")
+
     // Note: & in Swift is not the "address of" operator, but on a global variable declared in C
     // it will give the correct address of the global.
     gpio_pin_configure_dt(
