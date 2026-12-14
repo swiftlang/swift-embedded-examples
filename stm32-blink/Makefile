@@ -15,7 +15,7 @@ TOOLSROOT        := $(REPOROOT)/Tools
 TOOLSET          := $(TOOLSROOT)/Toolsets/stm32f74x.json
 MACHO2BIN        := $(TOOLSROOT)/macho2bin.py
 SWIFT_BUILD      := swift build
-BUILD_SYSTEM     := native
+BUILD_SYSTEM     := swiftbuild
 
 # Flags
 ARCH             := armv7em

@@ -15,7 +15,7 @@ TOOLSROOT        := $(REPOROOT)/Tools
 TOOLSET          := $(TOOLSROOT)/Toolsets/pico.json
 MACHO2UF2        := $(TOOLSROOT)/macho2uf2.py
 SWIFT_BUILD      := swift build
-BUILD_SYSTEM     := native
+BUILD_SYSTEM     := swiftbuild
 
 # Flags
 PICO_FAMILY      := rp2040
