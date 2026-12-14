@@ -15,7 +15,7 @@ TOOLSROOT        := $(REPOROOT)/Tools
 MACHO2UF2        := $(TOOLSROOT)/macho2uf2.py
 MACHO2ELF        := $(TOOLSROOT)/macho2elf.py
 SWIFT_BUILD      := swift build
-BUILD_SYSTEM     := native
+BUILD_SYSTEM     := swiftbuild
 
 # Board-specific configuration
 ifndef BOARD

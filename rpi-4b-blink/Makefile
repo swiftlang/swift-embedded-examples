@@ -15,7 +15,7 @@ TOOLSROOT        := $(REPOROOT)/Tools
 TOOLSET          := $(TOOLSROOT)/Toolsets/rpi-5-elf.json
 LLVM_OBJCOPY     := llvm-objcopy
 SWIFT_BUILD      := swift build
-BUILD_SYSTEM     := native
+BUILD_SYSTEM     := swiftbuild
 
 # Flags
 ARCH             := aarch64

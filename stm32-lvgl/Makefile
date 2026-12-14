@@ -15,10 +15,9 @@ TOOLSROOT        := $(REPOROOT)/Tools
 TOOLSET          := $(CURDIR)/toolset.json
 ELF2HEX          := $(TOOLSROOT)/elf2hex.py
 SWIFT_BUILD      := swift build
-BUILD_SYSTEM     := native
+BUILD_SYSTEM     := swiftbuild
 NM               := nm
 LLVM_TOOLCHAIN   := $(CURDIR)/llvm-toolchain
-BUILD_SYSTEM     := native
 
 # The swiftbuild backend runs compile tasks from outside the package directory, so the relative
 # include path in toolset.json must be absolute. Generate a patched copy for that backend; the
