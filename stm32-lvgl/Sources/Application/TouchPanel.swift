@@ -16,7 +16,8 @@ struct TouchData {
 }
 
 enum TouchPanel {
-  static let touchPanel = I2C.init(interface: .i2c3, deviceAddress: 0x38)
+  nonisolated(unsafe) static let touchPanel = I2C.init(
+    interface: .i2c3, deviceAddress: 0x38)
 
   static func initialize() {
     // Init the touch controller

@@ -17,10 +17,10 @@ public struct RP2040Hardware {
   static var setAliasMask: UInt { 2 << 12 }
   static var clearAliasMask: UInt { 3 << 12 }
 
-  static var initialized = false
+  nonisolated(unsafe) static var initialized = false
 
-  public static var systemClockHz = UInt32(0)
-  public static var referenceClockHz = UInt32(0)
+  nonisolated(unsafe) public static var systemClockHz = UInt32(0)
+  nonisolated(unsafe) public static var referenceClockHz = UInt32(0)
 
   public init() {
     if !RP2040Hardware.initialized {

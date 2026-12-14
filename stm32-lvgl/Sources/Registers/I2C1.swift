@@ -55,35 +55,35 @@ extension I2C1 {
     @Register(bitWidth: 32)
     public struct CR1 {
         /// Peripheral enable
-        @ReadWrite(bits: 0..<1, as: PEValues.self)
+        @ReadWrite(bits: 0, as: PEValues.self)
         public var pe: PE
 
         /// TX Interrupt enable
-        @ReadWrite(bits: 1..<2, as: TXIEValues.self)
+        @ReadWrite(bits: 1, as: TXIEValues.self)
         public var txie: TXIE
 
         /// RX Interrupt enable
-        @ReadWrite(bits: 2..<3, as: RXIEValues.self)
+        @ReadWrite(bits: 2, as: RXIEValues.self)
         public var rxie: RXIE
 
         /// Address match interrupt enable (slave only)
-        @ReadWrite(bits: 3..<4, as: ADDRIEValues.self)
+        @ReadWrite(bits: 3, as: ADDRIEValues.self)
         public var addrie: ADDRIE
 
         /// Not acknowledge received interrupt enable
-        @ReadWrite(bits: 4..<5, as: NACKIEValues.self)
+        @ReadWrite(bits: 4, as: NACKIEValues.self)
         public var nackie: NACKIE
 
         /// STOP detection Interrupt enable
-        @ReadWrite(bits: 5..<6, as: STOPIEValues.self)
+        @ReadWrite(bits: 5, as: STOPIEValues.self)
         public var stopie: STOPIE
 
         /// Transfer Complete interrupt enable
-        @ReadWrite(bits: 6..<7, as: TCIEValues.self)
+        @ReadWrite(bits: 6, as: TCIEValues.self)
         public var tcie: TCIE
 
         /// Error interrupts enable
-        @ReadWrite(bits: 7..<8, as: ERRIEValues.self)
+        @ReadWrite(bits: 7, as: ERRIEValues.self)
         public var errie: ERRIE
 
         /// Digital noise filter
@@ -91,96 +91,96 @@ extension I2C1 {
         public var dnf: DNF
 
         /// Analog noise filter OFF
-        @ReadWrite(bits: 12..<13, as: ANFOFFValues.self)
+        @ReadWrite(bits: 12, as: ANFOFFValues.self)
         public var anfoff: ANFOFF
 
         /// DMA transmission requests enable
-        @ReadWrite(bits: 14..<15, as: TXDMAENValues.self)
+        @ReadWrite(bits: 14, as: TXDMAENValues.self)
         public var txdmaen: TXDMAEN
 
         /// DMA reception requests enable
-        @ReadWrite(bits: 15..<16, as: RXDMAENValues.self)
+        @ReadWrite(bits: 15, as: RXDMAENValues.self)
         public var rxdmaen: RXDMAEN
 
         /// Slave byte control
-        @ReadWrite(bits: 16..<17, as: SBCValues.self)
+        @ReadWrite(bits: 16, as: SBCValues.self)
         public var sbc: SBC
 
         /// Clock stretching disable
-        @ReadWrite(bits: 17..<18, as: NOSTRETCHValues.self)
+        @ReadWrite(bits: 17, as: NOSTRETCHValues.self)
         public var nostretch: NOSTRETCH
 
         /// Wakeup from STOP enable
-        @ReadWrite(bits: 18..<19, as: WUPENValues.self)
+        @ReadWrite(bits: 18, as: WUPENValues.self)
         public var wupen: WUPEN
 
         /// General call enable
-        @ReadWrite(bits: 19..<20, as: GCENValues.self)
+        @ReadWrite(bits: 19, as: GCENValues.self)
         public var gcen: GCEN
 
         /// SMBus Host address enable
-        @ReadWrite(bits: 20..<21, as: SMBHENValues.self)
+        @ReadWrite(bits: 20, as: SMBHENValues.self)
         public var smbhen: SMBHEN
 
         /// SMBus Device Default address enable
-        @ReadWrite(bits: 21..<22, as: SMBDENValues.self)
+        @ReadWrite(bits: 21, as: SMBDENValues.self)
         public var smbden: SMBDEN
 
         /// SMBUS alert enable
-        @ReadWrite(bits: 22..<23, as: ALERTENValues.self)
+        @ReadWrite(bits: 22, as: ALERTENValues.self)
         public var alerten: ALERTEN
 
         /// PEC enable
-        @ReadWrite(bits: 23..<24, as: PECENValues.self)
+        @ReadWrite(bits: 23, as: PECENValues.self)
         public var pecen: PECEN
     }
 
     /// Control register 2
     @Register(bitWidth: 32)
     public struct CR2 {
-        /// Packet error checking byte
-        @ReadWrite(bits: 26..<27)
-        public var pecbyte: PECBYTE
+        /// Slave address bit (master mode)
+        @ReadWrite(bits: 0..<10)
+        public var sadd: SADD
 
-        /// Automatic end mode (master mode)
-        @ReadWrite(bits: 25..<26, as: AUTOENDValues.self)
-        public var autoend: AUTOEND
+        /// Transfer direction (master mode)
+        @ReadWrite(bits: 10, as: RD_WRNValues.self)
+        public var rd_wrn: RD_WRN
 
-        /// NBYTES reload mode
-        @ReadWrite(bits: 24..<25, as: RELOADValues.self)
-        public var reload: RELOAD
+        /// 10-bit addressing mode (master mode)
+        @ReadWrite(bits: 11, as: ADD10Values.self)
+        public var add10: ADD10
+
+        /// 10-bit address header only read direction (master receiver mode)
+        @ReadWrite(bits: 12, as: HEAD10RValues.self)
+        public var head10r: HEAD10R
+
+        /// Start generation
+        @ReadWrite(bits: 13)
+        public var start: START
+
+        /// Stop generation (master mode)
+        @ReadWrite(bits: 14)
+        public var stop: STOP
+
+        /// NACK generation (slave mode)
+        @ReadWrite(bits: 15)
+        public var nack: NACK
 
         /// Number of bytes
         @ReadWrite(bits: 16..<24)
         public var nbytes: NBYTES
 
-        /// NACK generation (slave mode)
-        @ReadWrite(bits: 15..<16)
-        public var nack: NACK
+        /// NBYTES reload mode
+        @ReadWrite(bits: 24, as: RELOADValues.self)
+        public var reload: RELOAD
 
-        /// Stop generation (master mode)
-        @ReadWrite(bits: 14..<15)
-        public var stop: STOP
+        /// Automatic end mode (master mode)
+        @ReadWrite(bits: 25, as: AUTOENDValues.self)
+        public var autoend: AUTOEND
 
-        /// Start generation
-        @ReadWrite(bits: 13..<14)
-        public var start: START
-
-        /// 10-bit address header only read direction (master receiver mode)
-        @ReadWrite(bits: 12..<13, as: HEAD10RValues.self)
-        public var head10r: HEAD10R
-
-        /// 10-bit addressing mode (master mode)
-        @ReadWrite(bits: 11..<12, as: ADD10Values.self)
-        public var add10: ADD10
-
-        /// Transfer direction (master mode)
-        @ReadWrite(bits: 10..<11, as: RD_WRNValues.self)
-        public var rd_wrn: RD_WRN
-
-        /// Slave address bit (master mode)
-        @ReadWrite(bits: 0..<10)
-        public var sadd: SADD
+        /// Packet error checking byte
+        @ReadWrite(bits: 26)
+        public var pecbyte: PECBYTE
     }
 
     /// Own address register 1
@@ -191,11 +191,11 @@ extension I2C1 {
         public var oa1: OA1
 
         /// Own Address 1 10-bit mode
-        @ReadWrite(bits: 10..<11, as: OA1MODEValues.self)
+        @ReadWrite(bits: 10, as: OA1MODEValues.self)
         public var oa1mode: OA1MODE
 
         /// Own Address 1 enable
-        @ReadWrite(bits: 15..<16, as: OA1ENValues.self)
+        @ReadWrite(bits: 15, as: OA1ENValues.self)
         public var oa1en: OA1EN
     }
 
@@ -211,7 +211,7 @@ extension I2C1 {
         public var oa2msk: OA2MSK
 
         /// Own Address 2 enable
-        @ReadWrite(bits: 15..<16, as: OA2ENValues.self)
+        @ReadWrite(bits: 15, as: OA2ENValues.self)
         public var oa2en: OA2EN
     }
 
@@ -247,11 +247,11 @@ extension I2C1 {
         public var timeouta: TIMEOUTA
 
         /// Idle clock timeout detection
-        @ReadWrite(bits: 12..<13, as: TIDLEValues.self)
+        @ReadWrite(bits: 12, as: TIDLEValues.self)
         public var tidle: TIDLE
 
         /// Clock timeout enable
-        @ReadWrite(bits: 15..<16, as: TIMOUTENValues.self)
+        @ReadWrite(bits: 15, as: TIMOUTENValues.self)
         public var timouten: TIMOUTEN
 
         /// Bus timeout B
@@ -259,120 +259,120 @@ extension I2C1 {
         public var timeoutb: TIMEOUTB
 
         /// Extended clock timeout enable
-        @ReadWrite(bits: 31..<32, as: TEXTENValues.self)
+        @ReadWrite(bits: 31, as: TEXTENValues.self)
         public var texten: TEXTEN
     }
 
     /// Interrupt and Status register
     @Register(bitWidth: 32)
     public struct ISR {
+        /// Transmit data register empty (transmitters)
+        @ReadWrite(bits: 0)
+        public var txe: TXE
+
+        /// Transmit interrupt status (transmitters)
+        @ReadWrite(bits: 1)
+        public var txis: TXIS
+
+        /// Receive data register not empty (receivers)
+        @ReadOnly(bits: 2)
+        public var rxne: RXNE
+
+        /// Address matched (slave mode)
+        @ReadOnly(bits: 3)
+        public var addr: ADDR
+
+        /// Not acknowledge received flag
+        @ReadOnly(bits: 4)
+        public var nackf: NACKF
+
+        /// Stop detection flag
+        @ReadOnly(bits: 5)
+        public var stopf: STOPF
+
+        /// Transfer Complete (master mode)
+        @ReadOnly(bits: 6)
+        public var tc: TC
+
+        /// Transfer Complete Reload
+        @ReadOnly(bits: 7)
+        public var tcr: TCR
+
+        /// Bus error
+        @ReadOnly(bits: 8)
+        public var berr: BERR
+
+        /// Arbitration lost
+        @ReadOnly(bits: 9)
+        public var arlo: ARLO
+
+        /// Overrun/Underrun (slave mode)
+        @ReadOnly(bits: 10)
+        public var ovr: OVR
+
+        /// PEC Error in reception
+        @ReadOnly(bits: 11)
+        public var pecerr: PECERR
+
+        /// Timeout or t_low detection flag
+        @ReadOnly(bits: 12)
+        public var timeout: TIMEOUT
+
+        /// SMBus alert
+        @ReadOnly(bits: 13)
+        public var alert: ALERT
+
+        /// Bus busy
+        @ReadOnly(bits: 15)
+        public var busy: BUSY
+
+        /// Transfer direction (Slave mode)
+        @ReadOnly(bits: 16)
+        public var dir: DIR
+
         /// Address match code (Slave mode)
         @ReadOnly(bits: 17..<24)
         public var addcode: ADDCODE
-
-        /// Transfer direction (Slave mode)
-        @ReadOnly(bits: 16..<17)
-        public var dir: DIR
-
-        /// Bus busy
-        @ReadOnly(bits: 15..<16)
-        public var busy: BUSY
-
-        /// SMBus alert
-        @ReadOnly(bits: 13..<14)
-        public var alert: ALERT
-
-        /// Timeout or t_low detection flag
-        @ReadOnly(bits: 12..<13)
-        public var timeout: TIMEOUT
-
-        /// PEC Error in reception
-        @ReadOnly(bits: 11..<12)
-        public var pecerr: PECERR
-
-        /// Overrun/Underrun (slave mode)
-        @ReadOnly(bits: 10..<11)
-        public var ovr: OVR
-
-        /// Arbitration lost
-        @ReadOnly(bits: 9..<10)
-        public var arlo: ARLO
-
-        /// Bus error
-        @ReadOnly(bits: 8..<9)
-        public var berr: BERR
-
-        /// Transfer Complete Reload
-        @ReadOnly(bits: 7..<8)
-        public var tcr: TCR
-
-        /// Transfer Complete (master mode)
-        @ReadOnly(bits: 6..<7)
-        public var tc: TC
-
-        /// Stop detection flag
-        @ReadOnly(bits: 5..<6)
-        public var stopf: STOPF
-
-        /// Not acknowledge received flag
-        @ReadOnly(bits: 4..<5)
-        public var nackf: NACKF
-
-        /// Address matched (slave mode)
-        @ReadOnly(bits: 3..<4)
-        public var addr: ADDR
-
-        /// Receive data register not empty (receivers)
-        @ReadOnly(bits: 2..<3)
-        public var rxne: RXNE
-
-        /// Transmit interrupt status (transmitters)
-        @ReadWrite(bits: 1..<2)
-        public var txis: TXIS
-
-        /// Transmit data register empty (transmitters)
-        @ReadWrite(bits: 0..<1)
-        public var txe: TXE
     }
 
     /// Interrupt clear register
     @Register(bitWidth: 32)
     public struct ICR {
-        /// Alert flag clear
-        @WriteOnly(bits: 13..<14)
-        public var alertcf: ALERTCF
-
-        /// Timeout detection flag clear
-        @WriteOnly(bits: 12..<13)
-        public var timoutcf: TIMOUTCF
-
-        /// PEC Error flag clear
-        @WriteOnly(bits: 11..<12)
-        public var peccf: PECCF
-
-        /// Overrun/Underrun flag clear
-        @WriteOnly(bits: 10..<11)
-        public var ovrcf: OVRCF
-
-        /// Arbitration lost flag clear
-        @WriteOnly(bits: 9..<10)
-        public var arlocf: ARLOCF
-
-        /// Bus error flag clear
-        @WriteOnly(bits: 8..<9)
-        public var berrcf: BERRCF
-
-        /// Stop detection flag clear
-        @WriteOnly(bits: 5..<6)
-        public var stopcf: STOPCF
+        /// Address Matched flag clear
+        @WriteOnly(bits: 3)
+        public var addrcf: ADDRCF
 
         /// Not Acknowledge flag clear
-        @WriteOnly(bits: 4..<5)
+        @WriteOnly(bits: 4)
         public var nackcf: NACKCF
 
-        /// Address Matched flag clear
-        @WriteOnly(bits: 3..<4)
-        public var addrcf: ADDRCF
+        /// Stop detection flag clear
+        @WriteOnly(bits: 5)
+        public var stopcf: STOPCF
+
+        /// Bus error flag clear
+        @WriteOnly(bits: 8)
+        public var berrcf: BERRCF
+
+        /// Arbitration lost flag clear
+        @WriteOnly(bits: 9)
+        public var arlocf: ARLOCF
+
+        /// Overrun/Underrun flag clear
+        @WriteOnly(bits: 10)
+        public var ovrcf: OVRCF
+
+        /// PEC Error flag clear
+        @WriteOnly(bits: 11)
+        public var peccf: PECCF
+
+        /// Timeout detection flag clear
+        @WriteOnly(bits: 12)
+        public var timoutcf: TIMOUTCF
+
+        /// Alert flag clear
+        @WriteOnly(bits: 13)
+        public var alertcf: ALERTCF
     }
 
     /// PEC register
@@ -401,18 +401,22 @@ extension I2C1 {
 }
 
 extension I2C1.CR1 {
-    public struct PEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct PEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Peripheral disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Peripheral enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -420,18 +424,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct TXIEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct TXIEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Transmit (TXIS) interrupt disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Transmit (TXIS) interrupt enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -439,18 +447,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct RXIEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct RXIEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Receive (RXNE) interrupt disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Receive (RXNE) interrupt enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -458,18 +470,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct ADDRIEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct ADDRIEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Address match (ADDR) interrupts disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Address match (ADDR) interrupts enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -477,18 +493,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct NACKIEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct NACKIEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Not acknowledge (NACKF) received interrupts disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Not acknowledge (NACKF) received interrupts enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -496,18 +516,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct STOPIEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct STOPIEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Stop detection (STOPF) interrupt disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Stop detection (STOPF) interrupt enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -515,18 +539,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct TCIEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct TCIEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Transfer Complete interrupt disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Transfer Complete interrupt enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -534,18 +562,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct ERRIEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct ERRIEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Error detection interrupts disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Error detection interrupts enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -553,60 +585,78 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct DNFValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 4
+    public struct DNFValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 4 }
 
         /// Digital filter disabled
-        public static let NoFilter = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var NoFilter: Self { Self(rawValue: 0x0) }
 
         /// Digital filter enabled and filtering capability up to 1 tI2CCLK
-        public static let Filter1 = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Filter1: Self { Self(rawValue: 0x1) }
 
         /// Digital filter enabled and filtering capability up to 2 tI2CCLK
-        public static let Filter2 = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public static var Filter2: Self { Self(rawValue: 0x2) }
 
         /// Digital filter enabled and filtering capability up to 3 tI2CCLK
-        public static let Filter3 = Self(rawValue: 0x3)
+        @export(implementation) @inline(__always)
+        public static var Filter3: Self { Self(rawValue: 0x3) }
 
         /// Digital filter enabled and filtering capability up to 4 tI2CCLK
-        public static let Filter4 = Self(rawValue: 0x4)
+        @export(implementation) @inline(__always)
+        public static var Filter4: Self { Self(rawValue: 0x4) }
 
         /// Digital filter enabled and filtering capability up to 5 tI2CCLK
-        public static let Filter5 = Self(rawValue: 0x5)
+        @export(implementation) @inline(__always)
+        public static var Filter5: Self { Self(rawValue: 0x5) }
 
         /// Digital filter enabled and filtering capability up to 6 tI2CCLK
-        public static let Filter6 = Self(rawValue: 0x6)
+        @export(implementation) @inline(__always)
+        public static var Filter6: Self { Self(rawValue: 0x6) }
 
         /// Digital filter enabled and filtering capability up to 7 tI2CCLK
-        public static let Filter7 = Self(rawValue: 0x7)
+        @export(implementation) @inline(__always)
+        public static var Filter7: Self { Self(rawValue: 0x7) }
 
         /// Digital filter enabled and filtering capability up to 8 tI2CCLK
-        public static let Filter8 = Self(rawValue: 0x8)
+        @export(implementation) @inline(__always)
+        public static var Filter8: Self { Self(rawValue: 0x8) }
 
         /// Digital filter enabled and filtering capability up to 9 tI2CCLK
-        public static let Filter9 = Self(rawValue: 0x9)
+        @export(implementation) @inline(__always)
+        public static var Filter9: Self { Self(rawValue: 0x9) }
 
         /// Digital filter enabled and filtering capability up to 10 tI2CCLK
-        public static let Filter10 = Self(rawValue: 0xa)
+        @export(implementation) @inline(__always)
+        public static var Filter10: Self { Self(rawValue: 0xa) }
 
         /// Digital filter enabled and filtering capability up to 11 tI2CCLK
-        public static let Filter11 = Self(rawValue: 0xb)
+        @export(implementation) @inline(__always)
+        public static var Filter11: Self { Self(rawValue: 0xb) }
 
         /// Digital filter enabled and filtering capability up to 12 tI2CCLK
-        public static let Filter12 = Self(rawValue: 0xc)
+        @export(implementation) @inline(__always)
+        public static var Filter12: Self { Self(rawValue: 0xc) }
 
         /// Digital filter enabled and filtering capability up to 13 tI2CCLK
-        public static let Filter13 = Self(rawValue: 0xd)
+        @export(implementation) @inline(__always)
+        public static var Filter13: Self { Self(rawValue: 0xd) }
 
         /// Digital filter enabled and filtering capability up to 14 tI2CCLK
-        public static let Filter14 = Self(rawValue: 0xe)
+        @export(implementation) @inline(__always)
+        public static var Filter14: Self { Self(rawValue: 0xe) }
 
         /// Digital filter enabled and filtering capability up to 15 tI2CCLK
-        public static let Filter15 = Self(rawValue: 0xf)
+        @export(implementation) @inline(__always)
+        public static var Filter15: Self { Self(rawValue: 0xf) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -614,18 +664,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct ANFOFFValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct ANFOFFValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Analog noise filter enabled
-        public static let Enabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x0) }
 
         /// Analog noise filter disabled
-        public static let Disabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -633,18 +687,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct TXDMAENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct TXDMAENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// DMA mode disabled for transmission
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// DMA mode enabled for transmission
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -652,18 +710,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct RXDMAENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct RXDMAENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// DMA mode disabled for reception
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// DMA mode enabled for reception
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -671,18 +733,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct SBCValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct SBCValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Slave byte control disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Slave byte control enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -690,18 +756,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct NOSTRETCHValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct NOSTRETCHValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Clock stretching enabled
-        public static let Enabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x0) }
 
         /// Clock stretching disabled
-        public static let Disabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -709,18 +779,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct WUPENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct WUPENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Wakeup from Stop mode disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Wakeup from Stop mode enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -728,18 +802,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct GCENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct GCENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// General call disabled. Address 0b00000000 is NACKed
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// General call enabled. Address 0b00000000 is ACKed
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -747,18 +825,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct SMBHENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct SMBHENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Host address disabled. Address 0b0001000x is NACKed
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Host address enabled. Address 0b0001000x is ACKed
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -766,18 +848,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct SMBDENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct SMBDENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Device default address disabled. Address 0b1100001x is NACKed
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Device default address enabled. Address 0b1100001x is ACKed
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -785,18 +871,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct ALERTENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct ALERTENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// In device mode (SMBHEN=Disabled) Releases SMBA pin high and Alert Response Address Header disabled (0001100x) followed by NACK. In host mode (SMBHEN=Enabled) SMBus Alert pin (SMBA) not supported
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// In device mode (SMBHEN=Disabled) Drives SMBA pin low and Alert Response Address Header enabled (0001100x) followed by ACK.In host mode (SMBHEN=Enabled) SMBus Alert pin (SMBA) supported
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -804,18 +894,22 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR1 {
-    public struct PECENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct PECENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// PEC calculation disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// PEC calculation enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -823,94 +917,114 @@ extension I2C1.CR1 {
 }
 
 extension I2C1.CR2 {
-    public struct AUTOENDValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Software end mode: TC flag is set when NBYTES data are transferred, stretching SCL low
-        public static let Software = Self(rawValue: 0x0)
-
-        /// Automatic end mode: a STOP condition is automatically sent when NBYTES data are transferred
-        public static let Automatic = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension I2C1.CR2 {
-    public struct RELOADValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// The transfer is completed after the NBYTES data transfer (STOP or RESTART will follow)
-        public static let Completed = Self(rawValue: 0x0)
-
-        /// The transfer is not completed after the NBYTES data transfer (NBYTES will be reloaded)
-        public static let NotCompleted = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension I2C1.CR2 {
-    public struct HEAD10RValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// The master sends the complete 10 bit slave address read sequence
-        public static let Complete = Self(rawValue: 0x0)
-
-        /// The master only sends the 1st 7 bits of the 10 bit address, followed by Read direction
-        public static let Partial = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension I2C1.CR2 {
-    public struct ADD10Values: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// The master operates in 7-bit addressing mode
-        public static let Bit7 = Self(rawValue: 0x0)
-
-        /// The master operates in 10-bit addressing mode
-        public static let Bit10 = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension I2C1.CR2 {
-    public struct RD_WRNValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct RD_WRNValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Master requests a write transfer
-        public static let Write = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Write: Self { Self(rawValue: 0x0) }
 
         /// Master requests a read transfer
-        public static let Read = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Read: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension I2C1.CR2 {
+    public struct ADD10Values: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// The master operates in 7-bit addressing mode
+        @export(implementation) @inline(__always)
+        public static var Bit7: Self { Self(rawValue: 0x0) }
+
+        /// The master operates in 10-bit addressing mode
+        @export(implementation) @inline(__always)
+        public static var Bit10: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension I2C1.CR2 {
+    public struct HEAD10RValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// The master sends the complete 10 bit slave address read sequence
+        @export(implementation) @inline(__always)
+        public static var Complete: Self { Self(rawValue: 0x0) }
+
+        /// The master only sends the 1st 7 bits of the 10 bit address, followed by Read direction
+        @export(implementation) @inline(__always)
+        public static var Partial: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension I2C1.CR2 {
+    public struct RELOADValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// The transfer is completed after the NBYTES data transfer (STOP or RESTART will follow)
+        @export(implementation) @inline(__always)
+        public static var Completed: Self { Self(rawValue: 0x0) }
+
+        /// The transfer is not completed after the NBYTES data transfer (NBYTES will be reloaded)
+        @export(implementation) @inline(__always)
+        public static var NotCompleted: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension I2C1.CR2 {
+    public struct AUTOENDValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Software end mode: TC flag is set when NBYTES data are transferred, stretching SCL low
+        @export(implementation) @inline(__always)
+        public static var Software: Self { Self(rawValue: 0x0) }
+
+        /// Automatic end mode: a STOP condition is automatically sent when NBYTES data are transferred
+        @export(implementation) @inline(__always)
+        public static var Automatic: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -918,18 +1032,22 @@ extension I2C1.CR2 {
 }
 
 extension I2C1.OAR1 {
-    public struct OA1MODEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct OA1MODEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Own address 1 is a 7-bit address
-        public static let Bit7 = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Bit7: Self { Self(rawValue: 0x0) }
 
         /// Own address 1 is a 10-bit address
-        public static let Bit10 = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Bit10: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -937,18 +1055,22 @@ extension I2C1.OAR1 {
 }
 
 extension I2C1.OAR1 {
-    public struct OA1ENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct OA1ENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Own address 1 disabled. The received slave address OA1 is NACKed
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Own address 1 enabled. The received slave address OA1 is ACKed
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -956,36 +1078,46 @@ extension I2C1.OAR1 {
 }
 
 extension I2C1.OAR2 {
-    public struct OA2MSKValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 3
+    public struct OA2MSKValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 3 }
 
         /// No mask
-        public static let NoMask = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var NoMask: Self { Self(rawValue: 0x0) }
 
         /// OA2[1] is masked and don’t care. Only OA2[7:2] are compared
-        public static let Mask1 = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Mask1: Self { Self(rawValue: 0x1) }
 
         /// OA2[2:1] are masked and don’t care. Only OA2[7:3] are compared
-        public static let Mask2 = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public static var Mask2: Self { Self(rawValue: 0x2) }
 
         /// OA2[3:1] are masked and don’t care. Only OA2[7:4] are compared
-        public static let Mask3 = Self(rawValue: 0x3)
+        @export(implementation) @inline(__always)
+        public static var Mask3: Self { Self(rawValue: 0x3) }
 
         /// OA2[4:1] are masked and don’t care. Only OA2[7:5] are compared
-        public static let Mask4 = Self(rawValue: 0x4)
+        @export(implementation) @inline(__always)
+        public static var Mask4: Self { Self(rawValue: 0x4) }
 
         /// OA2[5:1] are masked and don’t care. Only OA2[7:6] are compared
-        public static let Mask5 = Self(rawValue: 0x5)
+        @export(implementation) @inline(__always)
+        public static var Mask5: Self { Self(rawValue: 0x5) }
 
         /// OA2[6:1] are masked and don’t care. Only OA2[7] is compared.
-        public static let Mask6 = Self(rawValue: 0x6)
+        @export(implementation) @inline(__always)
+        public static var Mask6: Self { Self(rawValue: 0x6) }
 
         /// OA2[7:1] are masked and don’t care. No comparison is done, and all (except reserved) 7-bit received addresses are acknowledged
-        public static let Mask7 = Self(rawValue: 0x7)
+        @export(implementation) @inline(__always)
+        public static var Mask7: Self { Self(rawValue: 0x7) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -993,18 +1125,22 @@ extension I2C1.OAR2 {
 }
 
 extension I2C1.OAR2 {
-    public struct OA2ENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct OA2ENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Own address 2 disabled. The received slave address OA2 is NACKed
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Own address 2 enabled. The received slave address OA2 is ACKed
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1012,18 +1148,22 @@ extension I2C1.OAR2 {
 }
 
 extension I2C1.TIMEOUTR {
-    public struct TIDLEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct TIDLEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// TIMEOUTA is used to detect SCL low timeout
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// TIMEOUTA is used to detect both SCL and SDA high timeout (bus idle condition)
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1031,18 +1171,22 @@ extension I2C1.TIMEOUTR {
 }
 
 extension I2C1.TIMEOUTR {
-    public struct TIMOUTENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct TIMOUTENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// SCL timeout detection is disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// SCL timeout detection is enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1050,18 +1194,22 @@ extension I2C1.TIMEOUTR {
 }
 
 extension I2C1.TIMEOUTR {
-    public struct TEXTENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct TEXTENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Extended clock timeout detection is disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Extended clock timeout detection is enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }

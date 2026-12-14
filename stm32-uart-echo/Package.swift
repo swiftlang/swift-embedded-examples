@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.4
 
 import PackageDescription
 
@@ -12,12 +12,22 @@ let package = Package(
     .executable(name: "Application", targets: ["Application"])
   ],
   dependencies: [
-    .package(url: "https://github.com/apple/swift-mmio", branch: "main")
+    .package(
+      name: "swift-embedded-examples", path: "..", traits: ["StaticHeap"]),
+    .package(
+      url: "https://github.com/apple/swift-mmio",
+      revision: "19a315db9ea5dbcc20edaff264d2494fc12ffcc2"),
   ],
   targets: [
     .executableTarget(
       name: "Application",
-      dependencies: ["STM32F7X6", "Support"],
+      dependencies: [
+        .product(name: "MMIO", package: "swift-mmio"),
+        "STM32F7X6",
+        "Support",
+        .product(
+          name: "EmbeddedPlatform", package: "swift-embedded-examples"),
+      ],
       linkerSettings: [
         .unsafeFlags(["-Xlinker", "-map", "-Xlinker", linkerMap])
       ]),
@@ -37,5 +47,4 @@ let package = Package(
         // .plugin(name: "SVD2SwiftPlugin", package: "swift-mmio")
       ]),
     .target(name: "Support"),
-  ],
-  swiftLanguageModes: [.v5])
+  ])

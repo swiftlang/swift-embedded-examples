@@ -32,7 +32,7 @@ struct GPIO {
   var giodata: Register<GIODATA>
 }
 
-let gpio = GPIO(unsafeAddress: 0x10_7d51_7c00)
+nonisolated(unsafe) let gpio = GPIO(unsafeAddress: 0x10_7d51_7c00)
 
 func setLedOutput() {
   gpio.gioiodir.modify {

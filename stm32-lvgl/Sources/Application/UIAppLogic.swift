@@ -17,19 +17,19 @@ import CLVGL
 // SDL-based "simulator" app. No platform/firmware specific logic to stay
 // portable.
 enum UIAppLogic {
-  static var clickCount = 0
-  static var button: OpaquePointer! = nil
-  static var buttonLabel: OpaquePointer! = nil
-  static var spinnerLabel: OpaquePointer! = nil
+  nonisolated(unsafe) static var clickCount = 0
+  nonisolated(unsafe) static var button: OpaquePointer! = nil
+  nonisolated(unsafe) static var buttonLabel: OpaquePointer! = nil
+  nonisolated(unsafe) static var spinnerLabel: OpaquePointer! = nil
 
-  static var frameCounter = 0
+  nonisolated(unsafe) static var frameCounter = 0
 
   // Keep styles persistent for the lifetime of the application
-  static var style = lv_style_t()
-  static var labelStyle = lv_style_t()
-  static var gradient = lv_grad_dsc_t()
+  nonisolated(unsafe) static var style = lv_style_t()
+  nonisolated(unsafe) static var labelStyle = lv_style_t()
+  nonisolated(unsafe) static var gradient = lv_grad_dsc_t()
 
-  static var widgetDemoScreen: OpaquePointer! = nil
+  nonisolated(unsafe) static var widgetDemoScreen: OpaquePointer! = nil
 
   static func createUI() {
     // Get the active screen

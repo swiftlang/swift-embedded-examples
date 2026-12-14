@@ -43,15 +43,15 @@ extension FLASH {
         public var latency: LATENCY
 
         /// Prefetch enable
-        @ReadWrite(bits: 8..<9, as: PRFTENValues.self)
+        @ReadWrite(bits: 8, as: PRFTENValues.self)
         public var prften: PRFTEN
 
         /// ART Accelerator Enable
-        @ReadWrite(bits: 9..<10, as: ARTENValues.self)
+        @ReadWrite(bits: 9, as: ARTENValues.self)
         public var arten: ARTEN
 
         /// ART Accelerator reset
-        @ReadWrite(bits: 11..<12, as: ARTRSTValues.self)
+        @ReadWrite(bits: 11, as: ARTRSTValues.self)
         public var artrst: ARTRST
     }
 
@@ -75,31 +75,31 @@ extension FLASH {
     @Register(bitWidth: 32)
     public struct SR {
         /// End of operation
-        @ReadWrite(bits: 0..<1)
+        @ReadWrite(bits: 0)
         public var eop: EOP
 
         /// Operation error
-        @ReadWrite(bits: 1..<2)
+        @ReadWrite(bits: 1)
         public var operr: OPERR
 
         /// Write protection error
-        @ReadWrite(bits: 4..<5)
+        @ReadWrite(bits: 4)
         public var wrperr: WRPERR
 
         /// Programming alignment error
-        @ReadWrite(bits: 5..<6)
+        @ReadWrite(bits: 5)
         public var pgaerr: PGAERR
 
         /// Programming parallelism error
-        @ReadWrite(bits: 6..<7)
+        @ReadWrite(bits: 6)
         public var pgperr: PGPERR
 
         /// Programming sequence error
-        @ReadWrite(bits: 7..<8)
+        @ReadWrite(bits: 7)
         public var erserr: ERSERR
 
         /// Busy
-        @ReadOnly(bits: 16..<17)
+        @ReadOnly(bits: 16)
         public var bsy: BSY
     }
 
@@ -107,15 +107,15 @@ extension FLASH {
     @Register(bitWidth: 32)
     public struct CR {
         /// Programming
-        @ReadWrite(bits: 0..<1, as: PGValues.self)
+        @ReadWrite(bits: 0, as: PGValues.self)
         public var pg: PG
 
         /// Sector Erase
-        @ReadWrite(bits: 1..<2, as: SERValues.self)
+        @ReadWrite(bits: 1, as: SERValues.self)
         public var ser: SER
 
         /// Mass Erase of sectors 0 to 11
-        @ReadWrite(bits: 2..<3, as: MERValues.self)
+        @ReadWrite(bits: 2, as: MERValues.self)
         public var mer: MER
 
         /// Sector number
@@ -127,19 +127,19 @@ extension FLASH {
         public var psize: PSIZE
 
         /// Start
-        @ReadWrite(bits: 16..<17, as: STRTValues.self)
+        @ReadWrite(bits: 16, as: STRTValues.self)
         public var strt: STRT
 
         /// End of operation interrupt enable
-        @ReadWrite(bits: 24..<25, as: EOPIEValues.self)
+        @ReadWrite(bits: 24, as: EOPIEValues.self)
         public var eopie: EOPIE
 
         /// Error interrupt enable
-        @ReadWrite(bits: 25..<26, as: ERRIEValues.self)
+        @ReadWrite(bits: 25, as: ERRIEValues.self)
         public var errie: ERRIE
 
         /// Lock
-        @ReadWrite(bits: 31..<32, as: LOCKValues.self)
+        @ReadWrite(bits: 31, as: LOCKValues.self)
         public var lock: LOCK
     }
 
@@ -147,11 +147,11 @@ extension FLASH {
     @Register(bitWidth: 32)
     public struct OPTCR {
         /// Option lock
-        @ReadWrite(bits: 0..<1)
+        @ReadWrite(bits: 0)
         public var optlock: OPTLOCK
 
         /// Option start
-        @ReadWrite(bits: 1..<2)
+        @ReadWrite(bits: 1)
         public var optstrt: OPTSTRT
 
         /// BOR reset Level
@@ -159,19 +159,19 @@ extension FLASH {
         public var bor_lev: BOR_LEV
 
         /// User option bytes
-        @ReadWrite(bits: 4..<5)
+        @ReadWrite(bits: 4)
         public var wwdg_sw: WWDG_SW
 
         /// User option bytes
-        @ReadWrite(bits: 5..<6)
+        @ReadWrite(bits: 5)
         public var iwdg_sw: IWDG_SW
 
         /// User option bytes
-        @ReadWrite(bits: 6..<7)
+        @ReadWrite(bits: 6)
         public var nrst_stop: nRST_STOP
 
         /// User option bytes
-        @ReadWrite(bits: 7..<8)
+        @ReadWrite(bits: 7)
         public var nrst_stdby: nRST_STDBY
 
         /// Read protect
@@ -183,11 +183,11 @@ extension FLASH {
         public var nwrp: nWRP
 
         /// Independent watchdog counter freeze in standby mode
-        @ReadWrite(bits: 30..<31)
+        @ReadWrite(bits: 30)
         public var iwdg_stdby: IWDG_STDBY
 
         /// Independent watchdog counter freeze in Stop mode
-        @ReadWrite(bits: 31..<32)
+        @ReadWrite(bits: 31)
         public var iwdg_stop: IWDG_STOP
     }
 
@@ -205,60 +205,78 @@ extension FLASH {
 }
 
 extension FLASH.ACR {
-    public struct LATENCYValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 4
+    public struct LATENCYValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 4 }
 
         /// 0 wait states
-        public static let WS0 = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var WS0: Self { Self(rawValue: 0x0) }
 
         /// 1 wait states
-        public static let WS1 = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var WS1: Self { Self(rawValue: 0x1) }
 
         /// 2 wait states
-        public static let WS2 = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public static var WS2: Self { Self(rawValue: 0x2) }
 
         /// 3 wait states
-        public static let WS3 = Self(rawValue: 0x3)
+        @export(implementation) @inline(__always)
+        public static var WS3: Self { Self(rawValue: 0x3) }
 
         /// 4 wait states
-        public static let WS4 = Self(rawValue: 0x4)
+        @export(implementation) @inline(__always)
+        public static var WS4: Self { Self(rawValue: 0x4) }
 
         /// 5 wait states
-        public static let WS5 = Self(rawValue: 0x5)
+        @export(implementation) @inline(__always)
+        public static var WS5: Self { Self(rawValue: 0x5) }
 
         /// 6 wait states
-        public static let WS6 = Self(rawValue: 0x6)
+        @export(implementation) @inline(__always)
+        public static var WS6: Self { Self(rawValue: 0x6) }
 
         /// 7 wait states
-        public static let WS7 = Self(rawValue: 0x7)
+        @export(implementation) @inline(__always)
+        public static var WS7: Self { Self(rawValue: 0x7) }
 
         /// 8 wait states
-        public static let WS8 = Self(rawValue: 0x8)
+        @export(implementation) @inline(__always)
+        public static var WS8: Self { Self(rawValue: 0x8) }
 
         /// 9 wait states
-        public static let WS9 = Self(rawValue: 0x9)
+        @export(implementation) @inline(__always)
+        public static var WS9: Self { Self(rawValue: 0x9) }
 
         /// 10 wait states
-        public static let WS10 = Self(rawValue: 0xa)
+        @export(implementation) @inline(__always)
+        public static var WS10: Self { Self(rawValue: 0xa) }
 
         /// 11 wait states
-        public static let WS11 = Self(rawValue: 0xb)
+        @export(implementation) @inline(__always)
+        public static var WS11: Self { Self(rawValue: 0xb) }
 
         /// 12 wait states
-        public static let WS12 = Self(rawValue: 0xc)
+        @export(implementation) @inline(__always)
+        public static var WS12: Self { Self(rawValue: 0xc) }
 
         /// 13 wait states
-        public static let WS13 = Self(rawValue: 0xd)
+        @export(implementation) @inline(__always)
+        public static var WS13: Self { Self(rawValue: 0xd) }
 
         /// 14 wait states
-        public static let WS14 = Self(rawValue: 0xe)
+        @export(implementation) @inline(__always)
+        public static var WS14: Self { Self(rawValue: 0xe) }
 
         /// 15 wait states
-        public static let WS15 = Self(rawValue: 0xf)
+        @export(implementation) @inline(__always)
+        public static var WS15: Self { Self(rawValue: 0xf) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -266,18 +284,22 @@ extension FLASH.ACR {
 }
 
 extension FLASH.ACR {
-    public struct PRFTENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct PRFTENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Prefetch is disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Prefetch is enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -285,18 +307,22 @@ extension FLASH.ACR {
 }
 
 extension FLASH.ACR {
-    public struct ARTENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct ARTENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// ART Accelerator is disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// ART Accelerator is enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -304,18 +330,22 @@ extension FLASH.ACR {
 }
 
 extension FLASH.ACR {
-    public struct ARTRSTValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct ARTRSTValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Accelerator is not reset
-        public static let NotReset = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var NotReset: Self { Self(rawValue: 0x0) }
 
         /// Accelerator is reset
-        public static let Reset = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Reset: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -323,15 +353,18 @@ extension FLASH.ACR {
 }
 
 extension FLASH.CR {
-    public struct PGValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct PGValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Flash programming activated
-        public static let Program = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Program: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -339,15 +372,18 @@ extension FLASH.CR {
 }
 
 extension FLASH.CR {
-    public struct SERValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct SERValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Erase activated for selected sector
-        public static let SectorErase = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var SectorErase: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -355,15 +391,18 @@ extension FLASH.CR {
 }
 
 extension FLASH.CR {
-    public struct MERValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct MERValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Erase activated for all user sectors
-        public static let MassErase = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var MassErase: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -371,24 +410,30 @@ extension FLASH.CR {
 }
 
 extension FLASH.CR {
-    public struct PSIZEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 2
+    public struct PSIZEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
 
         /// Program x8
-        public static let PSIZE8 = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var PSIZE8: Self { Self(rawValue: 0x0) }
 
         /// Program x16
-        public static let PSIZE16 = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var PSIZE16: Self { Self(rawValue: 0x1) }
 
         /// Program x32
-        public static let PSIZE32 = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public static var PSIZE32: Self { Self(rawValue: 0x2) }
 
         /// Program x64
-        public static let PSIZE64 = Self(rawValue: 0x3)
+        @export(implementation) @inline(__always)
+        public static var PSIZE64: Self { Self(rawValue: 0x3) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -396,15 +441,18 @@ extension FLASH.CR {
 }
 
 extension FLASH.CR {
-    public struct STRTValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct STRTValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Trigger an erase operation
-        public static let Start = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Start: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -412,18 +460,22 @@ extension FLASH.CR {
 }
 
 extension FLASH.CR {
-    public struct EOPIEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct EOPIEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// End of operation interrupt disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// End of operation interrupt enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -431,18 +483,22 @@ extension FLASH.CR {
 }
 
 extension FLASH.CR {
-    public struct ERRIEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct ERRIEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Error interrupt generation disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Error interrupt generation enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -450,18 +506,22 @@ extension FLASH.CR {
 }
 
 extension FLASH.CR {
-    public struct LOCKValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct LOCKValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// FLASH_CR register is unlocked
-        public static let Unlocked = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Unlocked: Self { Self(rawValue: 0x0) }
 
         /// FLASH_CR register is locked
-        public static let Locked = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Locked: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }

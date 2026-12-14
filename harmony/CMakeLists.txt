@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.29)
 include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)
 include($ENV{PICO_EXTRAS_PATH}/external/pico_extras_import.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/../Tools/CMake/SwiftPM.cmake)
 
 project(app)
 pico_sdk_init()
@@ -15,6 +16,23 @@ FetchContent_Declare(cmsisdsp
 FetchContent_MakeAvailable(cmsisdsp)
 
 
+
+# Enable whole-module compilation before creating Swift targets (required by
+# Embedded Swift).
+set(CMAKE_Swift_COMPILATION_MODE_DEFAULT wholemodule)
+set(CMAKE_Swift_COMPILATION_MODE wholemodule)
+
+# Shared Embedded Swift target and ABI flags for all Swift targets (including
+# SwiftPM dependencies).
+add_compile_options("$<$<COMPILE_LANGUAGE:Swift>:SHELL:
+        -target armv6m-none-none-eabi
+        -Xfrontend -function-sections -parse-as-library -Osize
+        -enable-experimental-feature Embedded
+        -assert-config Debug
+        -Xcc -mfloat-abi=soft -Xcc -fshort-enums
+        -Xcc -D__APPLE_CC__
+        -Xfrontend -enable-single-module-llvm-emission
+    >")
 
 add_executable(app)
 
@@ -136,39 +154,31 @@ foreach(dir ${CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES})
     string(CONCAT SWIFT_INCLUDES ${SWIFT_INCLUDES} "-I${dir} ")
 endforeach()
 
-# Swift compiler flags to build in Embedded Swift mode, optimize for size,
-# choose the right ISA, ABI, etc.
-target_compile_options(app PUBLIC "$<$<COMPILE_LANGUAGE:Swift>:SHELL:
-        -target armv6m-none-none-eabi
-        -Xfrontend -function-sections -wmo -parse-as-library -Osize
-        -enable-experimental-feature Embedded
+# App-specific Swift compiler flags (bridging header, C defines/includes).
+target_compile_options(app PRIVATE "$<$<COMPILE_LANGUAGE:Swift>:SHELL:
         -enable-experimental-feature Extern
         -enable-experimental-feature Span
         -enable-experimental-feature SymbolLinkageMarkers
-
-        -assert-config Debug
-
-        -Xcc -mfloat-abi=soft -Xcc -fshort-enums
-        -Xcc -D__APPLE_CC__
-
         -Xcc -I${CMAKE_CURRENT_LIST_DIR}/include
-
         -pch-output-dir /tmp
-        -Xfrontend -enable-single-module-llvm-emission
-        
         ${SWIFT_INCLUDES}
         ${COMPILE_DEFINITIONS}
-
         -import-bridging-header ${CMAKE_CURRENT_LIST_DIR}/Sources/Application/BridgingHeader.h
     >")
 
-# Enable Swift support in CMake, force Whole Module builds (required by Embedded
-# Swift), and use "CMAKE_Swift_COMPILER_WORKS" to skip the trial compilations
-# which don't (yet) correctly work when cross-compiling.
+# Enable Swift support in CMake, and use "CMAKE_Swift_COMPILER_WORKS" to skip
+# the trial compilations which don't (yet) correctly work when cross-compiling.
 set(CMAKE_Swift_COMPILER_WORKS YES)
-set(CMAKE_Swift_COMPILATION_MODE_DEFAULT wholemodule)
-set(CMAKE_Swift_COMPILATION_MODE wholemodule)
 enable_language(Swift)
+
+swift_package_dependency(
+    PATH "${CMAKE_CURRENT_LIST_DIR}/.."
+    TRAITS C11Heap
+)
+target_link_libraries(app
+    swift-embedded-examples::EmbeddedPlatform
+    pico_stdlib
+)
 
 # Don't link via the Swift driver, it doesn't understand some GNU linker
 # arguments, and it's not necessary for Embedded Swift.

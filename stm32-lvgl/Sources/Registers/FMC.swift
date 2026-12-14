@@ -66,277 +66,277 @@ extension FMC {
     /// SRAM/NOR-Flash chip-select control register 1
     @Register(bitWidth: 32)
     public struct BCR1 {
-        /// CCLKEN
-        @ReadWrite(bits: 20..<21, as: CCLKENValues.self)
-        public var cclken: CCLKEN
+        /// MBKEN
+        @ReadWrite(bits: 0, as: MBKENValues.self)
+        public var mbken: MBKEN
 
-        /// CBURSTRW
-        @ReadWrite(bits: 19..<20, as: CBURSTRWValues.self)
-        public var cburstrw: CBURSTRW
-
-        /// ASYNCWAIT
-        @ReadWrite(bits: 15..<16, as: ASYNCWAITValues.self)
-        public var asyncwait: ASYNCWAIT
-
-        /// EXTMOD
-        @ReadWrite(bits: 14..<15, as: EXTMODValues.self)
-        public var extmod: EXTMOD
-
-        /// WAITEN
-        @ReadWrite(bits: 13..<14, as: WAITENValues.self)
-        public var waiten: WAITEN
-
-        /// WREN
-        @ReadWrite(bits: 12..<13, as: WRENValues.self)
-        public var wren: WREN
-
-        /// WAITCFG
-        @ReadWrite(bits: 11..<12, as: WAITCFGValues.self)
-        public var waitcfg: WAITCFG
-
-        /// WAITPOL
-        @ReadWrite(bits: 9..<10, as: WAITPOLValues.self)
-        public var waitpol: WAITPOL
-
-        /// BURSTEN
-        @ReadWrite(bits: 8..<9, as: BURSTENValues.self)
-        public var bursten: BURSTEN
-
-        /// FACCEN
-        @ReadWrite(bits: 6..<7, as: FACCENValues.self)
-        public var faccen: FACCEN
-
-        /// MWID
-        @ReadWrite(bits: 4..<6, as: MWIDValues.self)
-        public var mwid: MWID
+        /// MUXEN
+        @ReadWrite(bits: 1, as: MUXENValues.self)
+        public var muxen: MUXEN
 
         /// MTYP
         @ReadWrite(bits: 2..<4, as: MTYPValues.self)
         public var mtyp: MTYP
 
-        /// MUXEN
-        @ReadWrite(bits: 1..<2, as: MUXENValues.self)
-        public var muxen: MUXEN
+        /// MWID
+        @ReadWrite(bits: 4..<6, as: MWIDValues.self)
+        public var mwid: MWID
 
-        /// MBKEN
-        @ReadWrite(bits: 0..<1, as: MBKENValues.self)
-        public var mbken: MBKEN
+        /// FACCEN
+        @ReadWrite(bits: 6, as: FACCENValues.self)
+        public var faccen: FACCEN
+
+        /// BURSTEN
+        @ReadWrite(bits: 8, as: BURSTENValues.self)
+        public var bursten: BURSTEN
+
+        /// WAITPOL
+        @ReadWrite(bits: 9, as: WAITPOLValues.self)
+        public var waitpol: WAITPOL
 
         /// WRAPMOD
-        @ReadWrite(bits: 10..<11)
+        @ReadWrite(bits: 10)
         public var wrapmod: WRAPMOD
 
-        /// Write FIFO disable
-        @ReadWrite(bits: 21..<22, as: WFDISValues.self)
-        public var wfdis: WFDIS
+        /// WAITCFG
+        @ReadWrite(bits: 11, as: WAITCFGValues.self)
+        public var waitcfg: WAITCFG
+
+        /// WREN
+        @ReadWrite(bits: 12, as: WRENValues.self)
+        public var wren: WREN
+
+        /// WAITEN
+        @ReadWrite(bits: 13, as: WAITENValues.self)
+        public var waiten: WAITEN
+
+        /// EXTMOD
+        @ReadWrite(bits: 14, as: EXTMODValues.self)
+        public var extmod: EXTMOD
+
+        /// ASYNCWAIT
+        @ReadWrite(bits: 15, as: ASYNCWAITValues.self)
+        public var asyncwait: ASYNCWAIT
 
         /// CRAM page size
         @ReadWrite(bits: 16..<19, as: CPSIZEValues.self)
         public var cpsize: CPSIZE
+
+        /// CBURSTRW
+        @ReadWrite(bits: 19, as: CBURSTRWValues.self)
+        public var cburstrw: CBURSTRW
+
+        /// CCLKEN
+        @ReadWrite(bits: 20, as: CCLKENValues.self)
+        public var cclken: CCLKEN
+
+        /// Write FIFO disable
+        @ReadWrite(bits: 21, as: WFDISValues.self)
+        public var wfdis: WFDIS
     }
 
     /// SRAM/NOR-Flash chip-select timing register 1
     @Register(bitWidth: 32)
     public struct BTR {
-        /// ACCMOD
-        @ReadWrite(bits: 28..<30, as: ACCMODValues.self)
-        public var accmod: ACCMOD
-
-        /// DATLAT
-        @ReadWrite(bits: 24..<28)
-        public var datlat: DATLAT
-
-        /// CLKDIV
-        @ReadWrite(bits: 20..<24)
-        public var clkdiv: CLKDIV
-
-        /// BUSTURN
-        @ReadWrite(bits: 16..<20)
-        public var busturn: BUSTURN
-
-        /// DATAST
-        @ReadWrite(bits: 8..<16)
-        public var datast: DATAST
+        /// ADDSET
+        @ReadWrite(bits: 0..<4)
+        public var addset: ADDSET
 
         /// ADDHLD
         @ReadWrite(bits: 4..<8)
         public var addhld: ADDHLD
 
-        /// ADDSET
-        @ReadWrite(bits: 0..<4)
-        public var addset: ADDSET
+        /// DATAST
+        @ReadWrite(bits: 8..<16)
+        public var datast: DATAST
+
+        /// BUSTURN
+        @ReadWrite(bits: 16..<20)
+        public var busturn: BUSTURN
+
+        /// CLKDIV
+        @ReadWrite(bits: 20..<24)
+        public var clkdiv: CLKDIV
+
+        /// DATLAT
+        @ReadWrite(bits: 24..<28)
+        public var datlat: DATLAT
+
+        /// ACCMOD
+        @ReadWrite(bits: 28..<30, as: ACCMODValues.self)
+        public var accmod: ACCMOD
     }
 
     /// SRAM/NOR-Flash chip-select control register 2
     @Register(bitWidth: 32)
     public struct BCR {
-        /// CBURSTRW
-        @ReadWrite(bits: 19..<20, as: CBURSTRWValues.self)
-        public var cburstrw: CBURSTRW
+        /// MBKEN
+        @ReadWrite(bits: 0, as: MBKENValues.self)
+        public var mbken: MBKEN
 
-        /// ASYNCWAIT
-        @ReadWrite(bits: 15..<16, as: ASYNCWAITValues.self)
-        public var asyncwait: ASYNCWAIT
-
-        /// EXTMOD
-        @ReadWrite(bits: 14..<15, as: EXTMODValues.self)
-        public var extmod: EXTMOD
-
-        /// WAITEN
-        @ReadWrite(bits: 13..<14, as: WAITENValues.self)
-        public var waiten: WAITEN
-
-        /// WREN
-        @ReadWrite(bits: 12..<13, as: WRENValues.self)
-        public var wren: WREN
-
-        /// WAITCFG
-        @ReadWrite(bits: 11..<12, as: WAITCFGValues.self)
-        public var waitcfg: WAITCFG
-
-        /// WRAPMOD
-        @ReadWrite(bits: 10..<11)
-        public var wrapmod: WRAPMOD
-
-        /// WAITPOL
-        @ReadWrite(bits: 9..<10, as: WAITPOLValues.self)
-        public var waitpol: WAITPOL
-
-        /// BURSTEN
-        @ReadWrite(bits: 8..<9, as: BURSTENValues.self)
-        public var bursten: BURSTEN
-
-        /// FACCEN
-        @ReadWrite(bits: 6..<7, as: FACCENValues.self)
-        public var faccen: FACCEN
-
-        /// MWID
-        @ReadWrite(bits: 4..<6, as: MWIDValues.self)
-        public var mwid: MWID
+        /// MUXEN
+        @ReadWrite(bits: 1, as: MUXENValues.self)
+        public var muxen: MUXEN
 
         /// MTYP
         @ReadWrite(bits: 2..<4, as: MTYPValues.self)
         public var mtyp: MTYP
 
-        /// MUXEN
-        @ReadWrite(bits: 1..<2, as: MUXENValues.self)
-        public var muxen: MUXEN
+        /// MWID
+        @ReadWrite(bits: 4..<6, as: MWIDValues.self)
+        public var mwid: MWID
 
-        /// MBKEN
-        @ReadWrite(bits: 0..<1, as: MBKENValues.self)
-        public var mbken: MBKEN
+        /// FACCEN
+        @ReadWrite(bits: 6, as: FACCENValues.self)
+        public var faccen: FACCEN
+
+        /// BURSTEN
+        @ReadWrite(bits: 8, as: BURSTENValues.self)
+        public var bursten: BURSTEN
+
+        /// WAITPOL
+        @ReadWrite(bits: 9, as: WAITPOLValues.self)
+        public var waitpol: WAITPOL
+
+        /// WRAPMOD
+        @ReadWrite(bits: 10)
+        public var wrapmod: WRAPMOD
+
+        /// WAITCFG
+        @ReadWrite(bits: 11, as: WAITCFGValues.self)
+        public var waitcfg: WAITCFG
+
+        /// WREN
+        @ReadWrite(bits: 12, as: WRENValues.self)
+        public var wren: WREN
+
+        /// WAITEN
+        @ReadWrite(bits: 13, as: WAITENValues.self)
+        public var waiten: WAITEN
+
+        /// EXTMOD
+        @ReadWrite(bits: 14, as: EXTMODValues.self)
+        public var extmod: EXTMOD
+
+        /// ASYNCWAIT
+        @ReadWrite(bits: 15, as: ASYNCWAITValues.self)
+        public var asyncwait: ASYNCWAIT
 
         /// CRAM page size
         @ReadWrite(bits: 16..<19, as: CPSIZEValues.self)
         public var cpsize: CPSIZE
+
+        /// CBURSTRW
+        @ReadWrite(bits: 19, as: CBURSTRWValues.self)
+        public var cburstrw: CBURSTRW
     }
 
     /// PC Card/NAND Flash control register
     @Register(bitWidth: 32)
     public struct PCR {
-        /// ECCPS
-        @ReadWrite(bits: 17..<20, as: ECCPSValues.self)
-        public var eccps: ECCPS
+        /// PWAITEN
+        @ReadWrite(bits: 1, as: PWAITENValues.self)
+        public var pwaiten: PWAITEN
 
-        /// TAR
-        @ReadWrite(bits: 13..<17)
-        public var tar: TAR
+        /// PBKEN
+        @ReadWrite(bits: 2, as: PBKENValues.self)
+        public var pbken: PBKEN
 
-        /// TCLR
-        @ReadWrite(bits: 9..<13)
-        public var tclr: TCLR
-
-        /// ECCEN
-        @ReadWrite(bits: 6..<7, as: ECCENValues.self)
-        public var eccen: ECCEN
+        /// PTYP
+        @ReadWrite(bits: 3, as: PTYPValues.self)
+        public var ptyp: PTYP
 
         /// PWID
         @ReadWrite(bits: 4..<6, as: PWIDValues.self)
         public var pwid: PWID
 
-        /// PTYP
-        @ReadWrite(bits: 3..<4, as: PTYPValues.self)
-        public var ptyp: PTYP
+        /// ECCEN
+        @ReadWrite(bits: 6, as: ECCENValues.self)
+        public var eccen: ECCEN
 
-        /// PBKEN
-        @ReadWrite(bits: 2..<3, as: PBKENValues.self)
-        public var pbken: PBKEN
+        /// TCLR
+        @ReadWrite(bits: 9..<13)
+        public var tclr: TCLR
 
-        /// PWAITEN
-        @ReadWrite(bits: 1..<2, as: PWAITENValues.self)
-        public var pwaiten: PWAITEN
+        /// TAR
+        @ReadWrite(bits: 13..<17)
+        public var tar: TAR
+
+        /// ECCPS
+        @ReadWrite(bits: 17..<20, as: ECCPSValues.self)
+        public var eccps: ECCPS
     }
 
     /// FIFO status and interrupt register
     @Register(bitWidth: 32)
     public struct SR {
-        /// FEMPT
-        @ReadOnly(bits: 6..<7)
-        public var fempt: FEMPT
-
-        /// IFEN
-        @ReadWrite(bits: 5..<6, as: IFENValues.self)
-        public var ifen: IFEN
-
-        /// ILEN
-        @ReadWrite(bits: 4..<5, as: ILENValues.self)
-        public var ilen: ILEN
-
-        /// IREN
-        @ReadWrite(bits: 3..<4, as: IRENValues.self)
-        public var iren: IREN
-
-        /// IFS
-        @ReadWrite(bits: 2..<3, as: IFSValues.self)
-        public var ifs: IFS
+        /// IRS
+        @ReadWrite(bits: 0, as: IRSValues.self)
+        public var irs: IRS
 
         /// ILS
-        @ReadWrite(bits: 1..<2, as: ILSValues.self)
+        @ReadWrite(bits: 1, as: ILSValues.self)
         public var ils: ILS
 
-        /// IRS
-        @ReadWrite(bits: 0..<1, as: IRSValues.self)
-        public var irs: IRS
+        /// IFS
+        @ReadWrite(bits: 2, as: IFSValues.self)
+        public var ifs: IFS
+
+        /// IREN
+        @ReadWrite(bits: 3, as: IRENValues.self)
+        public var iren: IREN
+
+        /// ILEN
+        @ReadWrite(bits: 4, as: ILENValues.self)
+        public var ilen: ILEN
+
+        /// IFEN
+        @ReadWrite(bits: 5, as: IFENValues.self)
+        public var ifen: IFEN
+
+        /// FEMPT
+        @ReadOnly(bits: 6)
+        public var fempt: FEMPT
     }
 
     /// Common memory space timing register
     @Register(bitWidth: 32)
     public struct PMEM {
-        /// MEMHIZx
-        @ReadWrite(bits: 24..<32)
-        public var memhiz: MEMHIZ
-
-        /// MEMHOLDx
-        @ReadWrite(bits: 16..<24)
-        public var memhold: MEMHOLD
+        /// MEMSETx
+        @ReadWrite(bits: 0..<8)
+        public var memset: MEMSET
 
         /// MEMWAITx
         @ReadWrite(bits: 8..<16)
         public var memwait: MEMWAIT
 
-        /// MEMSETx
-        @ReadWrite(bits: 0..<8)
-        public var memset: MEMSET
+        /// MEMHOLDx
+        @ReadWrite(bits: 16..<24)
+        public var memhold: MEMHOLD
+
+        /// MEMHIZx
+        @ReadWrite(bits: 24..<32)
+        public var memhiz: MEMHIZ
     }
 
     /// Attribute memory space timing register
     @Register(bitWidth: 32)
     public struct PATT {
-        /// ATTHIZx
-        @ReadWrite(bits: 24..<32)
-        public var atthiz: ATTHIZ
-
-        /// ATTHOLDx
-        @ReadWrite(bits: 16..<24)
-        public var atthold: ATTHOLD
+        /// ATTSETx
+        @ReadWrite(bits: 0..<8)
+        public var attset: ATTSET
 
         /// ATTWAITx
         @ReadWrite(bits: 8..<16)
         public var attwait: ATTWAIT
 
-        /// ATTSETx
-        @ReadWrite(bits: 0..<8)
-        public var attset: ATTSET
+        /// ATTHOLDx
+        @ReadWrite(bits: 16..<24)
+        public var atthold: ATTHOLD
+
+        /// ATTHIZx
+        @ReadWrite(bits: 24..<32)
+        public var atthiz: ATTHIZ
     }
 
     /// ECC result register
@@ -350,33 +350,33 @@ extension FMC {
     /// SRAM/NOR-Flash write timing registers 1
     @Register(bitWidth: 32)
     public struct BWTR {
-        /// ACCMOD
-        @ReadWrite(bits: 28..<30, as: ACCMODValues.self)
-        public var accmod: ACCMOD
-
-        /// DATLAT
-        @ReadWrite(bits: 24..<28)
-        public var datlat: DATLAT
-
-        /// CLKDIV
-        @ReadWrite(bits: 20..<24)
-        public var clkdiv: CLKDIV
-
-        /// DATAST
-        @ReadWrite(bits: 8..<16)
-        public var datast: DATAST
+        /// ADDSET
+        @ReadWrite(bits: 0..<4)
+        public var addset: ADDSET
 
         /// ADDHLD
         @ReadWrite(bits: 4..<8)
         public var addhld: ADDHLD
 
-        /// ADDSET
-        @ReadWrite(bits: 0..<4)
-        public var addset: ADDSET
+        /// DATAST
+        @ReadWrite(bits: 8..<16)
+        public var datast: DATAST
 
         /// Bus turnaround phase duration
         @ReadWrite(bits: 16..<20)
         public var busturn: BUSTURN
+
+        /// CLKDIV
+        @ReadWrite(bits: 20..<24)
+        public var clkdiv: CLKDIV
+
+        /// DATLAT
+        @ReadWrite(bits: 24..<28)
+        public var datlat: DATLAT
+
+        /// ACCMOD
+        @ReadWrite(bits: 28..<30, as: ACCMODValues.self)
+        public var accmod: ACCMOD
     }
 
     /// SDRAM Control Register 1
@@ -395,7 +395,7 @@ extension FMC {
         public var mwid: MWID
 
         /// Number of internal banks
-        @ReadWrite(bits: 6..<7, as: NBValues.self)
+        @ReadWrite(bits: 6, as: NBValues.self)
         public var nb: NB
 
         /// CAS latency
@@ -403,7 +403,7 @@ extension FMC {
         public var cas: CAS
 
         /// Write protection
-        @ReadWrite(bits: 9..<10, as: WPValues.self)
+        @ReadWrite(bits: 9, as: WPValues.self)
         public var wp: WP
 
         /// SDRAM clock configuration
@@ -411,7 +411,7 @@ extension FMC {
         public var sdclk: SDCLK
 
         /// Burst read
-        @ReadWrite(bits: 12..<13, as: RBURSTValues.self)
+        @ReadWrite(bits: 12, as: RBURSTValues.self)
         public var rburst: RBURST
 
         /// Read pipe
@@ -459,11 +459,11 @@ extension FMC {
         public var mode: MODE
 
         /// Command target bank 2
-        @WriteOnly(bits: 3..<4)
+        @WriteOnly(bits: 3)
         public var ctb2: CTB2
 
         /// Command target bank 1
-        @WriteOnly(bits: 4..<5)
+        @WriteOnly(bits: 4)
         public var ctb1: CTB1
 
         /// Number of Auto-refresh
@@ -479,7 +479,7 @@ extension FMC {
     @Register(bitWidth: 32)
     public struct SDRTR {
         /// Clear Refresh error flag
-        @WriteOnly(bits: 0..<1)
+        @WriteOnly(bits: 0)
         public var cre: CRE
 
         /// Refresh Timer Count
@@ -487,7 +487,7 @@ extension FMC {
         public var count: COUNT
 
         /// RES Interrupt Enable
-        @ReadWrite(bits: 14..<15, as: REIEValues.self)
+        @ReadWrite(bits: 14, as: REIEValues.self)
         public var reie: REIE
     }
 
@@ -495,7 +495,7 @@ extension FMC {
     @Register(bitWidth: 32)
     public struct SDSR {
         /// Refresh error flag
-        @ReadOnly(bits: 0..<1)
+        @ReadOnly(bits: 0)
         public var re: RE
 
         /// Status Mode for Bank 1
@@ -507,277 +507,28 @@ extension FMC {
         public var modes2: MODES2
 
         /// Busy status
-        @ReadOnly(bits: 5..<6)
+        @ReadOnly(bits: 5)
         public var busy: BUSY
     }
 }
 
 extension FMC.BCR1 {
-    public struct CCLKENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// The FMC_CLK is generated continuously during asynchronous and synchronous access. The FMC_CLK clock is activated when the CCLKEN is set
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// The FMC_CLK is only generated during the synchronous memory access (read/write transaction)
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR1 {
-    public struct CBURSTRWValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Write operations are always performed in asynchronous mode
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Write operations are performed in synchronous mode
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR1 {
-    public struct ASYNCWAITValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Wait signal not used in asynchronous mode
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Wait signal used even in asynchronous mode
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR1 {
-    public struct EXTMODValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Values inside the FMC_BWTR are not taken into account
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Values inside the FMC_BWTR are taken into account
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR1 {
-    public struct WAITENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Values inside the FMC_BWTR are taken into account
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// NWAIT signal enabled
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR1 {
-    public struct WRENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Write operations disabled for the bank by the FMC
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Write operations enabled for the bank by the FMC
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR1 {
-    public struct WAITCFGValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// NWAIT signal is active one data cycle before wait state
-        public static let BeforeWaitState = Self(rawValue: 0x0)
-
-        /// NWAIT signal is active during wait state
-        public static let DuringWaitState = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR1 {
-    public struct WAITPOLValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// NWAIT active low
-        public static let ActiveLow = Self(rawValue: 0x0)
-
-        /// NWAIT active high
-        public static let ActiveHigh = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR1 {
-    public struct BURSTENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Burst mode disabled
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Burst mode enabled
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR1 {
-    public struct FACCENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Corresponding NOR Flash memory access is disabled
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Corresponding NOR Flash memory access is enabled
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR1 {
-    public struct MWIDValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 2
-
-        /// Memory data bus width 8 bits
-        public static let Bits8 = Self(rawValue: 0x0)
-
-        /// Memory data bus width 16 bits
-        public static let Bits16 = Self(rawValue: 0x1)
-
-        /// Memory data bus width 32 bits
-        public static let Bits32 = Self(rawValue: 0x2)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR1 {
-    public struct MTYPValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 2
-
-        /// SRAM memory type
-        public static let SRAM = Self(rawValue: 0x0)
-
-        /// PSRAM (CRAM) memory type
-        public static let PSRAM = Self(rawValue: 0x1)
-
-        /// NOR Flash/OneNAND Flash
-        public static let Flash = Self(rawValue: 0x2)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR1 {
-    public struct MUXENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Address/Data non-multiplexed
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Address/Data multiplexed on databus
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR1 {
-    public struct MBKENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct MBKENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Corresponding memory bank is disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Corresponding memory bank is enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -785,18 +536,22 @@ extension FMC.BCR1 {
 }
 
 extension FMC.BCR1 {
-    public struct WFDISValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct MUXENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-        /// Write FIFO enabled
-        public static let Enabled = Self(rawValue: 0x0)
+        /// Address/Data non-multiplexed
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
-        /// Write FIFO disabled
-        public static let Disabled = Self(rawValue: 0x1)
+        /// Address/Data multiplexed on databus
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -804,27 +559,341 @@ extension FMC.BCR1 {
 }
 
 extension FMC.BCR1 {
-    public struct CPSIZEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 3
+    public struct MTYPValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
+
+        /// SRAM memory type
+        @export(implementation) @inline(__always)
+        public static var SRAM: Self { Self(rawValue: 0x0) }
+
+        /// PSRAM (CRAM) memory type
+        @export(implementation) @inline(__always)
+        public static var PSRAM: Self { Self(rawValue: 0x1) }
+
+        /// NOR Flash/OneNAND Flash
+        @export(implementation) @inline(__always)
+        public static var Flash: Self { Self(rawValue: 0x2) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR1 {
+    public struct MWIDValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
+
+        /// Memory data bus width 8 bits
+        @export(implementation) @inline(__always)
+        public static var Bits8: Self { Self(rawValue: 0x0) }
+
+        /// Memory data bus width 16 bits
+        @export(implementation) @inline(__always)
+        public static var Bits16: Self { Self(rawValue: 0x1) }
+
+        /// Memory data bus width 32 bits
+        @export(implementation) @inline(__always)
+        public static var Bits32: Self { Self(rawValue: 0x2) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR1 {
+    public struct FACCENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Corresponding NOR Flash memory access is disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Corresponding NOR Flash memory access is enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR1 {
+    public struct BURSTENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Burst mode disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Burst mode enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR1 {
+    public struct WAITPOLValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// NWAIT active low
+        @export(implementation) @inline(__always)
+        public static var ActiveLow: Self { Self(rawValue: 0x0) }
+
+        /// NWAIT active high
+        @export(implementation) @inline(__always)
+        public static var ActiveHigh: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR1 {
+    public struct WAITCFGValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// NWAIT signal is active one data cycle before wait state
+        @export(implementation) @inline(__always)
+        public static var BeforeWaitState: Self { Self(rawValue: 0x0) }
+
+        /// NWAIT signal is active during wait state
+        @export(implementation) @inline(__always)
+        public static var DuringWaitState: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR1 {
+    public struct WRENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Write operations disabled for the bank by the FMC
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Write operations enabled for the bank by the FMC
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR1 {
+    public struct WAITENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Values inside the FMC_BWTR are taken into account
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// NWAIT signal enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR1 {
+    public struct EXTMODValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Values inside the FMC_BWTR are not taken into account
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Values inside the FMC_BWTR are taken into account
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR1 {
+    public struct ASYNCWAITValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Wait signal not used in asynchronous mode
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Wait signal used even in asynchronous mode
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR1 {
+    public struct CPSIZEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 3 }
 
         /// No burst split when crossing page boundary
-        public static let NoBurstSplit = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var NoBurstSplit: Self { Self(rawValue: 0x0) }
 
         /// 128 bytes CRAM page size
-        public static let Bytes128 = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Bytes128: Self { Self(rawValue: 0x1) }
 
         /// 256 bytes CRAM page size
-        public static let Bytes256 = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public static var Bytes256: Self { Self(rawValue: 0x2) }
 
         /// 512 bytes CRAM page size
-        public static let Bytes512 = Self(rawValue: 0x3)
+        @export(implementation) @inline(__always)
+        public static var Bytes512: Self { Self(rawValue: 0x3) }
 
         /// 1024 bytes CRAM page size
-        public static let Bytes1024 = Self(rawValue: 0x4)
+        @export(implementation) @inline(__always)
+        public static var Bytes1024: Self { Self(rawValue: 0x4) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR1 {
+    public struct CBURSTRWValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Write operations are always performed in asynchronous mode
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Write operations are performed in synchronous mode
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR1 {
+    public struct CCLKENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// The FMC_CLK is generated continuously during asynchronous and synchronous access. The FMC_CLK clock is activated when the CCLKEN is set
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// The FMC_CLK is only generated during the synchronous memory access (read/write transaction)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR1 {
+    public struct WFDISValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Write FIFO enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x0) }
+
+        /// Write FIFO disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -832,24 +901,30 @@ extension FMC.BCR1 {
 }
 
 extension FMC.BTR {
-    public struct ACCMODValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 2
+    public struct ACCMODValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
 
         /// Access mode A
-        public static let A = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var A: Self { Self(rawValue: 0x0) }
 
         /// Access mode B
-        public static let B = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var B: Self { Self(rawValue: 0x1) }
 
         /// Access mode C
-        public static let C = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public static var C: Self { Self(rawValue: 0x2) }
 
         /// Access mode D
-        public static let D = Self(rawValue: 0x3)
+        @export(implementation) @inline(__always)
+        public static var D: Self { Self(rawValue: 0x3) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -857,18 +932,22 @@ extension FMC.BTR {
 }
 
 extension FMC.BCR {
-    public struct CBURSTRWValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct MBKENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-        /// Write operations are always performed in asynchronous mode
-        public static let Disabled = Self(rawValue: 0x0)
+        /// Corresponding memory bank is disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
-        /// Write operations are performed in synchronous mode
-        public static let Enabled = Self(rawValue: 0x1)
+        /// Corresponding memory bank is enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -876,214 +955,22 @@ extension FMC.BCR {
 }
 
 extension FMC.BCR {
-    public struct ASYNCWAITValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Wait signal not used in asynchronous mode
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Wait signal used even in asynchronous mode
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR {
-    public struct EXTMODValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Values inside the FMC_BWTR are not taken into account
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Values inside the FMC_BWTR are taken into account
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR {
-    public struct WAITENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Values inside the FMC_BWTR are taken into account
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// NWAIT signal enabled
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR {
-    public struct WRENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Write operations disabled for the bank by the FMC
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Write operations enabled for the bank by the FMC
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR {
-    public struct WAITCFGValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// NWAIT signal is active one data cycle before wait state
-        public static let BeforeWaitState = Self(rawValue: 0x0)
-
-        /// NWAIT signal is active during wait state
-        public static let DuringWaitState = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR {
-    public struct WAITPOLValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// NWAIT active low
-        public static let ActiveLow = Self(rawValue: 0x0)
-
-        /// NWAIT active high
-        public static let ActiveHigh = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR {
-    public struct BURSTENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Burst mode disabled
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Burst mode enabled
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR {
-    public struct FACCENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Corresponding NOR Flash memory access is disabled
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Corresponding NOR Flash memory access is enabled
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR {
-    public struct MWIDValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 2
-
-        /// Memory data bus width 8 bits
-        public static let Bits8 = Self(rawValue: 0x0)
-
-        /// Memory data bus width 16 bits
-        public static let Bits16 = Self(rawValue: 0x1)
-
-        /// Memory data bus width 32 bits
-        public static let Bits32 = Self(rawValue: 0x2)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR {
-    public struct MTYPValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 2
-
-        /// SRAM memory type
-        public static let SRAM = Self(rawValue: 0x0)
-
-        /// PSRAM (CRAM) memory type
-        public static let PSRAM = Self(rawValue: 0x1)
-
-        /// NOR Flash/OneNAND Flash
-        public static let Flash = Self(rawValue: 0x2)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.BCR {
-    public struct MUXENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct MUXENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Address/Data non-multiplexed
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Address/Data multiplexed on databus
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1091,18 +978,26 @@ extension FMC.BCR {
 }
 
 extension FMC.BCR {
-    public struct MBKENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct MTYPValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
 
-        /// Corresponding memory bank is disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        /// SRAM memory type
+        @export(implementation) @inline(__always)
+        public static var SRAM: Self { Self(rawValue: 0x0) }
 
-        /// Corresponding memory bank is enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        /// PSRAM (CRAM) memory type
+        @export(implementation) @inline(__always)
+        public static var PSRAM: Self { Self(rawValue: 0x1) }
 
+        /// NOR Flash/OneNAND Flash
+        @export(implementation) @inline(__always)
+        public static var Flash: Self { Self(rawValue: 0x2) }
+
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1110,27 +1005,268 @@ extension FMC.BCR {
 }
 
 extension FMC.BCR {
-    public struct CPSIZEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 3
+    public struct MWIDValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
+
+        /// Memory data bus width 8 bits
+        @export(implementation) @inline(__always)
+        public static var Bits8: Self { Self(rawValue: 0x0) }
+
+        /// Memory data bus width 16 bits
+        @export(implementation) @inline(__always)
+        public static var Bits16: Self { Self(rawValue: 0x1) }
+
+        /// Memory data bus width 32 bits
+        @export(implementation) @inline(__always)
+        public static var Bits32: Self { Self(rawValue: 0x2) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR {
+    public struct FACCENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Corresponding NOR Flash memory access is disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Corresponding NOR Flash memory access is enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR {
+    public struct BURSTENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Burst mode disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Burst mode enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR {
+    public struct WAITPOLValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// NWAIT active low
+        @export(implementation) @inline(__always)
+        public static var ActiveLow: Self { Self(rawValue: 0x0) }
+
+        /// NWAIT active high
+        @export(implementation) @inline(__always)
+        public static var ActiveHigh: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR {
+    public struct WAITCFGValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// NWAIT signal is active one data cycle before wait state
+        @export(implementation) @inline(__always)
+        public static var BeforeWaitState: Self { Self(rawValue: 0x0) }
+
+        /// NWAIT signal is active during wait state
+        @export(implementation) @inline(__always)
+        public static var DuringWaitState: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR {
+    public struct WRENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Write operations disabled for the bank by the FMC
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Write operations enabled for the bank by the FMC
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR {
+    public struct WAITENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Values inside the FMC_BWTR are taken into account
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// NWAIT signal enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR {
+    public struct EXTMODValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Values inside the FMC_BWTR are not taken into account
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Values inside the FMC_BWTR are taken into account
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR {
+    public struct ASYNCWAITValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Wait signal not used in asynchronous mode
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Wait signal used even in asynchronous mode
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR {
+    public struct CPSIZEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 3 }
 
         /// No burst split when crossing page boundary
-        public static let NoBurstSplit = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var NoBurstSplit: Self { Self(rawValue: 0x0) }
 
         /// 128 bytes CRAM page size
-        public static let Bytes128 = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Bytes128: Self { Self(rawValue: 0x1) }
 
         /// 256 bytes CRAM page size
-        public static let Bytes256 = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public static var Bytes256: Self { Self(rawValue: 0x2) }
 
         /// 512 bytes CRAM page size
-        public static let Bytes512 = Self(rawValue: 0x3)
+        @export(implementation) @inline(__always)
+        public static var Bytes512: Self { Self(rawValue: 0x3) }
 
         /// 1024 bytes CRAM page size
-        public static let Bytes1024 = Self(rawValue: 0x4)
+        @export(implementation) @inline(__always)
+        public static var Bytes1024: Self { Self(rawValue: 0x4) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.BCR {
+    public struct CBURSTRWValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Write operations are always performed in asynchronous mode
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Write operations are performed in synchronous mode
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1138,122 +1274,149 @@ extension FMC.BCR {
 }
 
 extension FMC.PCR {
-    public struct ECCPSValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 3
-
-        /// ECC page size 256 bytes
-        public static let Bytes256 = Self(rawValue: 0x0)
-
-        /// ECC page size 512 bytes
-        public static let Bytes512 = Self(rawValue: 0x1)
-
-        /// ECC page size 1024 bytes
-        public static let Bytes1024 = Self(rawValue: 0x2)
-
-        /// ECC page size 2048 bytes
-        public static let Bytes2048 = Self(rawValue: 0x3)
-
-        /// ECC page size 4096 bytes
-        public static let Bytes4096 = Self(rawValue: 0x4)
-
-        /// ECC page size 8192 bytes
-        public static let Bytes8192 = Self(rawValue: 0x5)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.PCR {
-    public struct ECCENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// ECC logic is disabled and reset
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// ECC logic is enabled
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.PCR {
-    public struct PWIDValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 2
-
-        /// External memory device width 8 bits
-        public static let Bits8 = Self(rawValue: 0x0)
-
-        /// External memory device width 16 bits
-        public static let Bits16 = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.PCR {
-    public struct PTYPValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// NAND Flash
-        public static let NANDFlash = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.PCR {
-    public struct PBKENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Corresponding memory bank is disabled
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Corresponding memory bank is enabled
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.PCR {
-    public struct PWAITENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct PWAITENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Wait feature disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Wait feature enabled
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.PCR {
+    public struct PBKENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Corresponding memory bank is disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Corresponding memory bank is enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.PCR {
+    public struct PTYPValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// NAND Flash
+        @export(implementation) @inline(__always)
+        public static var NANDFlash: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.PCR {
+    public struct PWIDValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
+
+        /// External memory device width 8 bits
+        @export(implementation) @inline(__always)
+        public static var Bits8: Self { Self(rawValue: 0x0) }
+
+        /// External memory device width 16 bits
+        @export(implementation) @inline(__always)
+        public static var Bits16: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.PCR {
+    public struct ECCENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// ECC logic is disabled and reset
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// ECC logic is enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.PCR {
+    public struct ECCPSValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 3 }
+
+        /// ECC page size 256 bytes
+        @export(implementation) @inline(__always)
+        public static var Bytes256: Self { Self(rawValue: 0x0) }
+
+        /// ECC page size 512 bytes
+        @export(implementation) @inline(__always)
+        public static var Bytes512: Self { Self(rawValue: 0x1) }
+
+        /// ECC page size 1024 bytes
+        @export(implementation) @inline(__always)
+        public static var Bytes1024: Self { Self(rawValue: 0x2) }
+
+        /// ECC page size 2048 bytes
+        @export(implementation) @inline(__always)
+        public static var Bytes2048: Self { Self(rawValue: 0x3) }
+
+        /// ECC page size 4096 bytes
+        @export(implementation) @inline(__always)
+        public static var Bytes4096: Self { Self(rawValue: 0x4) }
+
+        /// ECC page size 8192 bytes
+        @export(implementation) @inline(__always)
+        public static var Bytes8192: Self { Self(rawValue: 0x5) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1261,113 +1424,137 @@ extension FMC.PCR {
 }
 
 extension FMC.SR {
-    public struct IFENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Interrupt falling edge detection request disabled
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Interrupt falling edge detection request enabled
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.SR {
-    public struct ILENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Interrupt high-level detection request disabled
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Interrupt high-level detection request enabled
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.SR {
-    public struct IRENValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Interrupt rising edge detection request disabled
-        public static let Disabled = Self(rawValue: 0x0)
-
-        /// Interrupt rising edge detection request enabled
-        public static let Enabled = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.SR {
-    public struct IFSValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Interrupt falling edge did not occur
-        public static let DidNotOccur = Self(rawValue: 0x0)
-
-        /// Interrupt falling edge occurred
-        public static let Occurred = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.SR {
-    public struct ILSValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
-
-        /// Interrupt high-level did not occur
-        public static let DidNotOccur = Self(rawValue: 0x0)
-
-        /// Interrupt high-level occurred
-        public static let Occurred = Self(rawValue: 0x1)
-
-        public var rawValue: UInt8
-
-        @inlinable @inline(__always)
-        public init(rawValue: Self.RawValue) {
-            self.rawValue = rawValue
-        }
-    }
-}
-
-extension FMC.SR {
-    public struct IRSValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct IRSValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Interrupt rising edge did not occur
-        public static let DidNotOccur = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var DidNotOccur: Self { Self(rawValue: 0x0) }
 
         /// Interrupt rising edge occurred
-        public static let Occurred = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Occurred: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.SR {
+    public struct ILSValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Interrupt high-level did not occur
+        @export(implementation) @inline(__always)
+        public static var DidNotOccur: Self { Self(rawValue: 0x0) }
+
+        /// Interrupt high-level occurred
+        @export(implementation) @inline(__always)
+        public static var Occurred: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.SR {
+    public struct IFSValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Interrupt falling edge did not occur
+        @export(implementation) @inline(__always)
+        public static var DidNotOccur: Self { Self(rawValue: 0x0) }
+
+        /// Interrupt falling edge occurred
+        @export(implementation) @inline(__always)
+        public static var Occurred: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.SR {
+    public struct IRENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Interrupt rising edge detection request disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Interrupt rising edge detection request enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.SR {
+    public struct ILENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Interrupt high-level detection request disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Interrupt high-level detection request enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
+    }
+}
+
+extension FMC.SR {
+    public struct IFENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
+
+        /// Interrupt falling edge detection request disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
+
+        /// Interrupt falling edge detection request enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1375,24 +1562,30 @@ extension FMC.SR {
 }
 
 extension FMC.BWTR {
-    public struct ACCMODValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 2
+    public struct ACCMODValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
 
         /// Access mode A
-        public static let A = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var A: Self { Self(rawValue: 0x0) }
 
         /// Access mode B
-        public static let B = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var B: Self { Self(rawValue: 0x1) }
 
         /// Access mode C
-        public static let C = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public static var C: Self { Self(rawValue: 0x2) }
 
         /// Access mode D
-        public static let D = Self(rawValue: 0x3)
+        @export(implementation) @inline(__always)
+        public static var D: Self { Self(rawValue: 0x3) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1400,24 +1593,30 @@ extension FMC.BWTR {
 }
 
 extension FMC.SDCR {
-    public struct NCValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 2
+    public struct NCValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
 
         /// 8 bits
-        public static let Bits8 = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Bits8: Self { Self(rawValue: 0x0) }
 
         /// 9 bits
-        public static let Bits9 = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Bits9: Self { Self(rawValue: 0x1) }
 
         /// 10 bits
-        public static let Bits10 = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public static var Bits10: Self { Self(rawValue: 0x2) }
 
         /// 11 bits
-        public static let Bits11 = Self(rawValue: 0x3)
+        @export(implementation) @inline(__always)
+        public static var Bits11: Self { Self(rawValue: 0x3) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1425,21 +1624,26 @@ extension FMC.SDCR {
 }
 
 extension FMC.SDCR {
-    public struct NRValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 2
+    public struct NRValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
 
         /// 11 bits
-        public static let Bits11 = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Bits11: Self { Self(rawValue: 0x0) }
 
         /// 12 bits
-        public static let Bits12 = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Bits12: Self { Self(rawValue: 0x1) }
 
         /// 13 bits
-        public static let Bits13 = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public static var Bits13: Self { Self(rawValue: 0x2) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1447,21 +1651,26 @@ extension FMC.SDCR {
 }
 
 extension FMC.SDCR {
-    public struct MWIDValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 2
+    public struct MWIDValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
 
         /// Memory data bus width 8 bits
-        public static let Bits8 = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Bits8: Self { Self(rawValue: 0x0) }
 
         /// Memory data bus width 16 bits
-        public static let Bits16 = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Bits16: Self { Self(rawValue: 0x1) }
 
         /// Memory data bus width 32 bits
-        public static let Bits32 = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public static var Bits32: Self { Self(rawValue: 0x2) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1469,18 +1678,22 @@ extension FMC.SDCR {
 }
 
 extension FMC.SDCR {
-    public struct NBValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct NBValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Two internal Banks
-        public static let NB2 = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var NB2: Self { Self(rawValue: 0x0) }
 
         /// Four internal Banks
-        public static let NB4 = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var NB4: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1488,21 +1701,26 @@ extension FMC.SDCR {
 }
 
 extension FMC.SDCR {
-    public struct CASValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 2
+    public struct CASValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
 
         /// 1 cycle
-        public static let Clocks1 = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Clocks1: Self { Self(rawValue: 0x1) }
 
         /// 2 cycles
-        public static let Clocks2 = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public static var Clocks2: Self { Self(rawValue: 0x2) }
 
         /// 3 cycles
-        public static let Clocks3 = Self(rawValue: 0x3)
+        @export(implementation) @inline(__always)
+        public static var Clocks3: Self { Self(rawValue: 0x3) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1510,18 +1728,22 @@ extension FMC.SDCR {
 }
 
 extension FMC.SDCR {
-    public struct WPValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct WPValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Write accesses allowed
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Write accesses ignored
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1529,21 +1751,26 @@ extension FMC.SDCR {
 }
 
 extension FMC.SDCR {
-    public struct SDCLKValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 2
+    public struct SDCLKValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
 
         /// SDCLK clock disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// SDCLK period = 2 x HCLK period
-        public static let Div2 = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public static var Div2: Self { Self(rawValue: 0x2) }
 
         /// SDCLK period = 3 x HCLK period
-        public static let Div3 = Self(rawValue: 0x3)
+        @export(implementation) @inline(__always)
+        public static var Div3: Self { Self(rawValue: 0x3) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1551,18 +1778,22 @@ extension FMC.SDCR {
 }
 
 extension FMC.SDCR {
-    public struct RBURSTValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct RBURSTValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Single read requests are not managed as bursts
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Single read requests are always managed as bursts
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1570,21 +1801,26 @@ extension FMC.SDCR {
 }
 
 extension FMC.SDCR {
-    public struct RPIPEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 2
+    public struct RPIPEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
 
         /// No clock cycle delay
-        public static let NoDelay = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var NoDelay: Self { Self(rawValue: 0x0) }
 
         /// One clock cycle delay
-        public static let Clocks1 = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Clocks1: Self { Self(rawValue: 0x1) }
 
         /// Two clock cycles delay
-        public static let Clocks2 = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public static var Clocks2: Self { Self(rawValue: 0x2) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }
@@ -1592,18 +1828,22 @@ extension FMC.SDCR {
 }
 
 extension FMC.SDRTR {
-    public struct REIEValues: BitFieldProjectable, RawRepresentable {
-        public static let bitWidth = 1
+    public struct REIEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
         /// Interrupt is disabled
-        public static let Disabled = Self(rawValue: 0x0)
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
         /// Interrupt is generated if RE = 1
-        public static let Enabled = Self(rawValue: 0x1)
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
+        @export(implementation) @inline(__always)
         public var rawValue: UInt8
 
-        @inlinable @inline(__always)
+        @export(implementation) @inline(__always)
         public init(rawValue: Self.RawValue) {
             self.rawValue = rawValue
         }

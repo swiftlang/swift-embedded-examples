@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.29)
 include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/../Tools/CMake/SwiftPM.cmake)
 
 set(CMAKE_Swift_COMPILATION_MODE wholemodule)
 set(CMAKE_Swift_COMPILER_WORKS YES)
@@ -7,7 +8,6 @@ set(CMAKE_Swift_COMPILER_WORKS YES)
 project(swift-blinky)
 pico_sdk_init()
 enable_language(Swift)
-
 set(SWIFT_TARGET "armv6m-none-none-eabi") # default for rp2040
 
 if(PICO_PLATFORM STREQUAL "rp2350-arm-s")
@@ -21,6 +21,16 @@ else()
     message(FATAL_ERROR "Unsupported PICO_PLATFORM '${PICO_PLATFORM}' for rpi-picow-blink-sdk. Supported platforms: rp2040, rp2350-arm-s. The rp2350-riscv platform is not supported because this example is only built and tested for Arm targets.")
 endif()
 
+add_compile_options(
+    "$<$<COMPILE_LANGUAGE:Swift>:SHELL:
+        -target ${SWIFT_TARGET}
+        -enable-experimental-feature Embedded
+        -parse-as-library
+        ${CLANG_ARCH_ABI_FLAGS}
+        -Xcc -fshort-enums
+        -Xfrontend -function-sections
+    >")
+
 add_executable(swift-blinky
     # Source files:
     Main.swift
@@ -28,7 +38,12 @@ add_executable(swift-blinky
 
 set_target_properties(swift-blinky PROPERTIES LINKER_LANGUAGE CXX)
 
+swift_package_dependency(
+    PATH "${CMAKE_CURRENT_LIST_DIR}/.."
+)
+
 target_link_libraries(swift-blinky
+    swift-embedded-examples::EmbeddedPlatform
     pico_stdlib hardware_uart hardware_gpio pico_lwip_arch pico_cyw43_arch_none
 )
 
@@ -93,16 +108,9 @@ foreach(dir ${CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES})
     string(CONCAT IMPLICIT_INCLUDES ${IMPLICIT_INCLUDES} "-I${dir} ")
 endforeach()
 
-target_compile_options(swift-blinky PUBLIC
+target_compile_options(swift-blinky PRIVATE
     "$<$<COMPILE_LANGUAGE:Swift>:SHELL:
-        -target ${SWIFT_TARGET}
-        -enable-experimental-feature Embedded
-        -parse-as-library
         -module-name swift_blinky
-        
-        ${CLANG_ARCH_ABI_FLAGS}
-        -Xcc -fshort-enums
-        -Xfrontend -function-sections
         -import-bridging-header ${CMAKE_CURRENT_LIST_DIR}/BridgingHeader.h
         ${COMPILE_DEFINITIONS}
         ${IMPLICIT_INCLUDES}

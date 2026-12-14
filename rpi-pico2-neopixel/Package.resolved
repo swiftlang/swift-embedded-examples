@@ -1,5 +1,5 @@
 {
-  "originHash" : "b2e24bf273e42b2971d4fabcbfa10a408d2817cd829c0ce45e1fc8e2e0aac421",
+  "originHash" : "8fa16f01de98a115e73fb95e5aa827531a3d615c2e4510c020ac1eac2ea40f41",
   "pins" : [
     {
       "identity" : "swift-argument-parser",
@@ -15,8 +15,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-mmio.git",
       "state" : {
-        "branch" : "main",
-        "revision" : "5232c5129a8c70beafc3d6acfbae2716c1b6822a"
+        "revision" : "19a315db9ea5dbcc20edaff264d2494fc12ffcc2"
       }
     },
     {
@@ -24,8 +23,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/swiftlang/swift-syntax.git",
       "state" : {
-        "revision" : "0687f71944021d616d34d922343dcef086855920",
-        "version" : "600.0.1"
+        "revision" : "79e4b74a295b6eb74a8b585e3a39d29e70c1dbd1",
+        "version" : "603.0.2"
       }
     }
   ],

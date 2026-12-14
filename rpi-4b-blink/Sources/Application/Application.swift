@@ -44,7 +44,7 @@ struct GPIO {
   var gpfsel4: Register<GPFSEL4>
 }
 
-let gpio = GPIO(unsafeAddress: 0xFE00_0000)
+nonisolated(unsafe) let gpio = GPIO(unsafeAddress: 0xFE00_0000)
 
 func setLedOutput() {
   gpio.gpfsel4.modify {

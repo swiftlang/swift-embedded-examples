@@ -45,3 +45,11 @@ idf_component_register_swift(
     BRIDGING_HEADER ${CMAKE_CURRENT_LIST_DIR}/BridgingHeader.h
     SRCS Main.swift Uart.swift
 )
+
+include(${CMAKE_CURRENT_LIST_DIR}/../../Tools/CMake/SwiftPM.cmake)
+swift_package_add_sources(
+    TARGET ${COMPONENT_LIB}
+    PATH "${CMAKE_CURRENT_LIST_DIR}/../.."
+    SWIFTPM_TARGET EmbeddedPlatform
+    TRAITS POSIXHeap
+)

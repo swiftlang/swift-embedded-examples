@@ -1,4 +1,4 @@
-// swift-tools-version: 6.1
+// swift-tools-version: 6.4
 
 import PackageDescription
 
@@ -16,7 +16,11 @@ let package = Package(
     "RP2350",
   ],
   dependencies: [
-    .package(url: "https://github.com/apple/swift-mmio.git", branch: "main")
+    .package(
+      name: "swift-embedded-examples", path: "../..", traits: ["StaticHeap"]),
+    .package(
+      url: "https://github.com/apple/swift-mmio.git",
+      revision: "19a315db9ea5dbcc20edaff264d2494fc12ffcc2"),
   ],
   targets: [
     .executableTarget(
@@ -26,6 +30,8 @@ let package = Package(
         .target(name: "RP2350", condition: .when(traits: ["RP2350"])),
         .product(name: "MMIO", package: "swift-mmio"),
         "Support",
+        .product(
+          name: "EmbeddedPlatform", package: "swift-embedded-examples"),
       ],
       linkerSettings: [
         .unsafeFlags(["-Xlinker", "-map", "-Xlinker", linkerMap])
@@ -52,5 +58,4 @@ let package = Package(
         .define("RP2040", .when(traits: ["RP2040"])),
         .define("RP2350", .when(traits: ["RP2350"])),
       ]),
-  ],
-  swiftLanguageModes: [.v5])
+  ])

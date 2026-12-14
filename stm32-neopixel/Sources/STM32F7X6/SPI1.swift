@@ -5,1039 +5,1205 @@ import MMIO
 /// Serial peripheral interface
 @RegisterBlock
 public struct SPI1 {
-  /// control register 1
-  @RegisterBlock(offset: 0x0)
-  public var cr1: Register<CR1>
+    /// control register 1
+    @RegisterBlock(offset: 0x0)
+    public var cr1: Register<CR1>
 
-  /// control register 2
-  @RegisterBlock(offset: 0x4)
-  public var cr2: Register<CR2>
+    /// control register 2
+    @RegisterBlock(offset: 0x4)
+    public var cr2: Register<CR2>
 
-  /// status register
-  @RegisterBlock(offset: 0x8)
-  public var sr: Register<SR>
+    /// status register
+    @RegisterBlock(offset: 0x8)
+    public var sr: Register<SR>
 
-  /// data register
-  @RegisterBlock(offset: 0xc)
-  public var dr: Register<DR>
+    /// data register
+    @RegisterBlock(offset: 0xc)
+    public var dr: Register<DR>
 
-  /// CRC polynomial register
-  @RegisterBlock(offset: 0x10)
-  public var crcpr: Register<CRCPR>
+    /// CRC polynomial register
+    @RegisterBlock(offset: 0x10)
+    public var crcpr: Register<CRCPR>
 
-  /// RX CRC register
-  @RegisterBlock(offset: 0x14)
-  public var rxcrcr: Register<RXCRCR>
+    /// RX CRC register
+    @RegisterBlock(offset: 0x14)
+    public var rxcrcr: Register<RXCRCR>
 
-  /// TX CRC register
-  @RegisterBlock(offset: 0x18)
-  public var txcrcr: Register<TXCRCR>
+    /// TX CRC register
+    @RegisterBlock(offset: 0x18)
+    public var txcrcr: Register<TXCRCR>
 
-  /// I2S configuration register
-  @RegisterBlock(offset: 0x1c)
-  public var i2scfgr: Register<I2SCFGR>
+    /// I2S configuration register
+    @RegisterBlock(offset: 0x1c)
+    public var i2scfgr: Register<I2SCFGR>
 
-  /// I2S prescaler register
-  @RegisterBlock(offset: 0x20)
-  public var i2spr: Register<I2SPR>
+    /// I2S prescaler register
+    @RegisterBlock(offset: 0x20)
+    public var i2spr: Register<I2SPR>
 }
 
 extension SPI1 {
-  /// control register 1
-  @Register(bitWidth: 32)
-  public struct CR1 {
-    /// Bidirectional data mode enable
-    @ReadWrite(bits: 15..<16, as: BIDIMODEValues.self)
-    public var bidimode: BIDIMODE
+    /// control register 1
+    @Register(bitWidth: 32)
+    public struct CR1 {
+        /// Clock phase
+        @ReadWrite(bits: 0, as: CPHAValues.self)
+        public var cpha: CPHA
 
-    /// Output enable in bidirectional mode
-    @ReadWrite(bits: 14..<15, as: BIDIOEValues.self)
-    public var bidioe: BIDIOE
+        /// Clock polarity
+        @ReadWrite(bits: 1, as: CPOLValues.self)
+        public var cpol: CPOL
 
-    /// Hardware CRC calculation enable
-    @ReadWrite(bits: 13..<14, as: CRCENValues.self)
-    public var crcen: CRCEN
+        /// Master selection
+        @ReadWrite(bits: 2, as: MSTRValues.self)
+        public var mstr: MSTR
 
-    /// CRC transfer next
-    @ReadWrite(bits: 12..<13, as: CRCNEXTValues.self)
-    public var crcnext: CRCNEXT
+        /// Baud rate control
+        @ReadWrite(bits: 3..<6, as: BRValues.self)
+        public var br: BR
 
-    /// CRC length
-    @ReadWrite(bits: 11..<12, as: CRCLValues.self)
-    public var crcl: CRCL
+        /// SPI enable
+        @ReadWrite(bits: 6, as: SPEValues.self)
+        public var spe: SPE
 
-    /// Receive only
-    @ReadWrite(bits: 10..<11, as: RXONLYValues.self)
-    public var rxonly: RXONLY
+        /// Frame format
+        @ReadWrite(bits: 7, as: LSBFIRSTValues.self)
+        public var lsbfirst: LSBFIRST
 
-    /// Software slave management
-    @ReadWrite(bits: 9..<10, as: SSMValues.self)
-    public var ssm: SSM
+        /// Internal slave select
+        @ReadWrite(bits: 8, as: SSIValues.self)
+        public var ssi: SSI
 
-    /// Internal slave select
-    @ReadWrite(bits: 8..<9, as: SSIValues.self)
-    public var ssi: SSI
+        /// Software slave management
+        @ReadWrite(bits: 9, as: SSMValues.self)
+        public var ssm: SSM
 
-    /// Frame format
-    @ReadWrite(bits: 7..<8, as: LSBFIRSTValues.self)
-    public var lsbfirst: LSBFIRST
+        /// Receive only
+        @ReadWrite(bits: 10, as: RXONLYValues.self)
+        public var rxonly: RXONLY
 
-    /// SPI enable
-    @ReadWrite(bits: 6..<7, as: SPEValues.self)
-    public var spe: SPE
+        /// CRC length
+        @ReadWrite(bits: 11, as: CRCLValues.self)
+        public var crcl: CRCL
 
-    /// Baud rate control
-    @ReadWrite(bits: 3..<6, as: BRValues.self)
-    public var br: BR
+        /// CRC transfer next
+        @ReadWrite(bits: 12, as: CRCNEXTValues.self)
+        public var crcnext: CRCNEXT
 
-    /// Master selection
-    @ReadWrite(bits: 2..<3, as: MSTRValues.self)
-    public var mstr: MSTR
+        /// Hardware CRC calculation enable
+        @ReadWrite(bits: 13, as: CRCENValues.self)
+        public var crcen: CRCEN
 
-    /// Clock polarity
-    @ReadWrite(bits: 1..<2, as: CPOLValues.self)
-    public var cpol: CPOL
+        /// Output enable in bidirectional mode
+        @ReadWrite(bits: 14, as: BIDIOEValues.self)
+        public var bidioe: BIDIOE
 
-    /// Clock phase
-    @ReadWrite(bits: 0..<1, as: CPHAValues.self)
-    public var cpha: CPHA
-  }
+        /// Bidirectional data mode enable
+        @ReadWrite(bits: 15, as: BIDIMODEValues.self)
+        public var bidimode: BIDIMODE
+    }
 
-  /// control register 2
-  @Register(bitWidth: 32)
-  public struct CR2 {
-    /// Rx buffer DMA enable
-    @ReadWrite(bits: 0..<1, as: RXDMAENValues.self)
-    public var rxdmaen: RXDMAEN
+    /// control register 2
+    @Register(bitWidth: 32)
+    public struct CR2 {
+        /// Rx buffer DMA enable
+        @ReadWrite(bits: 0, as: RXDMAENValues.self)
+        public var rxdmaen: RXDMAEN
 
-    /// Tx buffer DMA enable
-    @ReadWrite(bits: 1..<2, as: TXDMAENValues.self)
-    public var txdmaen: TXDMAEN
+        /// Tx buffer DMA enable
+        @ReadWrite(bits: 1, as: TXDMAENValues.self)
+        public var txdmaen: TXDMAEN
 
-    /// SS output enable
-    @ReadWrite(bits: 2..<3, as: SSOEValues.self)
-    public var ssoe: SSOE
+        /// SS output enable
+        @ReadWrite(bits: 2, as: SSOEValues.self)
+        public var ssoe: SSOE
 
-    /// NSS pulse management
-    @ReadWrite(bits: 3..<4, as: NSSPValues.self)
-    public var nssp: NSSP
+        /// NSS pulse management
+        @ReadWrite(bits: 3, as: NSSPValues.self)
+        public var nssp: NSSP
 
-    /// Frame format
-    @ReadWrite(bits: 4..<5, as: FRFValues.self)
-    public var frf: FRF
+        /// Frame format
+        @ReadWrite(bits: 4, as: FRFValues.self)
+        public var frf: FRF
 
-    /// Error interrupt enable
-    @ReadWrite(bits: 5..<6, as: ERRIEValues.self)
-    public var errie: ERRIE
+        /// Error interrupt enable
+        @ReadWrite(bits: 5, as: ERRIEValues.self)
+        public var errie: ERRIE
 
-    /// RX buffer not empty interrupt enable
-    @ReadWrite(bits: 6..<7, as: RXNEIEValues.self)
-    public var rxneie: RXNEIE
+        /// RX buffer not empty interrupt enable
+        @ReadWrite(bits: 6, as: RXNEIEValues.self)
+        public var rxneie: RXNEIE
 
-    /// Tx buffer empty interrupt enable
-    @ReadWrite(bits: 7..<8, as: TXEIEValues.self)
-    public var txeie: TXEIE
+        /// Tx buffer empty interrupt enable
+        @ReadWrite(bits: 7, as: TXEIEValues.self)
+        public var txeie: TXEIE
 
-    /// Data size
-    @ReadWrite(bits: 8..<12, as: DSValues.self)
-    public var ds: DS
+        /// Data size
+        @ReadWrite(bits: 8..<12, as: DSValues.self)
+        public var ds: DS
 
-    /// FIFO reception threshold
-    @ReadWrite(bits: 12..<13, as: FRXTHValues.self)
-    public var frxth: FRXTH
+        /// FIFO reception threshold
+        @ReadWrite(bits: 12, as: FRXTHValues.self)
+        public var frxth: FRXTH
 
-    /// Last DMA transfer for reception
-    @ReadWrite(bits: 13..<14, as: LDMA_RXValues.self)
-    public var ldma_rx: LDMA_RX
+        /// Last DMA transfer for reception
+        @ReadWrite(bits: 13, as: LDMA_RXValues.self)
+        public var ldma_rx: LDMA_RX
 
-    /// Last DMA transfer for transmission
-    @ReadWrite(bits: 14..<15, as: LDMA_TXValues.self)
-    public var ldma_tx: LDMA_TX
-  }
+        /// Last DMA transfer for transmission
+        @ReadWrite(bits: 14, as: LDMA_TXValues.self)
+        public var ldma_tx: LDMA_TX
+    }
 
-  /// status register
-  @Register(bitWidth: 32)
-  public struct SR {
-    /// Frame format error
-    @ReadOnly(bits: 8..<9)
-    public var fre: FRE
+    /// status register
+    @Register(bitWidth: 32)
+    public struct SR {
+        /// Receive buffer not empty
+        @ReadOnly(bits: 0)
+        public var rxne: RXNE
 
-    /// Busy flag
-    @ReadOnly(bits: 7..<8)
-    public var bsy: BSY
+        /// Transmit buffer empty
+        @ReadOnly(bits: 1)
+        public var txe: TXE
 
-    /// Overrun flag
-    @ReadOnly(bits: 6..<7)
-    public var ovr: OVR
+        /// Channel side
+        @ReadOnly(bits: 2)
+        public var chside: CHSIDE
 
-    /// Mode fault
-    @ReadOnly(bits: 5..<6)
-    public var modf: MODF
+        /// Underrun flag
+        @ReadOnly(bits: 3)
+        public var udr: UDR
 
-    /// CRC error flag
-    @ReadWrite(bits: 4..<5)
-    public var crcerr: CRCERR
+        /// CRC error flag
+        @ReadWrite(bits: 4)
+        public var crcerr: CRCERR
 
-    /// Underrun flag
-    @ReadOnly(bits: 3..<4)
-    public var udr: UDR
+        /// Mode fault
+        @ReadOnly(bits: 5)
+        public var modf: MODF
 
-    /// Channel side
-    @ReadOnly(bits: 2..<3)
-    public var chside: CHSIDE
+        /// Overrun flag
+        @ReadOnly(bits: 6)
+        public var ovr: OVR
 
-    /// Transmit buffer empty
-    @ReadOnly(bits: 1..<2)
-    public var txe: TXE
+        /// Busy flag
+        @ReadOnly(bits: 7)
+        public var bsy: BSY
 
-    /// Receive buffer not empty
-    @ReadOnly(bits: 0..<1)
-    public var rxne: RXNE
+        /// Frame format error
+        @ReadOnly(bits: 8)
+        public var fre: FRE
 
-    /// FIFO reception level
-    @ReadOnly(bits: 9..<11)
-    public var frlvl: FRLVL
+        /// FIFO reception level
+        @ReadOnly(bits: 9..<11)
+        public var frlvl: FRLVL
 
-    /// FIFO Transmission Level
-    @ReadOnly(bits: 11..<13)
-    public var ftlvl: FTLVL
-  }
+        /// FIFO Transmission Level
+        @ReadOnly(bits: 11..<13)
+        public var ftlvl: FTLVL
+    }
 
-  /// data register
-  @Register(bitWidth: 32)
-  public struct DR {
-    /// Data register
-    @ReadWrite(bits: 0..<16)
-    public var dr_field: DR_FIELD
-  }
+    /// data register
+    @Register(bitWidth: 32)
+    public struct DR {
+        /// Data register
+        @ReadWrite(bits: 0..<16)
+        public var dr_field: DR_FIELD
+    }
 
-  /// CRC polynomial register
-  @Register(bitWidth: 32)
-  public struct CRCPR {
     /// CRC polynomial register
-    @ReadWrite(bits: 0..<16)
-    public var crcpoly: CRCPOLY
-  }
+    @Register(bitWidth: 32)
+    public struct CRCPR {
+        /// CRC polynomial register
+        @ReadWrite(bits: 0..<16)
+        public var crcpoly: CRCPOLY
+    }
 
-  /// RX CRC register
-  @Register(bitWidth: 32)
-  public struct RXCRCR {
-    /// Rx CRC register
-    @ReadOnly(bits: 0..<16)
-    public var rxcrc: RxCRC
-  }
+    /// RX CRC register
+    @Register(bitWidth: 32)
+    public struct RXCRCR {
+        /// Rx CRC register
+        @ReadOnly(bits: 0..<16)
+        public var rxcrc: RxCRC
+    }
 
-  /// TX CRC register
-  @Register(bitWidth: 32)
-  public struct TXCRCR {
-    /// Tx CRC register
-    @ReadOnly(bits: 0..<16)
-    public var txcrc: TxCRC
-  }
+    /// TX CRC register
+    @Register(bitWidth: 32)
+    public struct TXCRCR {
+        /// Tx CRC register
+        @ReadOnly(bits: 0..<16)
+        public var txcrc: TxCRC
+    }
 
-  /// I2S configuration register
-  @Register(bitWidth: 32)
-  public struct I2SCFGR {
-    /// I2S mode selection
-    @ReadWrite(bits: 11..<12, as: I2SMODValues.self)
-    public var i2smod: I2SMOD
+    /// I2S configuration register
+    @Register(bitWidth: 32)
+    public struct I2SCFGR {
+        /// Channel length (number of bits per audio channel)
+        @ReadWrite(bits: 0, as: CHLENValues.self)
+        public var chlen: CHLEN
 
-    /// I2S Enable
-    @ReadWrite(bits: 10..<11, as: I2SEValues.self)
-    public var i2se: I2SE
+        /// Data length to be transferred
+        @ReadWrite(bits: 1..<3, as: DATLENValues.self)
+        public var datlen: DATLEN
 
-    /// I2S configuration mode
-    @ReadWrite(bits: 8..<10, as: I2SCFGValues.self)
-    public var i2scfg: I2SCFG
+        /// Steady state clock polarity
+        @ReadWrite(bits: 3, as: CKPOLValues.self)
+        public var ckpol: CKPOL
 
-    /// PCM frame synchronization
-    @ReadWrite(bits: 7..<8, as: PCMSYNCValues.self)
-    public var pcmsync: PCMSYNC
+        /// I2S standard selection
+        @ReadWrite(bits: 4..<6, as: I2SSTDValues.self)
+        public var i2sstd: I2SSTD
 
-    /// I2S standard selection
-    @ReadWrite(bits: 4..<6, as: I2SSTDValues.self)
-    public var i2sstd: I2SSTD
+        /// PCM frame synchronization
+        @ReadWrite(bits: 7, as: PCMSYNCValues.self)
+        public var pcmsync: PCMSYNC
 
-    /// Steady state clock polarity
-    @ReadWrite(bits: 3..<4, as: CKPOLValues.self)
-    public var ckpol: CKPOL
+        /// I2S configuration mode
+        @ReadWrite(bits: 8..<10, as: I2SCFGValues.self)
+        public var i2scfg: I2SCFG
 
-    /// Data length to be transferred
-    @ReadWrite(bits: 1..<3, as: DATLENValues.self)
-    public var datlen: DATLEN
+        /// I2S Enable
+        @ReadWrite(bits: 10, as: I2SEValues.self)
+        public var i2se: I2SE
 
-    /// Channel length (number of bits per audio channel)
-    @ReadWrite(bits: 0..<1, as: CHLENValues.self)
-    public var chlen: CHLEN
+        /// I2S mode selection
+        @ReadWrite(bits: 11, as: I2SMODValues.self)
+        public var i2smod: I2SMOD
 
-    /// Asynchronous start enable
-    @ReadWrite(bits: 12..<13)
-    public var astrten: ASTRTEN
-  }
+        /// Asynchronous start enable
+        @ReadWrite(bits: 12)
+        public var astrten: ASTRTEN
+    }
 
-  /// I2S prescaler register
-  @Register(bitWidth: 32)
-  public struct I2SPR {
-    /// Master clock output enable
-    @ReadWrite(bits: 9..<10, as: MCKOEValues.self)
-    public var mckoe: MCKOE
+    /// I2S prescaler register
+    @Register(bitWidth: 32)
+    public struct I2SPR {
+        /// I2S Linear prescaler
+        @ReadWrite(bits: 0..<8)
+        public var i2sdiv: I2SDIV
 
-    /// Odd factor for the prescaler
-    @ReadWrite(bits: 8..<9, as: ODDValues.self)
-    public var odd: ODD
+        /// Odd factor for the prescaler
+        @ReadWrite(bits: 8, as: ODDValues.self)
+        public var odd: ODD
 
-    /// I2S Linear prescaler
-    @ReadWrite(bits: 0..<8)
-    public var i2sdiv: I2SDIV
-  }
+        /// Master clock output enable
+        @ReadWrite(bits: 9, as: MCKOEValues.self)
+        public var mckoe: MCKOE
+    }
 }
 
 extension SPI1.CR1 {
-  public struct BIDIMODEValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct CPHAValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// 2-line unidirectional data mode selected
-    public static let Unidirectional = Self(rawValue: 0x0)
+        /// The first clock transition is the first data capture edge
+        @export(implementation) @inline(__always)
+        public static var FirstEdge: Self { Self(rawValue: 0x0) }
 
-    /// 1-line bidirectional data mode selected
-    public static let Bidirectional = Self(rawValue: 0x1)
+        /// The second clock transition is the first data capture edge
+        @export(implementation) @inline(__always)
+        public static var SecondEdge: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR1 {
-  public struct BIDIOEValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct CPOLValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// Output disabled (receive-only mode)
-    public static let OutputDisabled = Self(rawValue: 0x0)
+        /// CK to 0 when idle
+        @export(implementation) @inline(__always)
+        public static var IdleLow: Self { Self(rawValue: 0x0) }
 
-    /// Output enabled (transmit-only mode)
-    public static let OutputEnabled = Self(rawValue: 0x1)
+        /// CK to 1 when idle
+        @export(implementation) @inline(__always)
+        public static var IdleHigh: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR1 {
-  public struct CRCENValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct MSTRValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// CRC calculation disabled
-    public static let Disabled = Self(rawValue: 0x0)
+        /// Slave configuration
+        @export(implementation) @inline(__always)
+        public static var Slave: Self { Self(rawValue: 0x0) }
 
-    /// CRC calculation enabled
-    public static let Enabled = Self(rawValue: 0x1)
+        /// Master configuration
+        @export(implementation) @inline(__always)
+        public static var Master: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR1 {
-  public struct CRCNEXTValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct BRValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 3 }
 
-    /// Next transmit value is from Tx buffer
-    public static let TxBuffer = Self(rawValue: 0x0)
+        /// f_PCLK / 2
+        @export(implementation) @inline(__always)
+        public static var Div2: Self { Self(rawValue: 0x0) }
 
-    /// Next transmit value is from Tx CRC register
-    public static let CRC = Self(rawValue: 0x1)
+        /// f_PCLK / 4
+        @export(implementation) @inline(__always)
+        public static var Div4: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        /// f_PCLK / 8
+        @export(implementation) @inline(__always)
+        public static var Div8: Self { Self(rawValue: 0x2) }
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        /// f_PCLK / 16
+        @export(implementation) @inline(__always)
+        public static var Div16: Self { Self(rawValue: 0x3) }
+
+        /// f_PCLK / 32
+        @export(implementation) @inline(__always)
+        public static var Div32: Self { Self(rawValue: 0x4) }
+
+        /// f_PCLK / 64
+        @export(implementation) @inline(__always)
+        public static var Div64: Self { Self(rawValue: 0x5) }
+
+        /// f_PCLK / 128
+        @export(implementation) @inline(__always)
+        public static var Div128: Self { Self(rawValue: 0x6) }
+
+        /// f_PCLK / 256
+        @export(implementation) @inline(__always)
+        public static var Div256: Self { Self(rawValue: 0x7) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR1 {
-  public struct CRCLValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct SPEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// 8-bit CRC length
-    public static let EightBit = Self(rawValue: 0x0)
+        /// Peripheral disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
-    /// 16-bit CRC length
-    public static let SixteenBit = Self(rawValue: 0x1)
+        /// Peripheral enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR1 {
-  public struct RXONLYValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct LSBFIRSTValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// Full duplex (Transmit and receive)
-    public static let FullDuplex = Self(rawValue: 0x0)
+        /// Data is transmitted/received with the MSB first
+        @export(implementation) @inline(__always)
+        public static var MSBFirst: Self { Self(rawValue: 0x0) }
 
-    /// Output disabled (Receive-only mode)
-    public static let OutputDisabled = Self(rawValue: 0x1)
+        /// Data is transmitted/received with the LSB first
+        @export(implementation) @inline(__always)
+        public static var LSBFirst: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR1 {
-  public struct SSMValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct SSIValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// Software slave management disabled
-    public static let Disabled = Self(rawValue: 0x0)
+        /// 0 is forced onto the NSS pin and the I/O value of the NSS pin is ignored
+        @export(implementation) @inline(__always)
+        public static var SlaveSelected: Self { Self(rawValue: 0x0) }
 
-    /// Software slave management enabled
-    public static let Enabled = Self(rawValue: 0x1)
+        /// 1 is forced onto the NSS pin and the I/O value of the NSS pin is ignored
+        @export(implementation) @inline(__always)
+        public static var SlaveNotSelected: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR1 {
-  public struct SSIValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct SSMValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// 0 is forced onto the NSS pin and the I/O value of the NSS pin is ignored
-    public static let SlaveSelected = Self(rawValue: 0x0)
+        /// Software slave management disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
-    /// 1 is forced onto the NSS pin and the I/O value of the NSS pin is ignored
-    public static let SlaveNotSelected = Self(rawValue: 0x1)
+        /// Software slave management enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR1 {
-  public struct LSBFIRSTValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct RXONLYValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// Data is transmitted/received with the MSB first
-    public static let MSBFirst = Self(rawValue: 0x0)
+        /// Full duplex (Transmit and receive)
+        @export(implementation) @inline(__always)
+        public static var FullDuplex: Self { Self(rawValue: 0x0) }
 
-    /// Data is transmitted/received with the LSB first
-    public static let LSBFirst = Self(rawValue: 0x1)
+        /// Output disabled (Receive-only mode)
+        @export(implementation) @inline(__always)
+        public static var OutputDisabled: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR1 {
-  public struct SPEValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct CRCLValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// Peripheral disabled
-    public static let Disabled = Self(rawValue: 0x0)
+        /// 8-bit CRC length
+        @export(implementation) @inline(__always)
+        public static var EightBit: Self { Self(rawValue: 0x0) }
 
-    /// Peripheral enabled
-    public static let Enabled = Self(rawValue: 0x1)
+        /// 16-bit CRC length
+        @export(implementation) @inline(__always)
+        public static var SixteenBit: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR1 {
-  public struct BRValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 3
+    public struct CRCNEXTValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// f_PCLK / 2
-    public static let Div2 = Self(rawValue: 0x0)
+        /// Next transmit value is from Tx buffer
+        @export(implementation) @inline(__always)
+        public static var TxBuffer: Self { Self(rawValue: 0x0) }
 
-    /// f_PCLK / 4
-    public static let Div4 = Self(rawValue: 0x1)
+        /// Next transmit value is from Tx CRC register
+        @export(implementation) @inline(__always)
+        public static var CRC: Self { Self(rawValue: 0x1) }
 
-    /// f_PCLK / 8
-    public static let Div8 = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    /// f_PCLK / 16
-    public static let Div16 = Self(rawValue: 0x3)
-
-    /// f_PCLK / 32
-    public static let Div32 = Self(rawValue: 0x4)
-
-    /// f_PCLK / 64
-    public static let Div64 = Self(rawValue: 0x5)
-
-    /// f_PCLK / 128
-    public static let Div128 = Self(rawValue: 0x6)
-
-    /// f_PCLK / 256
-    public static let Div256 = Self(rawValue: 0x7)
-
-    public var rawValue: UInt8
-
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR1 {
-  public struct MSTRValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct CRCENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// Slave configuration
-    public static let Slave = Self(rawValue: 0x0)
+        /// CRC calculation disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
-    /// Master configuration
-    public static let Master = Self(rawValue: 0x1)
+        /// CRC calculation enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR1 {
-  public struct CPOLValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct BIDIOEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// CK to 0 when idle
-    public static let IdleLow = Self(rawValue: 0x0)
+        /// Output disabled (receive-only mode)
+        @export(implementation) @inline(__always)
+        public static var OutputDisabled: Self { Self(rawValue: 0x0) }
 
-    /// CK to 1 when idle
-    public static let IdleHigh = Self(rawValue: 0x1)
+        /// Output enabled (transmit-only mode)
+        @export(implementation) @inline(__always)
+        public static var OutputEnabled: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR1 {
-  public struct CPHAValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct BIDIMODEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// The first clock transition is the first data capture edge
-    public static let FirstEdge = Self(rawValue: 0x0)
+        /// 2-line unidirectional data mode selected
+        @export(implementation) @inline(__always)
+        public static var Unidirectional: Self { Self(rawValue: 0x0) }
 
-    /// The second clock transition is the first data capture edge
-    public static let SecondEdge = Self(rawValue: 0x1)
+        /// 1-line bidirectional data mode selected
+        @export(implementation) @inline(__always)
+        public static var Bidirectional: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR2 {
-  public struct RXDMAENValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct RXDMAENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// Rx buffer DMA disabled
-    public static let Disabled = Self(rawValue: 0x0)
+        /// Rx buffer DMA disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
-    /// Rx buffer DMA enabled
-    public static let Enabled = Self(rawValue: 0x1)
+        /// Rx buffer DMA enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR2 {
-  public struct TXDMAENValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct TXDMAENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// Tx buffer DMA disabled
-    public static let Disabled = Self(rawValue: 0x0)
+        /// Tx buffer DMA disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
-    /// Tx buffer DMA enabled
-    public static let Enabled = Self(rawValue: 0x1)
+        /// Tx buffer DMA enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR2 {
-  public struct SSOEValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct SSOEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// SS output is disabled in master mode
-    public static let Disabled = Self(rawValue: 0x0)
+        /// SS output is disabled in master mode
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
-    /// SS output is enabled in master mode
-    public static let Enabled = Self(rawValue: 0x1)
+        /// SS output is enabled in master mode
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR2 {
-  public struct NSSPValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct NSSPValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// No NSS pulse
-    public static let NoPulse = Self(rawValue: 0x0)
+        /// No NSS pulse
+        @export(implementation) @inline(__always)
+        public static var NoPulse: Self { Self(rawValue: 0x0) }
 
-    /// NSS pulse generated
-    public static let PulseGenerated = Self(rawValue: 0x1)
+        /// NSS pulse generated
+        @export(implementation) @inline(__always)
+        public static var PulseGenerated: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR2 {
-  public struct FRFValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct FRFValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// SPI Motorola mode
-    public static let Motorola = Self(rawValue: 0x0)
+        /// SPI Motorola mode
+        @export(implementation) @inline(__always)
+        public static var Motorola: Self { Self(rawValue: 0x0) }
 
-    /// SPI TI mode
-    public static let TI = Self(rawValue: 0x1)
+        /// SPI TI mode
+        @export(implementation) @inline(__always)
+        public static var TI: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR2 {
-  public struct ERRIEValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct ERRIEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// Error interrupt masked
-    public static let Masked = Self(rawValue: 0x0)
+        /// Error interrupt masked
+        @export(implementation) @inline(__always)
+        public static var Masked: Self { Self(rawValue: 0x0) }
 
-    /// Error interrupt not masked
-    public static let NotMasked = Self(rawValue: 0x1)
+        /// Error interrupt not masked
+        @export(implementation) @inline(__always)
+        public static var NotMasked: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR2 {
-  public struct RXNEIEValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct RXNEIEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// RXE interrupt masked
-    public static let Masked = Self(rawValue: 0x0)
+        /// RXE interrupt masked
+        @export(implementation) @inline(__always)
+        public static var Masked: Self { Self(rawValue: 0x0) }
 
-    /// RXE interrupt not masked
-    public static let NotMasked = Self(rawValue: 0x1)
+        /// RXE interrupt not masked
+        @export(implementation) @inline(__always)
+        public static var NotMasked: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR2 {
-  public struct TXEIEValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct TXEIEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// TXE interrupt masked
-    public static let Masked = Self(rawValue: 0x0)
+        /// TXE interrupt masked
+        @export(implementation) @inline(__always)
+        public static var Masked: Self { Self(rawValue: 0x0) }
 
-    /// TXE interrupt not masked
-    public static let NotMasked = Self(rawValue: 0x1)
+        /// TXE interrupt not masked
+        @export(implementation) @inline(__always)
+        public static var NotMasked: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR2 {
-  public struct DSValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 4
+    public struct DSValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 4 }
 
-    /// 4-bit
-    public static let FourBit = Self(rawValue: 0x3)
+        /// 4-bit
+        @export(implementation) @inline(__always)
+        public static var FourBit: Self { Self(rawValue: 0x3) }
 
-    /// 5-bit
-    public static let FiveBit = Self(rawValue: 0x4)
+        /// 5-bit
+        @export(implementation) @inline(__always)
+        public static var FiveBit: Self { Self(rawValue: 0x4) }
 
-    /// 6-bit
-    public static let SixBit = Self(rawValue: 0x5)
+        /// 6-bit
+        @export(implementation) @inline(__always)
+        public static var SixBit: Self { Self(rawValue: 0x5) }
 
-    /// 7-bit
-    public static let SevenBit = Self(rawValue: 0x6)
+        /// 7-bit
+        @export(implementation) @inline(__always)
+        public static var SevenBit: Self { Self(rawValue: 0x6) }
 
-    /// 8-bit
-    public static let EightBit = Self(rawValue: 0x7)
+        /// 8-bit
+        @export(implementation) @inline(__always)
+        public static var EightBit: Self { Self(rawValue: 0x7) }
 
-    /// 9-bit
-    public static let NineBit = Self(rawValue: 0x8)
+        /// 9-bit
+        @export(implementation) @inline(__always)
+        public static var NineBit: Self { Self(rawValue: 0x8) }
 
-    /// 10-bit
-    public static let TenBit = Self(rawValue: 0x9)
+        /// 10-bit
+        @export(implementation) @inline(__always)
+        public static var TenBit: Self { Self(rawValue: 0x9) }
 
-    /// 11-bit
-    public static let ElevenBit = Self(rawValue: 0xa)
+        /// 11-bit
+        @export(implementation) @inline(__always)
+        public static var ElevenBit: Self { Self(rawValue: 0xa) }
 
-    /// 12-bit
-    public static let TwelveBit = Self(rawValue: 0xb)
+        /// 12-bit
+        @export(implementation) @inline(__always)
+        public static var TwelveBit: Self { Self(rawValue: 0xb) }
 
-    /// 13-bit
-    public static let ThirteenBit = Self(rawValue: 0xc)
+        /// 13-bit
+        @export(implementation) @inline(__always)
+        public static var ThirteenBit: Self { Self(rawValue: 0xc) }
 
-    /// 14-bit
-    public static let FourteenBit = Self(rawValue: 0xd)
+        /// 14-bit
+        @export(implementation) @inline(__always)
+        public static var FourteenBit: Self { Self(rawValue: 0xd) }
 
-    /// 15-bit
-    public static let FifteenBit = Self(rawValue: 0xe)
+        /// 15-bit
+        @export(implementation) @inline(__always)
+        public static var FifteenBit: Self { Self(rawValue: 0xe) }
 
-    /// 16-bit
-    public static let SixteenBit = Self(rawValue: 0xf)
+        /// 16-bit
+        @export(implementation) @inline(__always)
+        public static var SixteenBit: Self { Self(rawValue: 0xf) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR2 {
-  public struct FRXTHValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct FRXTHValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// RXNE event is generated if the FIFO level is greater than or equal to 1/2 (16-bit)
-    public static let Half = Self(rawValue: 0x0)
+        /// RXNE event is generated if the FIFO level is greater than or equal to 1/2 (16-bit)
+        @export(implementation) @inline(__always)
+        public static var Half: Self { Self(rawValue: 0x0) }
 
-    /// RXNE event is generated if the FIFO level is greater than or equal to 1/4 (8-bit)
-    public static let Quarter = Self(rawValue: 0x1)
+        /// RXNE event is generated if the FIFO level is greater than or equal to 1/4 (8-bit)
+        @export(implementation) @inline(__always)
+        public static var Quarter: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR2 {
-  public struct LDMA_RXValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct LDMA_RXValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// Number of data to transfer for receive is even
-    public static let Even = Self(rawValue: 0x0)
+        /// Number of data to transfer for receive is even
+        @export(implementation) @inline(__always)
+        public static var Even: Self { Self(rawValue: 0x0) }
 
-    /// Number of data to transfer for receive is odd
-    public static let Odd = Self(rawValue: 0x1)
+        /// Number of data to transfer for receive is odd
+        @export(implementation) @inline(__always)
+        public static var Odd: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.CR2 {
-  public struct LDMA_TXValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct LDMA_TXValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// Number of data to transfer for transmit is even
-    public static let Even = Self(rawValue: 0x0)
+        /// Number of data to transfer for transmit is even
+        @export(implementation) @inline(__always)
+        public static var Even: Self { Self(rawValue: 0x0) }
 
-    /// Number of data to transfer for transmit is odd
-    public static let Odd = Self(rawValue: 0x1)
+        /// Number of data to transfer for transmit is odd
+        @export(implementation) @inline(__always)
+        public static var Odd: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.I2SCFGR {
-  public struct I2SMODValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct CHLENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// SPI mode is selected
-    public static let SPIMode = Self(rawValue: 0x0)
+        /// 16-bit wide
+        @export(implementation) @inline(__always)
+        public static var SixteenBit: Self { Self(rawValue: 0x0) }
 
-    /// I2S mode is selected
-    public static let I2SMode = Self(rawValue: 0x1)
+        /// 32-bit wide
+        @export(implementation) @inline(__always)
+        public static var ThirtyTwoBit: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.I2SCFGR {
-  public struct I2SEValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct DATLENValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
 
-    /// I2S peripheral is disabled
-    public static let Disabled = Self(rawValue: 0x0)
+        /// 16-bit data length
+        @export(implementation) @inline(__always)
+        public static var SixteenBit: Self { Self(rawValue: 0x0) }
 
-    /// I2S peripheral is enabled
-    public static let Enabled = Self(rawValue: 0x1)
+        /// 24-bit data length
+        @export(implementation) @inline(__always)
+        public static var TwentyFourBit: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        /// 32-bit data length
+        @export(implementation) @inline(__always)
+        public static var ThirtyTwoBit: Self { Self(rawValue: 0x2) }
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.I2SCFGR {
-  public struct I2SCFGValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 2
+    public struct CKPOLValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// Slave - transmit
-    public static let SlaveTx = Self(rawValue: 0x0)
+        /// I2S clock inactive state is low level
+        @export(implementation) @inline(__always)
+        public static var IdleLow: Self { Self(rawValue: 0x0) }
 
-    /// Slave - receive
-    public static let SlaveRx = Self(rawValue: 0x1)
+        /// I2S clock inactive state is high level
+        @export(implementation) @inline(__always)
+        public static var IdleHigh: Self { Self(rawValue: 0x1) }
 
-    /// Master - transmit
-    public static let MasterTx = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    /// Master - receive
-    public static let MasterRx = Self(rawValue: 0x3)
-
-    public var rawValue: UInt8
-
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.I2SCFGR {
-  public struct PCMSYNCValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct I2SSTDValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
 
-    /// Short frame synchronisation
-    public static let Short = Self(rawValue: 0x0)
+        /// I2S Philips standard
+        @export(implementation) @inline(__always)
+        public static var Philips: Self { Self(rawValue: 0x0) }
 
-    /// Long frame synchronisation
-    public static let Long = Self(rawValue: 0x1)
+        /// MSB justified standard
+        @export(implementation) @inline(__always)
+        public static var MSB: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        /// LSB justified standard
+        @export(implementation) @inline(__always)
+        public static var LSB: Self { Self(rawValue: 0x2) }
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        /// PCM standard
+        @export(implementation) @inline(__always)
+        public static var PCM: Self { Self(rawValue: 0x3) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.I2SCFGR {
-  public struct I2SSTDValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 2
+    public struct PCMSYNCValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// I2S Philips standard
-    public static let Philips = Self(rawValue: 0x0)
+        /// Short frame synchronisation
+        @export(implementation) @inline(__always)
+        public static var Short: Self { Self(rawValue: 0x0) }
 
-    /// MSB justified standard
-    public static let MSB = Self(rawValue: 0x1)
+        /// Long frame synchronisation
+        @export(implementation) @inline(__always)
+        public static var Long: Self { Self(rawValue: 0x1) }
 
-    /// LSB justified standard
-    public static let LSB = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    /// PCM standard
-    public static let PCM = Self(rawValue: 0x3)
-
-    public var rawValue: UInt8
-
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.I2SCFGR {
-  public struct CKPOLValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct I2SCFGValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 2 }
 
-    /// I2S clock inactive state is low level
-    public static let IdleLow = Self(rawValue: 0x0)
+        /// Slave - transmit
+        @export(implementation) @inline(__always)
+        public static var SlaveTx: Self { Self(rawValue: 0x0) }
 
-    /// I2S clock inactive state is high level
-    public static let IdleHigh = Self(rawValue: 0x1)
+        /// Slave - receive
+        @export(implementation) @inline(__always)
+        public static var SlaveRx: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        /// Master - transmit
+        @export(implementation) @inline(__always)
+        public static var MasterTx: Self { Self(rawValue: 0x2) }
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        /// Master - receive
+        @export(implementation) @inline(__always)
+        public static var MasterRx: Self { Self(rawValue: 0x3) }
+
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
+
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.I2SCFGR {
-  public struct DATLENValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 2
+    public struct I2SEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// 16-bit data length
-    public static let SixteenBit = Self(rawValue: 0x0)
+        /// I2S peripheral is disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
-    /// 24-bit data length
-    public static let TwentyFourBit = Self(rawValue: 0x1)
+        /// I2S peripheral is enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
-    /// 32-bit data length
-    public static let ThirtyTwoBit = Self(rawValue: 0x2)
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    public var rawValue: UInt8
-
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.I2SCFGR {
-  public struct CHLENValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct I2SMODValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// 16-bit wide
-    public static let SixteenBit = Self(rawValue: 0x0)
+        /// SPI mode is selected
+        @export(implementation) @inline(__always)
+        public static var SPIMode: Self { Self(rawValue: 0x0) }
 
-    /// 32-bit wide
-    public static let ThirtyTwoBit = Self(rawValue: 0x1)
+        /// I2S mode is selected
+        @export(implementation) @inline(__always)
+        public static var I2SMode: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.I2SPR {
-  public struct MCKOEValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct ODDValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// Master clock output is disabled
-    public static let Disabled = Self(rawValue: 0x0)
+        /// Real divider value is I2SDIV * 2
+        @export(implementation) @inline(__always)
+        public static var Even: Self { Self(rawValue: 0x0) }
 
-    /// Master clock output is enabled
-    public static let Enabled = Self(rawValue: 0x1)
+        /// Real divider value is (I2SDIV * 2) + 1
+        @export(implementation) @inline(__always)
+        public static var Odd: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
 
 extension SPI1.I2SPR {
-  public struct ODDValues: BitFieldProjectable, RawRepresentable {
-    public static let bitWidth = 1
+    public struct MCKOEValues: BitFieldProjectable, RawRepresentable, Sendable {
+        @export(implementation) @inline(__always)
+        public static var bitWidth: Int { 1 }
 
-    /// Real divider value is I2SDIV * 2
-    public static let Even = Self(rawValue: 0x0)
+        /// Master clock output is disabled
+        @export(implementation) @inline(__always)
+        public static var Disabled: Self { Self(rawValue: 0x0) }
 
-    /// Real divider value is (I2SDIV * 2) + 1
-    public static let Odd = Self(rawValue: 0x1)
+        /// Master clock output is enabled
+        @export(implementation) @inline(__always)
+        public static var Enabled: Self { Self(rawValue: 0x1) }
 
-    public var rawValue: UInt8
+        @export(implementation) @inline(__always)
+        public var rawValue: UInt8
 
-    @inlinable @inline(__always)
-    public init(rawValue: Self.RawValue) {
-      self.rawValue = rawValue
+        @export(implementation) @inline(__always)
+        public init(rawValue: Self.RawValue) {
+            self.rawValue = rawValue
+        }
     }
-  }
 }
