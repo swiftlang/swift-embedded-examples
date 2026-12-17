@@ -8,65 +8,133 @@ A _platform_  is anything from a couple of hand-written functions in a single-fi
 
 If your target already has these functions available, either because it exposes an existing C SDK or because your toolchain already ships a matching shim (see "Reuse the built-in shims" below), see <doc:IntegratingWithPlatforms> and <doc:Baremetal> instead: they describe how to connect Swift code to an *existing* SDK, or how to write the startup code and register access for a *specific* board, on top of the layer described here.
 
-Recent Swift toolchains formalize this contract as the Embedded Swift Platform Abstraction Layer, declared in [EmbeddedPlatform.h](https://github.com/swiftlang/swift/blob/main/stdlib/public/EmbeddedPlatform/swift/EmbeddedPlatform.h). Every function declared in that header file matches the signature of a familiar POSIX function, so on a POSIX-like platform many of these can be one-line pass-throughs. None of them are required unconditionally. The linker only pulls in the ones your program actually exercises, so a program that never allocates on the heap doesn't need `_swift_allocate`, and a program that never creates a mutex doesn't need those functions.
+Recent Swift toolchains formalize this contract as the **Swift Platform Abstraction Layer (PAL)**, exposed as the built-in `SwiftPlatform` module (`import SwiftPlatform`, backed by the `SwiftPlatform/*.h` headers in the toolchain). None of its entry points are required unconditionally: the linker only pulls in the functions your program actually exercises, so a program that never allocates on the heap doesn't need `_swift_allocate`, and a program that never creates a mutex doesn't need `_swift_mutex_*`.
 
-## Reuse the built-in shims
+## Reuse an existing platform implementation
 
-Because every entry point is just a function with a specified signature, you rarely need to write all of them from scratch. The Swift repository ships several ready-made shims under [`stdlib/public/EmbeddedPlatform`](https://github.com/swiftlang/swift/tree/main/stdlib/public/EmbeddedPlatform) that you can link directly (where your toolchain provides prebuilt libraries for your target) or copy as a starting point:
+Because every entry point is a plain C-ABI function declared in `SwiftPlatform`, you rarely need to write all of them from scratch. You have two ready-made options:
 
-- [EmbeddedPlatformPOSIX.swift](https://github.com/swiftlang/swift/tree/main/stdlib/public/EmbeddedPlatform/EmbeddedPlatformPOSIX.swift) (`swiftEmbeddedPlatformPOSIX`) implements allocation, randomness, console output, and exit on top of `posix_memalign`, `arc4random_buf`, `putchar`, and `exit`. These are a good fit for any platform with a POSIX-like libc.
-- [EmbeddedPlatformSingleThreaded.swift](https://github.com/swiftlang/swift/tree/main/stdlib/public/EmbeddedPlatform/EmbeddedPlatformSingleThreaded.swift) (`swiftEmbeddedPlatformSingleThreaded`) implements the mutex and thread-local-storage functions with a simple lock-count check and a fixed-size array, with no real locking — correct as long as your program never runs on more than one core and never gets preempted mid-critical-section.
-- [EmbeddedPlatformMultiThreadedPOSIX.c](https://github.com/swiftlang/swift/tree/main/stdlib/public/EmbeddedPlatform/EmbeddedPlatformMultiThreadedPOSIX.c) (`swiftEmbeddedPlatformMultiThreadedPOSIX`) implements the mutex and thread-local-storage functions on top of `pthread_mutex_t` and `pthread_key_t`, for platforms with a real pthreads implementation.
-- [EmbeddedPlatformMultiThreadedDarwin.c](https://github.com/swiftlang/swift/tree/main/stdlib/public/EmbeddedPlatform/EmbeddedPlatformMultiThreadedDarwin.c) (`swiftEmbeddedPlatformMultiThreadedDarwin`) implements the mutex functions on top of `os_unfair_lock` (falling back to a `pthread_mutex_t` for the recursive case), for Darwin targets.
+### Option 1: Use the `EmbeddedPlatform` target in this repository
 
-These pieces are independent, so you can mix and match. For example, if your platform has a POSIX-ish libc but no real concurrency, link the POSIX shim for allocation and printing together with the single-threaded shim for mutexes and thread-local storage. If your toolchain ships prebuilt versions of these libraries for your target, this is as simple as adding them to your link line (e.g. `-lswiftEmbeddedPlatformPOSIX -lswiftEmbeddedPlatformSingleThreaded`); check your toolchain's library search path for the exact names and availability.
+This repository ships an `EmbeddedPlatform` SwiftPM library (`Sources/EmbeddedPlatform`) written in Swift using `import SwiftPlatform` and `@implementation @c`. It implements console output (via `putchar`), error reporting, random numbers, single-context mutexes, TLS, and exit, with five mutually exclusive Package Traits for heap allocation:
 
-It's only if your platform doesn't fit any of these shims — because it lacks a POSIX-like libc, or needs a threading model none of them cover — that you need to implement the entry points yourself, as described in the rest of this article.
+- `NoHeap` *(default)*: defines no allocator, so unexpected heap allocations fail to link (or you can provide your own `_swift_allocate` / `_swift_deallocate`).
+- `StaticHeap`: K&R free-list allocator on a static 2 KiB buffer, for baremetal targets with no C library.
+- `LinkerHeap`: K&R free-list allocator over `__heap_start`..`__heap_end` linker symbols.
+- `C11Heap`: forwards to C11 `aligned_alloc` and `free` (e.g. Pico SDK / Zephyr picolibc).
+- `POSIXHeap`: forwards to POSIX `posix_memalign` and `free` (e.g. NuttX, ESP-IDF).
 
-## Implement entry points in C or in Swift
-
-You can implement any of these functions in C. Define a function matching the declaration in `EmbeddedPlatform.h` and link it into your firmware, the same way you would provide any other C symbol the linker asks for.
-
-You can also implement them directly in Swift, using the `@implementation @c` attribute so the C header stays the single source of truth for the signature, instead of hand-declaring an `@_extern(c:)` twin of it:
+In a SwiftPM package, add a dependency with the heap trait you need:
 
 ```swift
-// -import-bridging-header path/to/EmbeddedPlatform.h
-// -enable-experimental-feature Extern -enable-experimental-feature AllowRuntimeSymbolDeclarations
+dependencies: [
+  .package(name: "swift-embedded-examples", path: "..", traits: ["StaticHeap"]),
+]
+```
 
-@export(interface)
+In a CMake project (such as Pico SDK, Zephyr, or ESP-IDF), use `Tools/CMake/SwiftPM.cmake` to import `EmbeddedPlatform` directly from `Package.swift`:
+
+```cmake
+include(${CMAKE_CURRENT_LIST_DIR}/../Tools/CMake/SwiftPM.cmake)
+swift_package_dependency(
+    PATH "${CMAKE_CURRENT_LIST_DIR}/.."
+    TRAITS C11Heap
+)
+target_link_libraries(app PRIVATE swift-embedded-examples::EmbeddedPlatform)
+```
+
+### Option 2: Link the toolchain's prebuilt static libraries
+
+The Swift toolchain also ships prebuilt static libraries under `usr/lib/swift/embedded/<triple>/` (built from [`stdlib/public/EmbeddedPlatform`](https://github.com/swiftlang/swift/tree/main/stdlib/public/EmbeddedPlatform)) that you can link directly:
+
+- `libswiftEmbeddedPlatformPOSIX.a` (`-lswiftEmbeddedPlatformPOSIX`): implements allocation, randomness, console output, error reporting, and exit on top of `posix_memalign`, `free`, `arc4random_buf`, `putchar`, and `exit`.
+- `libswiftEmbeddedPlatformSingleThreaded.a` (`-lswiftEmbeddedPlatformSingleThreaded`): implements mutexes, stdout locking, and TLS for a single execution context with no real locking.
+- `libswiftEmbeddedPlatformMultiThreadedPOSIX.a` (`-lswiftEmbeddedPlatformMultiThreadedPOSIX`): implements mutexes and TLS on top of `pthread_mutex_t` and `pthread_key_t`.
+- `libswiftEmbeddedPlatformMultiThreadedDarwin.a` (`-lswiftEmbeddedPlatformMultiThreadedDarwin`): implements mutexes on top of `os_unfair_lock` / `pthread_mutex_t` for Darwin targets.
+
+These libraries are independent, so you can mix and match them on your link line (for example, `-lswiftEmbeddedPlatformPOSIX -lswiftEmbeddedPlatformSingleThreaded`).
+
+If your platform doesn't fit either option — because it lacks a POSIX/C11 libc, or needs a custom threading or logging model — implement the entry points yourself as described below.
+
+## Implement entry points in Swift or in C
+
+The recommended way to implement platform entry points is directly in Swift using `import SwiftPlatform` and `@implementation @c`. The compiler checks every function signature against the toolchain's `SwiftPlatform` headers and exports the C symbol directly, without needing a bridging header:
+
+```swift
+import SwiftPlatform
+
 @implementation @c
-public func _swift_exit(_ code: Int) {
+public func _swift_exit(_ code: CInt) -> Never {
   while true {}
 }
 ```
 
-`@export(interface)` gives the function a single, externally visible definition, which is what lets the separately-compiled standard library link against it by symbol name.
+If you prefer C (or need to call C macros directly), you can also define any of these functions in a `.c` file matching the declarations in `<toolchain>/usr/include/SwiftPlatform/` and link it into your firmware.
 
 ## Provide memory allocation
 
-`_swift_allocate(alignment:size:flags:)` and `_swift_deallocate(pointer:alignment:size:flags:)` back every heap allocation Embedded Swift performs implicitly: class instances, copy-on-write buffers for `Array`/`Dictionary`/`Set`/`String`, and explicit calls like `UnsafeMutablePointer.allocate`. A `SWIFT_ALLOC_ZERO_MEMORY` flag asks for zeroed memory, similar to `calloc`. `_swift_typedAllocate` is only needed if you enable the `TypedAllocation` feature; otherwise it can simply forward to `_swift_allocate`.
+`_swift_allocate(alignment:size:flags:)` and `_swift_deallocate(pointer:alignment:size:flags:)` back every heap allocation Embedded Swift performs implicitly (class instances, copy-on-write buffers for `Array`/`Dictionary`/`Set`/`String`) and explicitly (`UnsafeMutablePointer.allocate`). When `flags.contains(.zeroMemory)` is true, return zeroed memory. `_swift_typedAllocate` and `_swift_typedDeallocate` can forward directly to `_swift_allocate` and `_swift_deallocate` unless you implement type-segregated heaps:
 
-```c
-void *_swift_allocate(size_t alignment, size_t size, swift_alloc_flags_t flags) {
-  void *ptr = NULL;
-  if (posix_memalign(&ptr, alignment, size) != 0) return NULL;
-  if (flags & SWIFT_ALLOC_ZERO_MEMORY) memset(ptr, 0, size);
-  return ptr;
+```swift
+import SwiftPlatform
+
+@_extern(c, "posix_memalign")
+private func posix_memalign(
+  _ memptr: UnsafeMutablePointer<UnsafeMutableRawPointer?>,
+  _ alignment: Int, _ size: Int
+) -> CInt
+
+@_extern(c, "free")
+private func free(_ pointer: UnsafeMutableRawPointer?)
+
+@implementation @c
+public func _swift_allocate(
+  _ alignment: Int, _ size: Int, _ flags: SwiftAllocateFlags
+) -> UnsafeMutableRawPointer? {
+  var pointer: UnsafeMutableRawPointer?
+  guard posix_memalign(&pointer, alignment, size) == 0, let pointer else {
+    return nil
+  }
+  if flags.contains(.zeroMemory) {
+    pointer.initializeMemory(as: UInt8.self, repeating: 0, count: size)
+  }
+  return pointer
 }
 
-void _swift_deallocate(void *ptr, size_t alignment, size_t size, swift_dealloc_flags_t flags) {
-  free(ptr);
+@implementation @c
+public func _swift_deallocate(
+  _ pointer: UnsafeMutableRawPointer, _ alignment: Int, _ size: Int,
+  _ flags: SwiftDeallocFlags
+) {
+  free(pointer)
 }
 ```
 
 ## Provide console output
 
-`_swift_writeToStandardOutput(chars:count:)` is only needed if you use `print()` or `debugPrint()`. It receives a buffer of UTF-8 code points (not null-terminated) and should return the number of bytes written.
+`_swift_writeToStandardOutput(chars:count:)` (along with `_swift_lockStandardOutput()` and `_swift_unlockStandardOutput()`) is only needed if you use `print()` or `debugPrint()`. It receives a buffer of UTF-8 bytes (not null-terminated) and returns the number of bytes written:
 
-```c
-size_t _swift_writeToStandardOutput(const unsigned char *chars, size_t count) {
-  for (size_t i = 0; i < count; i++) putchar(chars[i]);
-  return count;
+```swift
+import SwiftPlatform
+
+@_extern(c, "putchar")
+private func putchar(_ character: CInt) -> CInt
+
+@implementation @c
+public func _swift_lockStandardOutput() {}
+
+@implementation @c
+public func _swift_unlockStandardOutput() {}
+
+@implementation @c
+public func _swift_writeToStandardOutput(
+  _ chars: UnsafePointer<UInt8>?, _ count: Int
+) -> Int {
+  guard let chars else { return 0 }
+  for index in 0..<count {
+    _ = putchar(CInt(chars[index]))
+  }
+  return count
 }
 ```
 

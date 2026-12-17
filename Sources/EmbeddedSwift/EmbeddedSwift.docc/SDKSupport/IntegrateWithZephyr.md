@@ -51,7 +51,6 @@ Once Zephyr is setup, the next step is to setup a project with the following fil
 ```plain
 SwiftZephyrProject/src/BridgingHeader.h
 SwiftZephyrProject/src/Main.swift
-SwiftZephyrProject/src/Stubs.c
 SwiftZephyrProject/CMakeLists.txt
 SwiftZephyrProject/prj.conf
 ```
@@ -80,30 +79,6 @@ struct Main {
       print("Loop")
     }
   }
-}
-```
-
-Since Embedded Swift requires `posix_memalign` to be defined, add the following to `src/Stubs.c` to define it:
-
-```c
-#include <stdlib.h>
-#include <errno.h>
-
-void *aligned_alloc(size_t alignment, size_t size);
-
-// Embedded Swift currently requires posix_memalign, but the C libraries in the
-// Zephyr SDK do not provide it. Let's implement it and forward the calls to
-// aligned_alloc(3).
-int
-posix_memalign(void **memptr, size_t alignment, size_t size)
-{
-  void *p = aligned_alloc(alignment, size);
-  if (p) {
-    *memptr = p;
-    return 0;
-  }
-
-  return errno;
 }
 ```
 
@@ -142,6 +117,10 @@ After setting the target triple, some additional additional Swift compiler flags
 add_compile_options(
     # Enable Embedded Swift
     "$<$<COMPILE_LANGUAGE:Swift>:SHELL:-enable-experimental-feature Embedded>"
+
+    "$<$<COMPILE_LANGUAGE:Swift>:SHELL:-parse-as-library>"
+    "$<$<COMPILE_LANGUAGE:Swift>:SHELL:-Osize>"
+    "$<$<COMPILE_LANGUAGE:Swift>:SHELL:-Xfrontend -disable-stack-protector>"
 
     # Enable function sections to enable dead code stripping on elf
     "$<$<COMPILE_LANGUAGE:Swift>:SHELL:-Xfrontend -function-sections>"
@@ -199,23 +178,20 @@ if(ZEPHYR_DEFINES)
 endif()
 ```
 
-Finally, setup targets, libraries, and additional compile options:
+Finally, set up the Swift targets, platform layer, and linking. Since `Main.swift` calls `print()`, link `EmbeddedPlatform` (using `Tools/CMake/SwiftPM.cmake` from `swift-embedded-examples`, or implement the `SwiftPlatform` entry points directly — see <doc:PortingToNewPlatforms>). Pass `TRAITS C11Heap` if your application also allocates on the heap:
 
 ```cmake
-target_sources(app PRIVATE src/Stubs.c)
+include(path/to/swift-embedded-examples/Tools/CMake/SwiftPM.cmake)
+swift_package_dependency(
+    PATH "path/to/swift-embedded-examples"
+)
 
-# The Swift code providing "main" needs to be in an OBJECT library (instead of STATIC library) to make sure it actually gets linker.
+# The Swift code providing "main" needs to be in an OBJECT library (instead of STATIC library) to make sure it actually gets linked.
 # A STATIC library would get dropped from linking because Zephyr provides a default weak empty main definition.
 add_library(app_swift OBJECT src/Main.swift)
 
 add_dependencies(app_swift syscall_list_h_target)
 target_compile_options(app_swift PRIVATE
-    -parse-as-library
-
-    -Osize
-
-    -Xfrontend -disable-stack-protector
-
     # FIXME: add dependency on BridgingHeader.h
     -import-bridging-header ${CMAKE_CURRENT_LIST_DIR}/src/BridgingHeader.h
 )
@@ -225,8 +201,11 @@ target_include_directories(app_swift PRIVATE
     "$<TARGET_PROPERTY:app,INCLUDE_DIRECTORIES>"
 )
 
-# Link the Swift target into the primary target
-target_link_libraries(app PRIVATE app_swift)
+# Link the Swift targets into the primary target
+target_link_libraries(app PRIVATE
+    app_swift
+    swift-embedded-examples::EmbeddedPlatform
+)
 ```
 
 ### Building and Running
